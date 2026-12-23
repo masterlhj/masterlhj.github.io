@@ -158,8 +158,12 @@ function build(renderer, miss) {
     // 하트
     const h = t - HIT, beat = Math.max(0, Math.sin(t * 5.2)) ** 6 * .05, hitS = h > 0 && !miss ? Math.sin(h * 15) * .22 * Math.exp(-h * 3.2) : 0;
     love.position.copy(HEART); love.position.z -= h > 0 && !miss ? Math.sin(Math.min(h * 7, Math.PI)) * .3 : 0; love.scale.set(1.12 + beat + hitS, 1.12 + beat - hitS * .7, 1.12 + beat); love.rotation.set(-.05, Math.sin(t * .9) * .28 * (1 - smooth(t, HIT - .8, HIT)), 0);
+    // 스윙 춤: 화살이 닿을 때만 잠시 멈췄다가, 꽂힌 화살과 함께 다시 춘다
+    const groove = (1 - smooth(t, HIT - (miss ? 1.4 : .7), HIT - (miss ? 1.1 : .2))) + smooth(t, HIT + 1, HIT + 1.8), wig = Math.sin(t * 4.4) * .2 * groove;
+    love.rotation.z = wig; love.position.x += Math.sin(t * 4.4) * .1 * groove; love.position.y += Math.abs(Math.cos(t * 4.4)) * .12 * groove;
+    if (!miss && h > 0) { const c = Math.cos(wig), s = Math.sin(wig), x = arrow.position.x - HEART.x, y = arrow.position.y - HEART.y; arrow.position.x = love.position.x + x * c - y * s; arrow.position.y = love.position.y + x * s + y * c; arrow.quaternion.premultiply(o.quaternion.setFromAxisAngle(V(0, 0, 1), wig)); }
     if (miss) { // 하트는 고개를 숙여 피하고, 휴 하고 돌아온다
-      const duck = smooth(t, HIT - 1.15, HIT - .75) * (1 - smooth(t, HIT + .25, HIT + .8)); love.position.y -= duck * .3; love.scale.y *= 1 - duck * .2; love.scale.x *= 1 + duck * .1; love.rotation.z = duck * -.22 + (h > .8 ? Math.sin((h - .8) * 8) * .12 * Math.exp(-(h - .8) * 2) : 0);
+      const duck = smooth(t, HIT - 1.15, HIT - .75) * (1 - smooth(t, HIT + .25, HIT + .8)); love.position.y -= duck * .3; love.scale.y *= 1 - duck * .2; love.scale.x *= 1 + duck * .1; love.rotation.z += duck * -.22 + (h > .8 ? Math.sin((h - .8) * 8) * .12 * Math.exp(-(h - .8) * 2) : 0);
     }
     flash.visible = !miss && h > 0 && h < 1.6; flash.position.set(HEART.x, HEART.y + .1, 1.2); flash.scale.setScalar(.01 + 8.5 * Math.min(1, h * 7)); flash.material.opacity = clamp(1.15 * Math.exp(-h * 2.6));
     rings.forEach((r, i) => { const u = (h - i * .22) / 1.3; r.visible = !miss && u > 0 && u < 1; r.position.set(HEART.x, HEART.y, .5); r.scale.setScalar(.6 + 3.6 * Math.sqrt(Math.max(0, u))); r.rotation.x = -.35 + i * .35; r.material.opacity = 1 - u; });
