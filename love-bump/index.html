@@ -5,6 +5,7 @@
 <title>사랑의 온도</title>
 <meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Lee Hong-jae">
 <meta name="theme-color" content="#ffc4cf">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="사랑의 온도">
@@ -133,6 +134,7 @@ li .num{font-size:19px;text-align:right}
 <div class="two" id="end" hidden><button id="again">다시 재기</button><button id="send" class="sub">결과 보내기</button></div>
 <p id="fun" class="note" hidden>재미로 보는 온도예요. 진짜 마음은 직접 물어보세요.</p>
 </section>
+<footer id="by" lang="en" style="text-align:center;font-size:14px;padding-top:12px">Made by Lee Hong-jae</footer>
 </main>
 
 <script src="peerjs.min.js"></script>
@@ -192,7 +194,7 @@ ro.observe(cv);
 const views=['get','gift','home','duo','wait','solo','play'];
 let view='', mode='', names=['',''], rounds=[], busy=false, pend=[null,null], timer=0;
 let peer=null, conn=null, isHost=true, offset=0, bestRtt=1e9, sensorOn=false, lock=null;
-function show(v){view=v;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('who').hidden=v!=='play';
+function show(v){view=v;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=v!=='play';
   if(v!=='play')$('temp').hidden=true;
   if(v==='home'){hearts=[];pour(74,.55,true)}}
 const say=t=>$('msg').textContent=t;
