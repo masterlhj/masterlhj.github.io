@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>사랑의 온도</title>
-<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르거나 12문항으로 알아보면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
+<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르거나 12문항으로 알아보면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. A등급인 두 사람이 모두 허락하면 가까워질 때 팡파레가 울린다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Lee Hong-jae">
 <meta name="theme-color" content="#ffc4cf">
@@ -53,6 +53,13 @@ button:disabled{opacity:.5}
 #grade b{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:4px solid var(--ink);background:var(--paper);font-size:42px;line-height:1;font-weight:400;transform:rotate(8deg);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
 #grade.top b{background:#ffc83a}
 @keyframes pop{from{transform:scale(0) rotate(-60deg)}}
+#bell{position:absolute;left:14px;top:4px;display:grid;justify-items:center;gap:3px;padding:8px 10px;min-height:0;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;font-size:13px;line-height:1.2}
+#bell svg{width:26px;height:26px;fill:#ffc83a;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+#bell.call{background:#ffc83a;animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+#fan{position:fixed;inset:0;z-index:10;background:#e5173f;animation:fade .3s}
+#fan canvas{position:absolute;inset:0;width:100%;height:100%}
+#fan p{position:absolute;left:16px;right:16px;top:calc(14% + env(safe-area-inset-top));text-align:center;white-space:pre-line;font:34px/1.25 Jua,"Apple SD Gothic Neo",sans-serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#fan button{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink)}
 #eros{position:fixed;inset:0;z-index:8;background:#3a0d40;overflow:hidden;animation:fade .4s}
 #eros canvas{display:block}
 @keyframes fade{from{opacity:0}}
@@ -62,7 +69,7 @@ button:disabled{opacity:.5}
 #who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 #na{color:#b80f30}#nb{color:var(--b);text-align:right}
 </style>
-<div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="temp" class="num" role="status" hidden></div><button id="grade" hidden><b></b><span>다시 보기</span></button></div>
+<div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="temp" class="num" role="status" hidden></div><button id="grade" hidden><b></b><span>다시 보기</span></button><button id="bell" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l12 5V5L7 10zM7 14v5h3v-4"/></svg><span>가까워지면<br>팡파레</span></button></div>
 <div id="who" hidden><span id="na"></span><span id="nb"></span></div>
 
 <style>
@@ -184,6 +191,14 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 </div>
 </section>
 
+<section id="near" hidden>
+<p id="nMsg" role="status" style="text-align:center;font-size:20px;font-weight:700;min-height:3em;display:grid;place-items:center"></p>
+<p id="nTell" style="text-align:center">둘 다 허락하면 켜져요. 앱을 켜 둔 동안 두 폰이 위치를 서로에게만 직접 보내고, 어디에도 저장하지 않아요. 언제든 멈출 수 있어요.</p>
+<button id="nYes">내 위치 사용 허락하기</button>
+<button id="nTry" class="sub" hidden>팡파레 미리 듣기</button>
+<button id="nNo" class="link">결과로 돌아가기</button>
+</section>
+
 <section id="play" hidden>
 <p id="msg" role="status"></p>
 <ol id="log"></ol>
@@ -195,6 +210,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 <footer id="by" lang="en" style="text-align:center;font-size:14px;padding-top:12px;line-height:1.45"><strong style="display:block;font-size:15px">AIQUANTUM RESEARCH CENTER</strong>Made by Lee Hong-jae</footer>
 </main>
 <div id="eros" hidden><p id="cap" role="status"></p><button id="skipE">건너뛰기</button></div>
+<div id="fan" hidden><canvas aria-hidden="true"></canvas><p role="alert"></p><button id="fanX">닫기</button></div>
 
 <script src="peerjs.min.js"></script>
 <script>
@@ -227,7 +243,7 @@ function vessel(line){
   g.restore();
 }
 function draw(now){
-  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);let moving=boil&&!calm&&$('eros').hidden;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
+  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);if(view==='near')return drawNear(now);let moving=boil&&!calm&&$('eros').hidden;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
   g.save();if(boil&&!calm&&hot>.5)g.translate(Math.sin(now/38)*R*.012*(hot-.5)*2,0);
   vessel(false);const fly=[];
   g.save();g.translate(cx,cy);g.scale(R,R);g.clip(HEART);g.scale(1/R,1/R);g.translate(-cx,-cy);
@@ -279,14 +295,14 @@ function layout(){R=boil?Math.min(W*.35,H*.33):Math.min(W*.43,H*.48);cx=W/2;cy=b
 ro.observe(cv);
 
 /* ---------- 화면 ---------- */
-const views=['get','gift','home','duo','wait','solo','mbti','play'];
+const views=['get','gift','home','duo','wait','solo','mbti','near','play'];
 let view='', mode='', names=['',''], types=['',''], mTemp=0, bTemp=0, rounds=[], busy=false, pend=[null,null], timer=0;
 let peer=null, conn=null, isHost=true, offset=0, bestRtt=1e9, sensorOn=false, lock=null;
-function show(v){view=v;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=v!=='play'&&v!=='mbti';$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':'');$('grade').hidden=true;erosOff();cool();
+function show(v){if(view==='near'&&v!=='near')nearStop();view=v;$('bell').hidden=true;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=v!=='play'&&v!=='mbti';$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':'');$('grade').hidden=true;erosOff();cool();
   if(v!=='play'&&v!=='mbti')$('temp').hidden=true;
   if(v==='home'){hearts=[];pour(74,.55,true)}}
 const say=t=>$('msg').textContent=t;
-function bye(){clearTimeout(timer);const c=conn,p=peer;conn=peer=null;try{c?.close()}catch{}try{p?.destroy()}catch{}lock?.release?.().catch(()=>{});lock=null}
+function bye(){clearTimeout(timer);nearStop();const c=conn,p=peer;conn=peer=null;setTimeout(()=>{try{c?.close()}catch{}try{p?.destroy()}catch{}},250);lock?.release?.().catch(()=>{});lock=null}
 $('back').onclick=()=>{bye();show('home')};
 $('goDuo').onclick=()=>{$('linkMsg').textContent='';show('duo')};
 $('goSolo').onclick=()=>show('solo');
@@ -307,8 +323,9 @@ async function eros(temp){
     eStop=m.play($('eros'),{miss,still:calm?6.9:null,onHit:()=>{$('cap').textContent=miss?`${G}등급, 빗나갔어요!`:`${G}등급, 사랑에 명중!`;try{navigator.vibrate?.(miss?[30,60,30]:[60,40,140])}catch{}},onEnd:()=>{if(run===eRun)erosOff()}});$('skipE').focus({preventScroll:true})
   }catch(e){if(run===eRun)erosOff()}
 }
-function award(temp,wait){erosOff();$('grade').hidden=true;eTemp=temp;const G=gradeOf(temp);
-  eWait=setTimeout(()=>{$('grade').hidden=false;$('grade').classList.toggle('top',G==='A'||G==='B');$('grade').firstChild.textContent=G;$('grade').setAttribute('aria-label',G+'등급, 에로스 다시 보기');eWait=setTimeout(()=>eros(temp),1100)},wait)}
+let aOK=false, hush=false;
+function award(temp,wait){erosOff();$('grade').hidden=true;eTemp=temp;const G=gradeOf(temp),still=hush;hush=false;if(G==='A')aOK=true;
+  eWait=setTimeout(()=>{$('grade').hidden=false;$('grade').classList.toggle('top',G==='A'||G==='B');$('grade').firstChild.textContent=G;$('grade').setAttribute('aria-label',G+'등급, 에로스 다시 보기');bellShow();if(!still)eWait=setTimeout(()=>eros(temp),1100)},wait)}
 $('grade').onclick=()=>eros(eTemp);$('skipE').onclick=erosOff;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('eros').hidden)erosOff()});
 
@@ -393,7 +410,7 @@ function begin(){
   $('pm').classList.toggle('guest',!isHost);reset();
 }
 function reset(){
-  clearTimeout(timer);rounds=[];pend=[null,null];busy=false;hearts=[];$('grade').hidden=true;erosOff();cool();kick();shown=36.5;$('temp').hidden=true;$('log').innerHTML='';
+  clearTimeout(timer);rounds=[];pend=[null,null];busy=false;hearts=[];aOK=false;$('bell').hidden=$('grade').hidden=true;erosOff();cool();kick();shown=36.5;$('temp').hidden=true;$('log').innerHTML='';
   $('end').hidden=true;controls(true);prompt_();
 }
 function controls(on){$('pads').hidden=!on||mode!=='solo';$('pm').hidden=!on||mode!=='duo'||sensorOn;$('sensor').hidden=!on||mode!=='duo'||sensorOn}
@@ -487,14 +504,19 @@ const mk=id=>id?new Peer(id,window.PEER_OPTS||{}):new Peer(window.PEER_OPTS||{})
 const WHY={'peer-unavailable':'그 숫자의 방이 없어요. 상대 폰에 숫자가 떠 있는지 확인하세요','unavailable-id':'잠시 후 다시 방을 만들어 주세요','browser-incompatible':'이 브라우저는 폰끼리 연결할 수 없어요'};
 function fail(t){if(!peer&&!conn)return;bye();show('duo');$('linkMsg').textContent=t}
 const num=v=>typeof v==='number'&&isFinite(v);
-function wire(c){
+let code='', key='';
+function wire(c,back=false){
   conn=c;
-  const hi=()=>{tell({k:'hi',name:nm('me',isHost?'하나':'둘')});if(!isHost){bestRtt=1e9;for(let i=0;i<8;i++)setTimeout(()=>tell({k:'ping',t:Date.now()}),i*180)}};
+  const hi=()=>{tell({k:'hi',name:nm('me',isHost?'하나':'둘'),key:isHost?key:undefined});if(back)tell({k:'near',on:near.on});if(!isHost){bestRtt=1e9;for(let i=0;i<8;i++)setTimeout(()=>tell({k:'ping',t:Date.now()}),i*180)}};
   if(c.open)hi();else c.on('open',hi);
   c.on('data',m=>{
-    if(c!==conn||!m)return;
-    if(m.k==='hi'){const o=String(m.name||'상대').slice(0,10),me=nm('me',isHost?'하나':'둘');names=isHost?[me,o]:[o,me];types=['',''];mode='duo';begin()}
-    else if(m.k==='next'&&(view==='mbti'||view==='play'&&rounds.length>=ROUNDS))stage2();
+    if(c!==conn||!m)return;near.seen=Date.now();
+    if(m.k==='hi'&&back)nearSay();
+    else if(m.k==='near'){near.peer=!!m.on;if(!near.peer)near.you=null;else if(near.on)sendLoc();if(view==='near')nearSay();else bellShow()}
+    else if(m.k==='loc'&&near.on&&near.peer&&num(m.la)&&num(m.lo)&&num(m.ac)){near.you={la:m.la,lo:m.lo,ac:m.ac};measure()}
+    else if(m.k==='fan'&&near.on&&near.peer&&near.armed)fanfare();
+    else if(m.k==='hi'){if(!isHost)key=String(m.key||'');const o=String(m.name||'상대').slice(0,10),me=nm('me',isHost?'하나':'둘');names=isHost?[me,o]:[o,me];types=['',''];mode='duo';begin()}
+    else if(m.k==='next'&&(view==='mbti'||(view==='play'||view==='near')&&rounds.length>=ROUNDS))stage2();
     else if(m.k==='quiz'&&view==='mbti'&&!types[isHost?1:0])$('mMsg').textContent=m.off?(types[mine()]?'상대가 고르기를 기다리고 있어요':'내 MBTI를 고르세요'):types[mine()]?'상대가 MBTI를 알아보는 중이에요. 잠깐만 기다려 주세요':'상대는 MBTI를 알아보는 중이에요. 내 MBTI를 고르세요';
     else if(m.k==='type'&&view==='mbti'&&okType(m.t))pickType(isHost?1:0,m.t);
     else if(m.k==='ping'&&num(m.t))tell({k:'pong',t:m.t,h:Date.now()});
@@ -502,23 +524,28 @@ function wire(c){
     else if(m.k==='bump'&&isHost&&num(m.t)&&num(m.f))bump(1,m.t,clamp(m.f));
     else if(m.k==='round'&&!isHost&&m.r&&['size','n','temp','dt'].every(k=>num(m.r[k])))land({size:clamp(m.r.size),n:clamp(Math.round(m.r.n),0,60),temp:m.r.temp,dt:m.r.dt});
     else if(m.k==='miss'&&!isHost)miss();
-    else if(m.k==='again'&&(view==='play'||view==='mbti'))begin();
+    else if(m.k==='again'&&(view==='play'||view==='mbti'||view==='near'))begin();
   });
-  c.on('close',()=>{if(c===conn)fail('상대 폰과 연결이 끊겼어요. 다시 연결해 주세요')});
+  c.on('close',()=>{if(c===conn&&near.on){conn=null;nearSay()}else if(c===conn)fail('상대 폰과 연결이 끊겼어요. 다시 연결해 주세요')});
 }
 function watch(p){
-  p.on('error',e=>{if(p===peer&&!(conn?.open))fail(WHY[e.type]||'연결하지 못했어요. 인터넷을 확인하고 다시 해 보세요')});
+  p.on('error',e=>{if(p===peer&&!near.on&&!(conn?.open))fail(WHY[e.type]||'연결하지 못했어요. 인터넷을 확인하고 다시 해 보세요')});
   p.on('disconnected',()=>{if(p===peer&&!p.destroyed)try{p.reconnect()}catch{}});
 }
-$('make').onclick=()=>{
-  bye();isHost=true;const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
-  $('code').textContent=code;$('waitMsg').textContent='방을 여는 중…';show('wait');
+function openHost(){
   const p=peer=mk(PRE+code);watch(p);
   p.on('open',()=>{if(p===peer&&!conn)$('waitMsg').textContent='상대를 기다리고 있어요. 이 화면을 켜 두세요'});
-  p.on('connection',c=>{if(p!==peer||conn){c.on('open',()=>c.close());return}wire(c)});
+  p.on('connection',c=>{const back=!!key&&c.metadata?.key===key;
+    if(p!==peer||!back&&(conn||near.on)){c.on('open',()=>c.close());return}
+    if(conn){const o=conn;conn=null;o.close()}wire(c,back)});
+}
+$('make').onclick=()=>{
+  bye();isHost=true;key=Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('');code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  $('code').textContent=code;$('waitMsg').textContent='방을 여는 중…';show('wait');
+  openHost();
 };
 $('join').onclick=()=>{
-  const code=$('inCode').value.replace(/\D/g,'');if(code.length!==6){$('linkMsg').textContent='6자리 숫자를 입력하세요';return}
+  code=$('inCode').value.replace(/\D/g,'');if(code.length!==6){$('linkMsg').textContent='6자리 숫자를 입력하세요';return}
   bye();isHost=false;$('linkMsg').textContent='연결하는 중…';const p=peer=mk();watch(p);
   p.on('open',()=>{if(p===peer&&!conn)wire(p.connect(PRE+code,{reliable:true}))});
   setTimeout(()=>{if(p===peer&&!conn?.open)fail('연결이 오래 걸려요. 두 폰을 같은 와이파이에 연결하고 다시 해 보세요')},15000);
@@ -526,7 +553,90 @@ $('join').onclick=()=>{
 $('inCode').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
 $('goGift').onclick=()=>show('gift');
 $('share').onclick=e=>give('사랑의 온도',e.currentTarget,location.href.split('#')[0]);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='play')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(view==='play'||view==='near'))navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
+
+/* ---------- 가까워지면 팡파레: A등급인 두 사람이 모두 허락했을 때만 ---------- */
+const NEAR=30, FAR=80; // m. 한 번 울리면 FAR보다 멀어졌다가 와야 다시 울린다
+var near={on:false,peer:false,me:null,you:null,armed:false,far:0,level:0,watch:null,beat:0,seen:0}, actx=null;
+function bellShow(){const ok=aOK&&mode==='duo'&&!!conn?.open&&(view==='play'&&rounds.length>=ROUNDS||view==='mbti'&&!!mTemp);$('bell').hidden=!ok;$('bell').classList.toggle('call',near.peer);$('bell').lastChild.innerHTML=near.peer?'상대가<br>기다려요':'가까워지면<br>팡파레'}
+$('bell').onclick=()=>{erosOff();show('near');$('ttl').textContent='가까워지면 팡파레';$('temp').hidden=true;$('nTell').hidden=$('nYes').hidden=false;$('nTry').hidden=true;$('nNo').textContent='결과로 돌아가기';nearSay();kick()};
+function nearSay(t){if(view!=='near')return;
+  $('nMsg').textContent=t||(!near.on?(near.peer?'상대는 허락했어요. 나도 허락할까요?':'서로 가까이 오면 팡파레를 울릴까요?')
+    :!conn?.open?'상대 폰을 다시 찾는 중이에요':!near.peer?'상대의 허락을 기다리고 있어요':!near.me||!near.you?'서로의 위치를 찾는 중이에요'
+    :near.level===4?(near.armed?'바로 곁이에요!':'지금 함께 있네요. 멀어졌다 다시 가까워지면 울려요'):['','아직 멀리 있어요','같은 동네쯤에 있어요','꽤 가까워졌어요'][near.level]||'위치 신호가 약해요. 하늘이 보이는 곳이 좋아요')}
+$('nYes').onclick=()=>{
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  try{actx=actx||new (window.AudioContext||webkitAudioContext)();actx.resume()}catch{}
+  if(!navigator.geolocation)return nearSay('이 기기에서는 위치를 쓸 수 없어요');
+  Object.assign(near,{on:true,me:null,armed:false,far:0,level:0,seen:Date.now()});tell({k:'near',on:true});
+  $('nTell').hidden=$('nYes').hidden=true;$('nTry').hidden=false;$('nNo').textContent='멈추고 결과로 돌아가기';nearSay();
+  near.watch=navigator.geolocation.watchPosition(x=>{near.me={la:x.coords.latitude,lo:x.coords.longitude,ac:x.coords.accuracy};sendLoc();measure()},
+    e=>{if(e.code!==1)return near.me||nearSay('위치를 찾는 중이에요. 하늘이 보이는 곳이 좋아요');nearStop();$('nTell').hidden=$('nYes').hidden=false;$('nTry').hidden=true;nearSay('위치 사용이 거부됐어요. 폰 설정에서 이 앱의 위치를 허용해 주세요')},
+    {enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+  near.beat=setInterval(pulse,3000);
+};
+function nearStop(){if(!near.on)return;near.on=false;navigator.geolocation.clearWatch(near.watch);clearInterval(near.beat);near.me=near.you=null;near.armed=false;near.level=0;tell({k:'near',on:false})}
+function sendLoc(){if(near.on&&near.peer&&near.me)tell({k:'loc',...near.me})}
+function pulse(){ // 3초마다 안부를 보내고, 끊겼으면 다시 잇는다
+  if(conn?.open&&near.peer&&Date.now()-near.seen>13000){const c=conn;conn=null;near.you=null;try{c.close()}catch{}}
+  if(conn?.open){near.peer&&near.me?sendLoc():tell({k:'near',on:true});return}
+  nearSay();
+  if(!peer||peer.destroyed){if(isHost)openHost();else{peer=mk();watch(peer)}}
+  else if(peer.disconnected)try{peer.reconnect()}catch{}
+  else if(!isHost&&peer.open){if(conn&&Date.now()-near.tried<8000)return;const o=conn;conn=null;try{o?.close()}catch{}near.tried=Date.now();wire(peer.connect(PRE+code,{reliable:true,metadata:{key}}),true)}
+}
+function metres(a,b){const k=Math.PI/180,x=Math.sin((b.la-a.la)*k/2),y=Math.sin((b.lo-a.lo)*k/2);return 12742000*Math.asin(Math.min(1,Math.sqrt(x*x+Math.cos(a.la*k)*Math.cos(b.la*k)*y*y)))}
+function measure(){
+  const{me,you}=near;if(!near.on||!near.peer||!me||!you)return;
+  if(Math.max(me.ac,you.ac)>120){near.level=0;nearSay();return}
+  const d=metres(me,you)-Math.min(15,(me.ac+you.ac)/4);near.level=d<=NEAR?4:d<=FAR?3:d<=300?2:1;
+  near.far=d>FAR?near.far+1:0;if(near.far>=2)near.armed=true;
+  if(near.armed&&near.level===4){tell({k:'fan'});fanfare()}else nearSay();kick();
+}
+$('nNo').onclick=()=>{nearStop();hush=true;
+  if(types[0]&&types[1]){show('mbti');who();boilNow()}
+  else{show('play');who();controls(false);$('temp').hidden=false;finish(rounds.reduce((t,x)=>t+x.temp,0)/rounds.length)}};
+function drawNear(now){ // 가까울수록 두 하트가 모인다
+  const n=near,gap=[.3,.3,.26,.21,.13][n.on&&n.peer?n.level:0]*Math.min(W,440),y=H*.52,b=1+(calm?0:.05*Math.sin(now/260)),s=Math.min(W,H)*.14,lit=n.on&&n.peer&&conn?.open;
+  n.x=n.x===undefined||calm?gap:n.x+(gap-n.x)*.05;
+  for(const[d,c,on]of[[-1,'#e5173f',isHost?n.on:n.peer],[1,'#2746d8',isHost?n.peer:n.on]]){const x=W/2+d*n.x;
+    if(on)for(let i=0;i<3;i++){const u=calm?(i+1)/4:frac(now/2600+i/3);g.globalAlpha=(1-u)*.55;g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.arc(x,y,s*(1+u*1.5),0,7);g.stroke()}
+    g.globalAlpha=on?1:.35;one(x,y,s*(on?b:1),0,c)}
+  g.globalAlpha=1;if(lit){g.strokeStyle='#ffc83a';g.lineWidth=5;g.lineCap='round';g.setLineDash([1,13]);g.lineDashOffset=calm?0:-now/40;g.beginPath();g.moveTo(W/2-n.x+s,y);g.quadraticCurveTo(W/2,y-H*.32,W/2+n.x-s,y);g.stroke();g.setLineDash([])}
+  if(!calm)raf=requestAnimationFrame(draw);
+}
+function brass(){ // 직접 지은 짧은 팡파레
+  if(!actx)return;actx.resume?.();const T=actx.currentTime+.06,out=actx.createDynamicsCompressor(),vol=actx.createGain();vol.gain.value=.55;out.connect(vol).connect(actx.destination);
+  const note=(m,t,d,v=.16)=>{const f=440*2**((m-69)/12),lp=actx.createBiquadFilter(),a=actx.createGain();lp.type='lowpass';lp.Q.value=1.2;lp.frequency.setValueAtTime(f*1.5,T+t);lp.frequency.linearRampToValueAtTime(f*6,T+t+.05);lp.frequency.linearRampToValueAtTime(f*3,T+t+d);
+    a.gain.setValueAtTime(0,T+t);a.gain.linearRampToValueAtTime(v,T+t+.025);a.gain.setValueAtTime(v*.8,T+t+d*.75);a.gain.linearRampToValueAtTime(0,T+t+d);lp.connect(a).connect(out);
+    for(const x of[-6,5]){const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=x;o.connect(lp);o.start(T+t);o.stop(T+t+d+.02)}};
+  const chord=(ms,t,d,v)=>ms.forEach(m=>note(m,t,d,v));
+  [0,.14,.28].forEach(t=>chord([67,60],t,.12));chord([72,64],.42,.4);chord([67,60],.84,.13);chord([72,64],.98,.13);chord([76,67],1.12,.46);
+  [1.62,1.76,1.9].forEach(t=>chord([74,71,67],t,.12));chord([79,76,72,60,48],2.06,1.5,.13);
+  [84,88,91,96,100].forEach((m,i)=>{const o=actx.createOscillator(),a=actx.createGain(),t=T+2.1+i*.09;o.frequency.value=440*2**((m-69)/12);a.gain.setValueAtTime(.09,t);a.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(a).connect(out);o.start(t);o.stop(t+1.25)});
+}
+let fanRun=0;
+function fanfare(test=false){
+  if(!test){near.armed=false;near.far=0}
+  const id=++fanRun,box=$('fan'),c=box.querySelector('canvas'),x=c.getContext('2d'),t0=performance.now();
+  box.querySelector('p').textContent=test?'이렇게 울려요!':`${josa(names[0],'과','와')} ${names[1]},\n지금 곁에 있어요!`;box.hidden=false;brass();
+  try{navigator.vibrate?.([90,50,90,50,90,50,400])}catch{}
+  const d=Math.min(devicePixelRatio||1,2),w=box.clientWidth,h=box.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+  const heart=(X,Y,s,a,col)=>{x.save();x.translate(X,Y);x.rotate(a);x.scale(s,s);x.fillStyle=col;x.fill(HEART);x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(-.5,-.55,.2,.12,-.6,0,7);x.fill();x.restore()};
+  const horn=(X,Y,a,m,k)=>{x.save();x.translate(X,Y);x.scale(m,1);x.rotate(a);x.scale(k,k);x.lineJoin='round';x.lineWidth=.07;x.strokeStyle='#4b0a1e';
+    for(const q of['M-1.5-.07H.45C.8-.1 1-.25 1.15-.5V.5C1 .25 .8.1 .45.07H-1.5Z','M-1.62-.13h.14v.26h-.14Z']){const P=new Path2D(q);x.fillStyle='#ffc83a';x.fill(P);x.stroke(P)}
+    x.beginPath();x.roundRect(-.95,.07,1.05,.3,.15);x.lineWidth=.2;x.stroke();x.lineWidth=.08;x.strokeStyle='#ffc83a';x.stroke();x.restore()};
+  const f=n=>{if(id!==fanRun||box.hidden)return;const t=calm?2.6:(n-t0)/1000,cx=w/2,cy=h*.52,m=Math.min(w,h*.6);
+    x.fillStyle='#e5173f';x.fillRect(0,0,w,h);x.fillStyle='#ff5a63';for(let i=0;i<14;i++){const a=i/14*6.2832+t*.25;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,h,a,a+.224);x.fill()}
+    const G=x.createRadialGradient(cx,cy,0,cx,cy,m*.75);G.addColorStop(0,'rgba(255,225,120,.95)');G.addColorStop(1,'rgba(255,200,58,0)');x.fillStyle=G;x.fillRect(0,0,w,h);
+    const near1=1-(1-clamp(t/.9))**3,b=1+.07*Math.sin(t*9);heart(cx+(w*.7*(1-near1)+m*.13),cy-m*.02,m*.23*b,.16,'#2746d8');heart(cx-(w*.7*(1-near1)+m*.11),cy+m*.02,m*.26*b,-.14,'#ff2d55');
+    const puff=1+.05*Math.sin(t*26);horn(w*.17,h*.82,-.75,1,m*.17*puff);horn(w*.83,h*.82,-.75,-1,m*.17*puff);
+    for(let i=0;i<90;i++){const L=i%2?1:-1,q=t-.3-rnd(i)*2.4;if(q<0)continue;const v=.55+.75*rnd(i+50),X=cx-L*w*.3+L*w*q*(.1+.32*rnd(i+90))*.8,Y=h*.74-h*v*q*.95+h*.42*q*q;if(Y>h+30)continue;heart(X,Y,m*(.016+.03*rnd(i+20)),q*(3+4*rnd(i+7)),['#ffc83a','#ffe48a','#ffffff','#ffb0bd'][i%4])}
+    if(!calm)requestAnimationFrame(f)};
+  requestAnimationFrame(f);setTimeout(()=>{if(id===fanRun)fanOff()},7000);nearSay();
+}
+const fanOff=()=>{fanRun++;$('fan').hidden=true};
+$('fanX').onclick=fanOff;$('nTry').onclick=()=>fanfare(true);
 
 /* ---------- 설치 ---------- */
 const UA=navigator.userAgent, iOS=/iPhone|iPad|iPod/.test(UA)||(/Mac/.test(UA)&&navigator.maxTouchPoints>1), phone=iOS||/Android/.test(UA);
