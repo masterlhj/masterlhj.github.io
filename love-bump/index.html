@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>사랑의 온도</title>
-<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
+<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Lee Hong-jae">
 <meta name="theme-color" content="#ffc4cf">
@@ -49,11 +49,20 @@ button:disabled{opacity:.5}
 #stage{position:relative;flex:1 1 260px;min-height:260px;margin-inline:-16px}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #temp{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);text-align:center;font-size:clamp(64px,21vw,104px);line-height:1;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;pointer-events:none}
+#grade{position:absolute;right:14px;top:4px;padding:0;background:none;color:var(--ink);display:grid;justify-items:center;gap:2px;font-size:13px}
+#grade b{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:4px solid var(--ink);background:var(--paper);font-size:42px;line-height:1;font-weight:400;transform:rotate(8deg);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+#grade.top b{background:#ffc83a}
+@keyframes pop{from{transform:scale(0) rotate(-60deg)}}
+#eros{position:fixed;inset:0;z-index:8;background:#3a0d40;overflow:hidden;animation:fade .4s}
+#eros canvas{display:block}
+@keyframes fade{from{opacity:0}}
+#cap{position:absolute;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));text-align:center;font:29px/1.2 Jua,"Apple SD Gothic Neo",sans-serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#skipE{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));min-height:46px;font-size:17px;background:rgb(255 244 245/.92);color:var(--ink)}
 #who{display:flex;justify-content:space-between;gap:12px;font-size:17px;padding-block:4px}
 #who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
 #na{color:#b80f30}#nb{color:var(--b);text-align:right}
 </style>
-<div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="temp" class="num" role="status" hidden></div></div>
+<div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="temp" class="num" role="status" hidden></div><button id="grade" hidden><b></b><span>다시 보기</span></button></div>
 <div id="who" hidden><span id="na"></span><span id="nb"></span></div>
 
 <style>
@@ -146,7 +155,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 <ol id="axes"></ol>
 <button id="mSend">1·2단계 결과 보내기</button>
 <div class="two"><button id="rePick" class="link">MBTI 다시 고르기</button><button id="restart" class="link">1단계부터 다시</button></div>
-<p class="note">네 글자의 같고 다름에 점수를 매긴 재미용 궁합이에요.</p>
+<p class="note">A 90° · B 80° · C 70° · D 60° 이상, 그 아래 F. 재미용이에요.</p>
 </div>
 </section>
 
@@ -156,10 +165,11 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 <button id="sensor" hidden>범핑 센서 켜기</button>
 <div class="two" id="pads" hidden><button class="pad" id="pa"><i></i><b>꾹 눌렀다 떼기</b></button><button class="pad" id="pb"><i></i><b>꾹 눌렀다 떼기</b></button></div>
 <button class="pad" id="pm" style="min-height:64px" hidden><i></i><b>센서 대신 꾹 눌렀다 떼기</b></button>
-<div id="end" hidden><button id="next" style="width:100%">2단계로 넘기기</button><div class="two"><button id="again" class="link">1단계 다시 재기</button><button id="send" class="link">결과 보내기</button></div></div>
+<div id="end" hidden><button id="next" style="width:100%">2단계로 넘기기</button><div class="two"><button id="again" class="link">1단계 다시 재기</button><button id="send" class="link">결과 보내기</button></div><p class="note">A 90° · B 80° · C 70° · D 60° 이상, 그 아래 F. 재미용이에요.</p></div>
 </section>
 <footer id="by" lang="en" style="text-align:center;font-size:14px;padding-top:12px;line-height:1.45"><strong style="display:block;font-size:15px">AIQUANTUM RESEARCH CENTER</strong>Made by Lee Hong-jae</footer>
 </main>
+<div id="eros" hidden><p id="cap" role="status"></p><button id="skipE">건너뛰기</button></div>
 
 <script src="peerjs.min.js"></script>
 <script>
@@ -192,7 +202,7 @@ function vessel(line){
   g.restore();
 }
 function draw(now){
-  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);let moving=boil&&!calm;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
+  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);let moving=boil&&!calm&&$('eros').hidden;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
   g.save();if(boil&&!calm&&hot>.5)g.translate(Math.sin(now/38)*R*.012*(hot-.5)*2,0);
   vessel(false);const fly=[];
   g.save();g.translate(cx,cy);g.scale(R,R);g.clip(HEART);g.scale(1/R,1/R);g.translate(-cx,-cy);
@@ -247,7 +257,7 @@ ro.observe(cv);
 const views=['get','gift','home','duo','wait','solo','mbti','play'];
 let view='', mode='', names=['',''], types=['',''], mTemp=0, bTemp=0, rounds=[], busy=false, pend=[null,null], timer=0;
 let peer=null, conn=null, isHost=true, offset=0, bestRtt=1e9, sensorOn=false, lock=null;
-function show(v){view=v;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=v!=='play'&&v!=='mbti';$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':'');cool();
+function show(v){view=v;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=v!=='play'&&v!=='mbti';$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':'');$('grade').hidden=true;erosOff();cool();
   if(v!=='play'&&v!=='mbti')$('temp').hidden=true;
   if(v==='home'){hearts=[];pour(74,.55,true)}}
 const say=t=>$('msg').textContent=t;
@@ -260,6 +270,22 @@ const TYPES=['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ESF
 for(const i of['t1','t2']){$(i).innerHTML='<option value="">골라 주세요</option>'+TYPES.map(t=>`<option>${t}</option>`).join('');$(i).value=load(i);if($(i).selectedIndex<0)$(i).value='';$(i).onchange=e=>save(i,e.target.value)}
 $('grid').innerHTML=TYPES.map(t=>`<button aria-pressed="false">${t}</button>`).join('');
 const nm=(i,d)=>$(i).value.trim()||d;
+
+/* ---------- 등급과 에로스 ---------- */
+const GRADES=[[90,'A'],[80,'B'],[70,'C'],[60,'D'],[-1e9,'F']], gradeOf=t=>GRADES.find(x=>+t.toFixed(1)>=x[0])[1];
+let eStop=null,eWait=0,eRun=0,eTemp=0;
+function erosOff(){eRun++;clearTimeout(eWait);eStop?.();eStop=null;$('eros').hidden=true;kick()}
+async function eros(temp){
+  erosOff();const run=eRun,G=gradeOf(temp),miss=temp.toFixed(1)<80;
+  try{const m=await import('./eros.js');if(run!==eRun)return;
+    $('cap').textContent='';$('eros').hidden=false;
+    eStop=m.play($('eros'),{miss,still:calm?6.9:null,onHit:()=>{$('cap').textContent=miss?`${G}등급, 빗나갔어요!`:`${G}등급, 사랑에 명중!`;try{navigator.vibrate?.(miss?[30,60,30]:[60,40,140])}catch{}},onEnd:()=>{if(run===eRun)erosOff()}});$('skipE').focus({preventScroll:true})
+  }catch(e){if(run===eRun)erosOff()}
+}
+function award(temp,wait){erosOff();$('grade').hidden=true;eTemp=temp;const G=gradeOf(temp);
+  eWait=setTimeout(()=>{$('grade').hidden=false;$('grade').classList.toggle('top',G==='A'||G==='B');$('grade').firstChild.textContent=G;$('grade').setAttribute('aria-label',G+'등급, 에로스 다시 보기');eWait=setTimeout(()=>eros(temp),1100)},wait)}
+$('grade').onclick=()=>eros(eTemp);$('skipE').onclick=erosOff;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('eros').hidden)erosOff()});
 
 /* ---------- MBTI 온도: 글자별 [같을 때, 다를 때] 점수와 말 ---------- */
 const AXES=[[13,22,'둘의 에너지가 비슷해요','서로 끌어 주고 쉬게 해 줘요'],[40,8,'말이 척척 통해요','보는 눈이 달라 배울 게 많아요'],[20,13,'마음을 푸는 방식이 같아요','머리와 가슴이 서로 채워 줘요'],[11,18,'생활 리듬이 닮았어요','계획과 즉흥이 균형을 이뤄요']];
@@ -291,10 +317,10 @@ function pickType(side,t){types[side]=t;who();if(types[0]&&types[1])boilNow();el
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('grid').children)x.setAttribute('aria-pressed',String(x===b));tell({k:'type',t:b.textContent});pickType(mine(),b.textContent)};
 $('boilIt').onclick=()=>{const a=okType($('t1').value),b=okType($('t2').value);if(!a||!b){$('mMsg').textContent='아직 고르지 않은 MBTI가 있어요';return}types=[a,b];who();boilNow()};
 function boilNow(){
-  const m=match(...types),w=MB.find(x=>m.temp>=x[0])[1];mTemp=m.temp;
+  const m=match(...types),w=MB.find(x=>m.temp>=x[0])[1];mTemp=m.temp;award(m.temp,2100);
   $('mMsg').textContent=w;$('grid').hidden=true;$('pair').hidden=true;$('mEnd').hidden=false;
   $('axes').innerHTML=m.ax.map(x=>`<li><b>${x.l}</b><span>${x.t}</span><span>+${x.p}</span></li>`).join('');
-  mText=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도! 1단계 폰 부딪치기 ${bTemp.toFixed(1)}°, 2단계 MBTI(${types[0]}·${types[1]}) ${m.temp.toFixed(1)}°. ${w}`;
+  mText=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도! 1단계 폰 부딪치기 ${bTemp.toFixed(1)}°(${gradeOf(bTemp)}등급), 2단계 MBTI(${types[0]}·${types[1]}) ${m.temp.toFixed(1)}°(${gradeOf(m.temp)}등급). ${w}`;
   heatUp((m.temp-36.5)/63.5,true);shown=36.5;count(m.temp);
 }
 $('next').onclick=$('rePick').onclick=()=>{tell({k:'next'});stage2()};
@@ -303,11 +329,11 @@ $('mSend').onclick=e=>give(mText,e.currentTarget);
 
 function begin(){
   if(view!=='play')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});
-  types=['',''];show('play');who();
+  types=['',''];import('./eros.js').catch(()=>{});show('play');who();
   $('pm').classList.toggle('guest',!isHost);reset();
 }
 function reset(){
-  clearTimeout(timer);rounds=[];pend=[null,null];busy=false;hearts=[];cool();kick();shown=36.5;$('temp').hidden=true;$('log').innerHTML='';
+  clearTimeout(timer);rounds=[];pend=[null,null];busy=false;hearts=[];$('grade').hidden=true;erosOff();cool();kick();shown=36.5;$('temp').hidden=true;$('log').innerHTML='';
   $('end').hidden=true;controls(true);prompt_();
 }
 function controls(on){$('pads').hidden=!on||mode!=='solo';$('pm').hidden=!on||mode!=='duo'||sensorOn;$('sensor').hidden=!on||mode!=='duo'||sensorOn}
@@ -349,9 +375,9 @@ const BANDS=[[88,'펄펄 끓어요. 지금 바로 안아 주세요'],[76,'뜨겁
 let result='';
 function finish(m){const b=BANDS.find(x=>m>=x[0])[1];
   say(`${josa(names[0],'과','와')} ${names[1]}: ${b}`);
-  result=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도는 ${m.toFixed(1)}°! ${b}. 하트 ${rounds.reduce((s,r)=>s+r.n,0)}개`; 
+  result=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도는 ${m.toFixed(1)}°, ${gradeOf(m)}등급! ${b}. 하트 ${rounds.reduce((s,r)=>s+r.n,0)}개`; 
   heatUp(clamp((m-36.5)/63.5),false);
-  $('end').hidden=false}
+  $('end').hidden=false;award(m,0)}
 $('again').onclick=()=>{tell({k:'again'});reset()};
 async function give(text,btn,url){
   if(navigator.share){try{await navigator.share(url?{title:text,url}:{text});return}catch(e){if(e.name==='AbortError')return}}
