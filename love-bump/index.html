@@ -56,9 +56,9 @@ button:disabled{opacity:.5}
 #bell{position:absolute;left:14px;top:4px;display:grid;justify-items:center;gap:3px;padding:8px 10px;min-height:0;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;font-size:13px;line-height:1.2}
 #bell svg{width:26px;height:26px;fill:#ffc83a;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
 #bell.call{background:#ffc83a;animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-#fan{position:fixed;inset:0;z-index:10;background:#e5173f;animation:fade .3s}
+#fan{position:fixed;inset:0;z-index:10;background:#3a0a3a;animation:fade .3s}
 #fan canvas{position:absolute;inset:0;width:100%;height:100%}
-#fan p{position:absolute;left:16px;right:16px;top:calc(14% + env(safe-area-inset-top));text-align:center;white-space:pre-line;font:34px/1.25 Jua,"Apple SD Gothic Neo",sans-serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#fan p{position:absolute;left:16px;right:16px;top:calc(5% + env(safe-area-inset-top));text-align:center;white-space:pre-line;font:34px/1.25 Jua,"Apple SD Gothic Neo",sans-serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
 #fan button{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink)}
 #eros{position:fixed;inset:0;z-index:8;background:#3a0d40;overflow:hidden;animation:fade .4s}
 #eros canvas{display:block}
@@ -588,7 +588,7 @@ function walk(){ // 연습: 가상 상대가 멀어졌다가 돌아온다
   const road=[4,3,2,1,1,2,3,4];let i=0;
   const step=()=>{near.level=road[i];near.armed=i>=3;nearSay();kick();
     if(++i<road.length)near.sim=setTimeout(step,1800);
-    else{fanfare();near.sim=setTimeout(()=>{nearStop();$('nYes').hidden=$('nTry').hidden=false;$('nYes').textContent='한 번 더 출발시키기';nearSay('팡파레가 잘 울렸나요?');kick()},7200)}};step();
+    else{fanfare();near.sim=setTimeout(()=>{nearStop();$('nYes').hidden=$('nTry').hidden=false;$('nYes').textContent='한 번 더 출발시키기';nearSay('팡파레가 잘 울렸나요?');kick()},8200)}};step();
 }
 $('goAlone').onclick=()=>{practice=true;mode='solo';isHost=true;names=['나','가상 상대'];rounds=[];aOK=false;stage2()};
 function sendLoc(){if(near.on&&near.peer&&near.me)tell({k:'loc',...near.me})}
@@ -620,8 +620,9 @@ function drawNear(now){ // 가까울수록 두 하트가 모인다
   g.globalAlpha=1;if(lit){g.strokeStyle='#ffc83a';g.lineWidth=5;g.lineCap='round';g.setLineDash([1,13]);g.lineDashOffset=calm?0:-now/40;g.beginPath();g.moveTo(W/2-n.x+s,y);g.quadraticCurveTo(W/2,y-H*.32,W/2+n.x-s,y);g.stroke();g.setLineDash([])}
   if(!calm)raf=requestAnimationFrame(draw);
 }
+let brassOut=null;
 function brass(){ // 직접 지은 짧은 팡파레
-  if(!actx)return;actx.resume?.();const T=actx.currentTime+.06,out=actx.createDynamicsCompressor(),vol=actx.createGain();vol.gain.value=1.35;out.connect(vol).connect(actx.destination);
+  if(!actx)return;actx.resume?.();const T=actx.currentTime+.06,out=actx.createDynamicsCompressor(),vol=actx.createGain();vol.gain.value=1.15;brassOut?.disconnect();brassOut=vol;out.connect(vol).connect(actx.destination);booms(out,T-.06);
   const note=(m,t,d,v=.16)=>{const f=440*2**((m-69)/12),lp=actx.createBiquadFilter(),a=actx.createGain();lp.type='lowpass';lp.Q.value=1.2;lp.frequency.setValueAtTime(f*1.5,T+t);lp.frequency.linearRampToValueAtTime(f*6,T+t+.05);lp.frequency.linearRampToValueAtTime(f*3,T+t+d);
     a.gain.setValueAtTime(0,T+t);a.gain.linearRampToValueAtTime(v,T+t+.025);a.gain.setValueAtTime(v*.8,T+t+d*.75);a.gain.linearRampToValueAtTime(0,T+t+d);lp.connect(a).connect(out);
     for(const x of[-6,5]){const o=actx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=x;o.connect(lp);o.start(T+t);o.stop(T+t+d+.02)}};
@@ -629,6 +630,27 @@ function brass(){ // 직접 지은 짧은 팡파레
   [0,.14,.28].forEach(t=>chord([67,60],t,.12));chord([72,64],.42,.4);chord([67,60],.84,.13);chord([72,64],.98,.13);chord([76,67],1.12,.46);
   [1.62,1.76,1.9].forEach(t=>chord([74,71,67],t,.12));chord([79,76,72,60,48],2.06,1.5,.13);
   [84,88,91,96,100].forEach((m,i)=>{const o=actx.createOscillator(),a=actx.createGain(),t=T+2.1+i*.09;o.frequency.value=440*2**((m-69)/12);a.gain.setValueAtTime(.09,t);a.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(a).connect(out);o.start(t);o.stop(t+1.25)});
+}
+// 폭죽: [터지는 때(초), 가로, 세로, 크기, 색, 하트 모양인지]
+const SHELLS=[[.9,.24,.27,1,'#ffc83a',0],[1.35,.78,.33,.9,'#ff6f9f',0],[1.9,.5,.2,1.25,'#ff3d63',1],[2.5,.16,.42,.85,'#7f9bff',0],[2.8,.84,.18,1,'#ffe48a',0],[3.4,.36,.3,1,'#ff9ad0',0],[3.75,.7,.4,1.05,'#ffc83a',1],[4.3,.2,.2,1.1,'#ff6f6f',0],[4.7,.62,.24,.95,'#9fd0ff',0],[5.3,.3,.36,1.1,'#ff3d63',1],[5.45,.74,.28,1.15,'#ffc83a',0],[5.6,.5,.16,1.4,'#ffffff',0]];
+function sparks(x,t,w,h,m){
+  x.save();x.globalCompositeOperation='lighter';x.lineCap='round';
+  SHELLS.forEach(([T,X,Y,S,col,love],k)=>{const cx=X*w,cy=Y*h,q=t-T;
+    if(q<0&&q>-.75){const u=1+q/.75,py=v=>h+(cy-h)*(1-(1-v)**2),px=v=>cx+Math.sin(v*9+k)*4;const G=x.createLinearGradient(0,py(u),0,py(Math.max(0,u-.25)));G.addColorStop(0,'#fff3c0');G.addColorStop(1,'rgba(255,170,60,0)');x.strokeStyle=G;x.lineWidth=3.5;x.beginPath();x.moveTo(px(u),py(u));x.lineTo(px(u-.25),py(Math.max(0,u-.25)));x.stroke();return}
+    if(q<0||q>1.9)return;
+    if(q<.22){const G=x.createRadialGradient(cx,cy,0,cx,cy,m*.5*S);G.addColorStop(0,'rgba(255,250,225,'+(1-q/.22)*.9+')');G.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=G;x.fillRect(0,0,w,h)}
+    const N=love?54:72,at=(i,z)=>{let dx,dy;const a=i/N*6.2832;if(love){const c=Math.sin(a);dx=16*c*c*c/17;dy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/17}else{const v=i%3===0?.55:.86+.2*rnd(i+k*91);dx=Math.cos(a)*v;dy=Math.sin(a)*v}const e=(1-Math.exp(-3*z))*m*.42*S;return[cx+dx*e,cy+dy*e+h*.075*z*z]};
+    const fade=clamp(1-q/1.9)**1.3,tail=.16+.16*q;
+    for(const[wd,al,c]of[[7,.22,col],[2.6,.95,col],[1.1,.9,'#fffbe8']]){x.beginPath();for(let i=0;i<N;i++){if(q>1&&rnd(i+Math.floor(t*18))<.35)continue;const a=at(i,q),b=at(i,Math.max(0,q-tail));x.moveTo(b[0],b[1]);x.lineTo(a[0],a[1])}x.globalAlpha=al*fade;x.lineWidth=wd*S;x.strokeStyle=c;x.stroke()}
+    x.globalAlpha=1});
+  x.restore();
+}
+function booms(out,T0){ // 폭죽 터지는 소리: 쿵 + 타닥타닥
+  const n=actx.sampleRate*2,buf=actx.createBuffer(1,n,actx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;
+  SHELLS.forEach(([T,,,S],k)=>{const t=T0+T;
+    const a=actx.createBufferSource(),f=actx.createBiquadFilter(),g1=actx.createGain();a.buffer=buf;f.type='lowpass';f.frequency.setValueAtTime(1800,t);f.frequency.exponentialRampToValueAtTime(140,t+.45);g1.gain.setValueAtTime(.0001,t);g1.gain.exponentialRampToValueAtTime(.42*S,t+.008);g1.gain.exponentialRampToValueAtTime(.001,t+.6);a.connect(f).connect(g1).connect(out);a.start(t,rnd(k));a.stop(t+.65);
+    const o=actx.createOscillator(),g2=actx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.3);g2.gain.setValueAtTime(.4*S,t);g2.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g2).connect(out);o.start(t);o.stop(t+.42);
+    const c=actx.createBufferSource(),hp=actx.createBiquadFilter(),g3=actx.createGain();c.buffer=buf;hp.type='highpass';hp.frequency.value=3200;g3.gain.setValueAtTime(0,t);for(let i=0;i<16;i++){const z=t+.3+rnd(i+k*17)*.9;g3.gain.setValueAtTime(.13*(1-i/22),z);g3.gain.setTargetAtTime(0,z+.004,.008)}c.connect(hp).connect(g3).connect(out);c.start(t+.28,.2);c.stop(t+1.35)});
 }
 let fanRun=0;
 function fanfare(test=false){
@@ -641,16 +663,16 @@ function fanfare(test=false){
   const horn=(X,Y,a,m,k)=>{x.save();x.translate(X,Y);x.scale(m,1);x.rotate(a);x.scale(k,k);x.lineJoin='round';x.lineWidth=.07;x.strokeStyle='#4b0a1e';
     for(const q of['M-1.5-.07H.45C.8-.1 1-.25 1.15-.5V.5C1 .25 .8.1 .45.07H-1.5Z','M-1.62-.13h.14v.26h-.14Z']){const P=new Path2D(q);x.fillStyle='#ffc83a';x.fill(P);x.stroke(P)}
     x.beginPath();x.roundRect(-.95,.07,1.05,.3,.15);x.lineWidth=.2;x.stroke();x.lineWidth=.08;x.strokeStyle='#ffc83a';x.stroke();x.restore()};
-  const f=n=>{if(id!==fanRun||box.hidden)return;const t=calm?2.6:(n-t0)/1000,cx=w/2,cy=h*.52,m=Math.min(w,h*.6);
-    x.fillStyle='#e5173f';x.fillRect(0,0,w,h);x.fillStyle='#ff5a63';for(let i=0;i<14;i++){const a=i/14*6.2832+t*.25;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,h,a,a+.224);x.fill()}
-    const G=x.createRadialGradient(cx,cy,0,cx,cy,m*.75);G.addColorStop(0,'rgba(255,225,120,.95)');G.addColorStop(1,'rgba(255,200,58,0)');x.fillStyle=G;x.fillRect(0,0,w,h);
-    const near1=1-(1-clamp(t/.9))**3,b=1+.07*Math.sin(t*9);heart(cx+(w*.7*(1-near1)+m*.13),cy-m*.02,m*.23*b,.16,'#2746d8');heart(cx-(w*.7*(1-near1)+m*.11),cy+m*.02,m*.26*b,-.14,'#ff2d55');
+  const f=n=>{if(id!==fanRun||box.hidden)return;const t=calm?2.6:(n-t0)/1000,cx=w/2,cy=h*.58,m=Math.min(w,h*.6);
+    const sky=x.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#190528');sky.addColorStop(.6,'#5a0f45');sky.addColorStop(1,'#c02a5a');x.fillStyle=sky;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,120,140,.09)';for(let i=0;i<14;i++){const a=i/14*6.2832+t*.25;x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,h,a,a+.224);x.fill()}
+    const G=x.createRadialGradient(cx,cy,0,cx,cy,m*.75);sparks(x,t,w,h,m);G.addColorStop(0,'rgba(255,215,110,.7)');G.addColorStop(1,'rgba(255,200,58,0)');x.fillStyle=G;x.fillRect(0,0,w,h);
+    const near1=1-(1-clamp(t/.9))**3,b=1+.07*Math.sin(t*9);heart(cx+(w*.7*(1-near1)+m*.1),cy-m*.02,m*.18*b,.16,'#2746d8');heart(cx-(w*.7*(1-near1)+m*.09),cy+m*.02,m*.2*b,-.14,'#ff2d55');
     const puff=1+.05*Math.sin(t*26);horn(w*.17,h*.82,-.75,1,m*.17*puff);horn(w*.83,h*.82,-.75,-1,m*.17*puff);
     for(let i=0;i<90;i++){const L=i%2?1:-1,q=t-.3-rnd(i)*2.4;if(q<0)continue;const v=.55+.75*rnd(i+50),X=cx-L*w*.3+L*w*q*(.1+.32*rnd(i+90))*.8,Y=h*.74-h*v*q*.95+h*.42*q*q;if(Y>h+30)continue;heart(X,Y,m*(.016+.03*rnd(i+20)),q*(3+4*rnd(i+7)),['#ffc83a','#ffe48a','#ffffff','#ffb0bd'][i%4])}
     if(!calm)requestAnimationFrame(f)};
-  requestAnimationFrame(f);setTimeout(()=>{if(id===fanRun)fanOff()},7000);nearSay();
+  requestAnimationFrame(f);setTimeout(()=>{if(id===fanRun)fanOff()},8000);nearSay();
 }
-const fanOff=()=>{fanRun++;$('fan').hidden=true};
+const fanOff=()=>{fanRun++;$('fan').hidden=true;brassOut?.disconnect();brassOut=null};
 $('fanX').onclick=fanOff;$('nTry').onclick=()=>{wake();fanfare(true)};
 
 /* ---------- 설치 ---------- */
