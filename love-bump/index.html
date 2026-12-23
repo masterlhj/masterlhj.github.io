@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사랑의 온도</title>
+<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffc4cf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="사랑의 온도">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffc4cf;--ink:#4b0a1e;--a:#e5173f;--b:#2746d8;--paper:#fff4f5}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+h1,button,.num{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400}
+p{margin:0}
+main{min-height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+h1{font-size:26px;line-height:1.05;margin:0}
+button{font-size:19px;min-height:52px;padding:10px 18px;border:0;border-radius:18px;background:var(--a);color:#fff;cursor:pointer;touch-action:manipulation}
+button.sub{background:var(--paper);color:var(--ink)}
+button.link{background:none;color:var(--ink);font-size:16px;min-height:44px;padding:8px;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>사랑의 온도</h1><button class="link" id="back" hidden>처음으로</button></header>
+
+<style>
+#stage{position:relative;flex:1 1 300px;min-height:290px;margin-inline:-16px}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#temp{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);text-align:center;font-size:clamp(64px,21vw,104px);line-height:1;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;pointer-events:none}
+#who{display:flex;justify-content:space-between;gap:12px;font-size:17px;padding-block:4px}
+#who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+#na{color:#b80f30}#nb{color:var(--b);text-align:right}
+</style>
+<div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="temp" class="num" role="status" hidden></div></div>
+<div id="who" hidden><span id="na"></span><span id="nb"></span></div>
+
+<style>
+section{display:grid;gap:10px;padding-top:8px}
+#msg{min-height:3em;text-align:center;font-size:17px;display:grid;place-items:center}
+label{display:grid;gap:4px;font-size:15px}
+input{font:inherit;font-size:18px;min-height:50px;width:100%;padding:8px 14px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+#code{font-size:52px;line-height:1.1;text-align:center;letter-spacing:.08em}
+.pad{position:relative;overflow:hidden;min-height:104px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-size:18px}
+.pad i{position:absolute;inset:0;background:rgb(255 255 255/.32);transform:scaleY(var(--f,0));transform-origin:bottom}
+.pad b{position:relative;font-weight:400;pointer-events:none}
+#pb,#pm.guest{background:var(--b)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+li div{display:grid;gap:3px}
+li u{display:block;height:8px;border-radius:4px;background:var(--a);text-decoration:none}
+li div+div u{background:var(--ink)}
+li .num{font-size:19px;text-align:right}
+.note{font-size:14px;text-align:center}
+</style>
+
+<section id="home">
+<p style="text-align:center;font-size:17px">폰을 서로 톡 부딪쳐 보세요. 하트가 크고 많을수록 뜨거워요.</p>
+<button id="goDuo">두 폰으로 범핑하기</button>
+<button id="goSolo" class="sub">한 폰으로 함께 누르기</button>
+<div id="inst" hidden><button id="install" class="link" style="width:100%" hidden>내 폰에 앱 설치</button><p id="ios" class="note" hidden>앱 설치: Safari 공유 버튼에서 ‘홈 화면에 추가’를 누르세요.</p></div>
+</section>
+
+<section id="duo" hidden>
+<label for="me">내 이름<input id="me" maxlength="10" autocomplete="off" placeholder="예: 지민"></label>
+<button id="make">방 만들기</button>
+<div class="two"><label for="inCode">상대가 알려준 숫자<input id="inCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="6자리"></label><button id="join" class="sub">들어가기</button></div>
+<p id="linkMsg" class="note" role="status"></p>
+</section>
+
+<section id="wait" hidden>
+<p style="text-align:center">상대 폰에 이 숫자를 입력하세요</p>
+<p id="code" class="num"></p>
+<button id="share" class="sub">앱 주소와 숫자 보내기</button>
+<p id="waitMsg" class="note" role="status"></p>
+</section>
+
+<section id="solo" hidden>
+<div class="two"><label for="n1">왼쪽 사람<input id="n1" maxlength="10" autocomplete="off" placeholder="이름"></label><label for="n2">오른쪽 사람<input id="n2" maxlength="10" autocomplete="off" placeholder="이름"></label></div>
+<button id="startSolo">시작하기</button>
+</section>
+
+<section id="play" hidden>
+<p id="msg" role="status"></p>
+<ol id="log"></ol>
+<button id="sensor" hidden>범핑 센서 켜기</button>
+<div class="two" id="pads" hidden><button class="pad" id="pa"><i></i><b>꾹 눌렀다 떼기</b></button><button class="pad" id="pb"><i></i><b>꾹 눌렀다 떼기</b></button></div>
+<button class="pad" id="pm" style="min-height:64px" hidden><i></i><b>센서 대신 꾹 눌렀다 떼기</b></button>
+<div class="two" id="end" hidden><button id="again">다시 재기</button><button id="send" class="sub">결과 보내기</button></div>
+<p id="fun" class="note" hidden>재미로 보는 온도예요. 진짜 마음은 직접 물어보세요.</p>
+</section>
+</main>
+
+<script src="peerjs.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), ROUNDS=3, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?a:b)};
+const load=k=>{try{return localStorage.getItem('love-'+k)||''}catch{return''}}, save=(k,v)=>{try{localStorage.setItem('love-'+k,v)}catch{}};
+
+/* ---------- 하트 그림 ---------- */
+const HEART=new Path2D('M0,.9C-.5,.5-1,.1-1,-.35C-1,-.75-.7,-.95-.45,-.95C-.22,-.95-.07,-.8 0,-.62C.07,-.8 .22,-.95 .45,-.95C.7,-.95 1,-.75 1,-.35C1,.1 .5,.5 0,.9Z');
+const cv=$('cv'), g=cv.getContext('2d');
+let W=0,H=0,cx=0,cy=0,R=0,hearts=[],raf=0,shown=0;
+const slots=(()=>{ // 그릇을 아래부터 채울 자리
+  const c=document.createElement('canvas').getContext('2d'), out=[];
+  while(out.length<190){let best,bd=-1;
+    for(let i=0;i<14;){const p=[Math.random()*2-1,Math.random()*2-1];if(!c.isPointInPath(HEART,p[0]/.93,p[1]/.93))continue;i++;
+      let d=9;for(const q of out)d=Math.min(d,(p[0]-q[0])**2+(p[1]-q[1])**2);if(d>bd){bd=d;best=p}}
+    out.push(best)}
+  return out.sort((a,b)=>b[1]-a[1]);
+})();
+const RED=['#e5173f','#ff4d6d','#c40f36'], BLUE=['#2746d8','#5a78ff','#1c34a8'];
+function one(x,y,s,rot,col){
+  g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.fillStyle=col;g.fill(HEART);
+  g.fillStyle='rgba(255,255,255,.45)';g.beginPath();g.ellipse(-.5,-.55,.2,.12,-.6,0,7);g.fill();g.restore();
+}
+function vessel(line){
+  g.save();g.translate(cx,cy);g.scale(R,R);
+  if(line){g.lineWidth=.045;g.strokeStyle='#4b0a1e';g.lineJoin='round';g.stroke(HEART);g.lineWidth=.05;g.lineCap='round';g.strokeStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(-.45,-.42,.38,Math.PI*1.02,Math.PI*1.4);g.stroke()}
+  else{g.save();g.translate(.05,.07);g.fillStyle='#f59aac';g.fill(HEART);g.restore();g.fillStyle='#fff4f5';g.fill(HEART)}
+  g.restore();
+}
+function draw(now){
+  raf=0;g.clearRect(0,0,W,H);vessel(false);let moving=false;const fly=[];
+  g.save();g.translate(cx,cy);g.scale(R,R);g.clip(HEART);g.scale(1/R,1/R);g.translate(-cx,-cy);
+  for(const h of hearts){const t=clamp((now-h.t0)/h.dur);if(t<1){moving=true;if(now>=h.t0)fly.push([h,t]);continue}
+    one(cx+h.slot[0]*R,cy+h.slot[1]*R,h.s*R,h.rot,h.col)}
+  g.restore();vessel(true);
+  for(const[h,t]of fly){ // 양쪽에서 날아와 가운데서 부딪친 뒤 떨어진다
+    let x,y;const mx=cx+h.jx*R,my=cy-R*.5+h.jy*R;
+    if(t<.45){const u=(t/.45)**2;x=h.left?-30+(mx+30)*u:W+30+(mx-W-30)*u;y=h.y0*H+(my-h.y0*H)*u}
+    else{const u=(t-.45)/.55;x=mx+(cx+h.slot[0]*R-mx)*u;y=my+(cy+h.slot[1]*R-my)*u*u-Math.sin(u*Math.PI)*R*.45}
+    one(x,y,h.s*R*(1+.25*Math.sin(t*Math.PI)),h.rot+(1-t)*h.spin,h.col)}
+  if(moving)raf=requestAnimationFrame(draw);
+}
+const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+function pour(n,size,at=false){
+  const now=performance.now(), from=hearts.length;
+  for(let i=0;i<n&&hearts.length<slots.length;i++){const left=i%2===0,pal=left?RED:BLUE;
+    hearts.push({slot:slots[from+i],s:(.055+.15*size)*(.8+Math.random()*.4),col:pal[i%3],rot:Math.random()*.9-.45,spin:Math.random()*8-4,left,y0:.2+Math.random()*.6,jx:Math.random()*.4-.2,jy:Math.random()*.3-.15,t0:at||calm?-1e6:now+i*16,dur:1300})}
+  kick();
+}
+const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);R=Math.min(W*.43,H*.48);cx=W/2;cy=H/2+R*.02;draw(performance.now())});
+ro.observe(cv);
+
+/* ---------- 화면 ---------- */
+const views=['home','duo','wait','solo','play'];
+let view='', mode='', names=['',''], rounds=[], busy=false, pend=[null,null], timer=0;
+let peer=null, conn=null, isHost=true, offset=0, bestRtt=1e9, sensorOn=false, lock=null;
+function show(v){view=v;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home';$('who').hidden=v!=='play';
+  if(v!=='play')$('temp').hidden=true;
+  if(v==='home'){hearts=[];pour(74,.55,true)}}
+const say=t=>$('msg').textContent=t;
+function bye(){clearTimeout(timer);const c=conn,p=peer;conn=peer=null;try{c?.close()}catch{}try{p?.destroy()}catch{}lock?.release?.().catch(()=>{});lock=null}
+$('back').onclick=()=>{bye();show('home')};
+$('goDuo').onclick=()=>{$('linkMsg').textContent='';show('duo')};
+$('goSolo').onclick=()=>show('solo');
+for(const i of['me','n1','n2']){$(i).value=load(i);$(i).oninput=e=>save(i,e.target.value)}
+const nm=(i,d)=>$(i).value.trim()||d;
+
+function begin(){
+  if(view!=='play')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});
+  show('play');$('na').textContent=names[0];$('nb').textContent=names[1];
+  $('pm').classList.toggle('guest',!isHost);reset();
+}
+function reset(){
+  clearTimeout(timer);rounds=[];pend=[null,null];busy=false;hearts=[];kick();shown=36.5;$('temp').hidden=true;$('log').innerHTML='';
+  $('end').hidden=$('fun').hidden=true;controls(true);prompt_();
+}
+function controls(on){$('pads').hidden=!on||mode!=='solo';$('pm').hidden=!on||mode!=='duo'||sensorOn;$('sensor').hidden=!on||mode!=='duo'||sensorOn}
+function prompt_(){
+  const n=rounds.length+1;
+  say(mode==='solo'?`${n}번째 하트: 둘이 함께 꾹 눌렀다가 가득 찼을 때 동시에 떼세요`:sensorOn?`${n}번째 하트: 두 폰을 톡 부딪쳐 보세요`:'센서를 켜고 두 폰을 톡 부딪쳐 보세요');
+}
+
+/* ---------- 측정: 세기 → 하트 크기, 타이밍과 균형 → 하트 양 ---------- */
+function score(a,b){
+  const dt=Math.abs(a.t-b.t), size=(a.f+b.f)/2, amount=.6*Math.exp(-dt/220)+.4*(1-Math.abs(a.f-b.f));
+  return{size,n:Math.round(8+52*amount),temp:36.5+63.5*(.5*size+.5*amount),dt:Math.round(dt)};
+}
+function bump(side,t,f){ // 방장(또는 한 폰 모드)만 계산한다
+  if(busy||rounds.length>=ROUNDS)return;
+  pend[side]={t,f};const[a,b]=pend;
+  if(a&&b&&Math.abs(a.t-b.t)<900){clearTimeout(timer);pend=[null,null];const r=score(a,b);tell({k:'round',r});land(r);return}
+  clearTimeout(timer);
+  timer=setTimeout(()=>{pend=[null,null];tell({k:'miss'});miss()},1300);
+}
+const miss=()=>{if(!busy&&view==='play'&&rounds.length<ROUNDS)say(mode==='solo'?'한 사람만 뗐어요. 둘이 함께 다시 해 보세요':'한쪽 폰에서만 느껴졌어요. 다시 한번 톡!')};
+function land(r){
+  if(view!=='play')return;
+  busy=true;rounds.push(r);const last=rounds.length>=ROUNDS,mean=rounds.reduce((s,x)=>s+x.temp,0)/rounds.length;
+  try{navigator.vibrate?.([40,40,Math.round(60+200*r.size)])}catch{}
+  say(r.dt<60?'완벽하게 통했어요!':r.dt<250?'마음이 거의 동시에 닿았어요':'조금 엇갈렸지만 닿았어요');
+  pour(r.n,r.size);count(mean);
+  const li=document.createElement('li');
+  li.innerHTML=`<span>${rounds.length}번째</span><div>크기 ${Math.round(r.size*100)}<u style="width:${Math.max(4,r.size*100)}%"></u></div><div>양 ${r.n}개<u style="width:${r.n/60*100}%"></u></div><span class="num">${r.temp.toFixed(1)}°</span>`;
+  $('log').append(li);
+  if(last)controls(false);
+  setTimeout(()=>{if(view!=='play'||!rounds.includes(r))return;busy=false;if(last)finish(mean);else prompt_()},calm?900:2500);
+}
+function count(to){
+  const el=$('temp'),from=shown,t0=performance.now();shown=to;el.hidden=false;
+  const f=n=>{const u=calm?1:clamp((n-t0-500)/1500);if(shown!==to)return;el.textContent=(from+(to-from)*(1-(1-u)**3)).toFixed(1)+'°';if(u<1)requestAnimationFrame(f)};f(t0);
+}
+const BANDS=[[88,'펄펄 끓어요. 지금 바로 안아 주세요'],[76,'뜨겁게 타오르는 사이예요'],[64,'따끈따끈, 자꾸 생각나는 사이예요'],[52,'기분 좋게 데워지는 중이에요'],[0,'은은한 온기예요. 한 번 더 부딪쳐 볼까요?']];
+let result='';
+function finish(m){const b=BANDS.find(x=>m>=x[0])[1];
+  say(`${josa(names[0],'과','와')} ${names[1]}: ${b}`);
+  result=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도는 ${m.toFixed(1)}°! ${b}. 하트 ${rounds.reduce((s,r)=>s+r.n,0)}개`;
+  $('end').hidden=$('fun').hidden=false}
+$('again').onclick=()=>{tell({k:'again'});reset()};
+async function give(text,btn,url){
+  if(navigator.share){try{await navigator.share(url?{text,url}:{text});return}catch(e){if(e.name==='AbortError')return}}
+  const old=btn.textContent;try{await navigator.clipboard.writeText(url?text+' '+url:text);btn.textContent='복사했어요'}catch{btn.textContent='복사하지 못했어요'}
+  setTimeout(()=>btn.textContent=old,1800)}
+$('send').onclick=e=>give(result,e.currentTarget);
+
+/* ---------- 꾹 누르기 ---------- */
+function pad(el,fire,key){
+  let t0=0,fr=0;const val=()=>{const x=((performance.now()-t0)/1100)%2;return x<1?x:2-x};
+  const tick=()=>{el.style.setProperty('--f',val());fr=requestAnimationFrame(tick)};
+  const down=()=>{if(t0||busy)return;t0=performance.now();tick()};
+  const up=ok=>{if(!t0)return;const f=val();t0=0;cancelAnimationFrame(fr);el.style.setProperty('--f',0);if(ok)fire(Date.now(),clamp(f,.05))};
+  el.onpointerdown=e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}down()};
+  el.onpointerup=()=>up(true);el.onpointercancel=()=>up(false);el.oncontextmenu=e=>e.preventDefault();
+  const mine=e=>!el.hidden&&el.offsetParent&&(e.target===el&&(e.key===' '||e.key==='Enter')||key&&e.code===key&&e.target.tagName!=='INPUT');
+  addEventListener('keydown',e=>{if(mine(e)){e.preventDefault();if(!e.repeat)down()}});
+  addEventListener('keyup',e=>{if(mine(e)){e.preventDefault();up(true)}});
+}
+const local=(t,f)=>{if(busy)return;if(isHost)bump(0,t,f);else tell({k:'bump',t:t+offset,f})};
+pad($('pa'),(t,f)=>bump(0,t,f),'KeyF');pad($('pb'),(t,f)=>bump(1,t,f),'KeyJ');pad($('pm'),local);
+$('startSolo').onclick=()=>{mode='solo';isHost=true;names=[nm('n1','왼쪽'),nm('n2','오른쪽')];begin()};
+
+/* ---------- 충격 센서 ---------- */
+let peak=0,hit=0,quiet=0,got=false;const grav=[0,0,0];
+function motion(e){
+  let a=e.acceleration,m;
+  if(a&&a.x!=null)m=Math.hypot(a.x,a.y,a.z);
+  else{a=e.accelerationIncludingGravity;if(!a||a.x==null)return;const v=[a.x,a.y,a.z];m=Math.hypot(...v.map((x,i)=>{grav[i]=got?grav[i]*.9+x*.1:x;return x-grav[i]}))}
+  if(!got){got=sensorOn=true;if(view==='play'&&rounds.length<ROUNDS){controls(true);if(!busy)prompt_()}}
+  const now=Date.now();
+  if(view!=='play'||mode!=='duo'||busy||now<quiet)return;
+  if(!hit){if(m>7){hit=now;peak=m;setTimeout(()=>{const t=hit,p=peak;hit=0;quiet=Date.now()+500;local(t,clamp((p-6)/34,.05))},130)}}
+  else peak=Math.max(peak,m);
+}
+$('sensor').onclick=async()=>{
+  try{if(typeof DeviceMotionEvent==='undefined')throw 0;
+    if(DeviceMotionEvent.requestPermission&&await DeviceMotionEvent.requestPermission()!=='granted')throw 1;
+    addEventListener('devicemotion',motion);say('센서를 확인하는 중…');
+    setTimeout(()=>{if(!got)say('이 기기에서는 센서가 잡히지 않아요. 아래 버튼을 꾹 눌렀다 떼세요')},900);
+  }catch(e){say(e===1?'센서 사용이 거부됐어요. 앱을 완전히 닫았다 열면 다시 물어봐요. 아래 버튼으로도 할 수 있어요':'이 기기에서는 센서를 쓸 수 없어요. 아래 버튼을 꾹 눌렀다 떼세요')}
+};
+
+/* ---------- 두 폰 연결 (WebRTC) ---------- */
+const PRE='love-ondo-kr-', tell=m=>{if(conn?.open)conn.send(m)};
+const mk=id=>id?new Peer(id,window.PEER_OPTS||{}):new Peer(window.PEER_OPTS||{});
+const WHY={'peer-unavailable':'그 숫자의 방이 없어요. 상대 폰에 숫자가 떠 있는지 확인하세요','unavailable-id':'잠시 후 다시 방을 만들어 주세요','browser-incompatible':'이 브라우저는 폰끼리 연결할 수 없어요'};
+function fail(t){if(!peer&&!conn)return;bye();show('duo');$('linkMsg').textContent=t}
+const num=v=>typeof v==='number'&&isFinite(v);
+function wire(c){
+  conn=c;
+  const hi=()=>{tell({k:'hi',name:nm('me',isHost?'하나':'둘')});if(!isHost){bestRtt=1e9;for(let i=0;i<8;i++)setTimeout(()=>tell({k:'ping',t:Date.now()}),i*180)}};
+  if(c.open)hi();else c.on('open',hi);
+  c.on('data',m=>{
+    if(c!==conn||!m)return;
+    if(m.k==='hi'){const o=String(m.name||'상대').slice(0,10),me=nm('me',isHost?'하나':'둘');names=isHost?[me,o]:[o,me];mode='duo';begin()}
+    else if(m.k==='ping'&&num(m.t))tell({k:'pong',t:m.t,h:Date.now()});
+    else if(m.k==='pong'&&num(m.t)&&num(m.h)){const n=Date.now(),rtt=n-m.t;if(rtt<bestRtt){bestRtt=rtt;offset=m.h-(m.t+n)/2}}
+    else if(m.k==='bump'&&isHost&&num(m.t)&&num(m.f))bump(1,m.t,clamp(m.f));
+    else if(m.k==='round'&&!isHost&&m.r&&['size','n','temp','dt'].every(k=>num(m.r[k])))land({size:clamp(m.r.size),n:clamp(Math.round(m.r.n),0,60),temp:m.r.temp,dt:m.r.dt});
+    else if(m.k==='miss'&&!isHost)miss();
+    else if(m.k==='again'&&view==='play')reset();
+  });
+  c.on('close',()=>{if(c===conn)fail('상대 폰과 연결이 끊겼어요. 다시 연결해 주세요')});
+}
+function watch(p){
+  p.on('error',e=>{if(p===peer&&!(conn?.open))fail(WHY[e.type]||'연결하지 못했어요. 인터넷을 확인하고 다시 해 보세요')});
+  p.on('disconnected',()=>{if(p===peer&&!p.destroyed)try{p.reconnect()}catch{}});
+}
+$('make').onclick=()=>{
+  bye();isHost=true;const code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+  $('code').textContent=code;$('waitMsg').textContent='방을 여는 중…';show('wait');
+  const p=peer=mk(PRE+code);watch(p);
+  p.on('open',()=>{if(p===peer&&!conn)$('waitMsg').textContent='상대를 기다리고 있어요. 이 화면을 켜 두세요'});
+  p.on('connection',c=>{if(p!==peer||conn){c.on('open',()=>c.close());return}wire(c)});
+};
+$('join').onclick=()=>{
+  const code=$('inCode').value.replace(/\D/g,'');if(code.length!==6){$('linkMsg').textContent='6자리 숫자를 입력하세요';return}
+  bye();isHost=false;$('linkMsg').textContent='연결하는 중…';const p=peer=mk();watch(p);
+  p.on('open',()=>{if(p===peer&&!conn)wire(p.connect(PRE+code,{reliable:true}))});
+  setTimeout(()=>{if(p===peer&&!conn?.open)fail('연결이 오래 걸려요. 두 폰을 같은 와이파이에 연결하고 다시 해 보세요')},15000);
+};
+$('inCode').onkeydown=e=>{if(e.key==='Enter')$('join').click()};
+$('share').onclick=e=>give(`사랑의 온도 재 보자! 앱을 열고 숫자 ${$('code').textContent}를 입력해 줘.`,e.currentTarget,location.href.split('#')[0]);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='play')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{})});
+
+/* ---------- 설치 ---------- */
+const installed=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+if(!installed&&location.protocol==='https:'){
+  if(/iPhone|iPad/.test(navigator.userAgent)){$('inst').hidden=$('ios').hidden=false}
+  let ev;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;$('inst').hidden=$('install').hidden=false});
+  $('install').onclick=async()=>{await ev?.prompt();$('inst').hidden=true};
+}
+if('serviceWorker'in navigator&&/^http/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+show('home');
+}
+</script>
+</body>
+</html>
