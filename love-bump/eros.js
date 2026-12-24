@@ -1,4 +1,4 @@
-// 큐피드 소녀가 주인공인 아홉 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
+// 큐피드 소녀가 주인공인 열 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
 import * as T from './three.module.min.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -112,9 +112,9 @@ function makeArrow(gold) {
   return g;
 }
 
-/* ================= 아홉 편의 짧은 영화 ================= */
+/* ================= 열 편의 짧은 영화 ================= */
 const AIM = 2.1, SHOT = 3.7, HIT = 6.2, END = 9.6;
-export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고', '오색 용의 구슬', '방패연과 네 기둥', '쿠팔라의 모닥불'];
+export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고', '오색 용의 구슬', '방패연과 네 기둥', '쿠팔라의 모닥불', '별빛 드라이브'];
 const lerpV = (a, b, u) => a.clone().lerp(b, clamp(u));
 const sky = (...c) => paint(16, 512, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => k.addColorStop(i / (c.length - 1), x)); g.fillStyle = k; g.fillRect(0, 0, w, h); });
 const cloud = (p, m, x, y, z, k) => { const g = new T.Group(); for (const [a, b, c] of [[-.9, 0, .55], [-.25, .3, .75], [.5, .15, .62], [1.1, -.05, .45], [.1, -.15, .7]]) ball(g, m, c, a, b, 0, 1, .85, .8, 18); g.position.set(x, y, z); g.scale.setScalar(k); p.add(g); return g; };
@@ -272,7 +272,33 @@ const FILMS = {
         flames.forEach((f, i) => { const u = (t * 1.1 + rnd(i)) % 1; f.position.set(-1.35 + Math.sin(i * 2.4 + t * 3) * .2 * (1 - u), -2.45 + u * 1.45, -2.3 + Math.cos(i * 2.4) * .18); f.scale.setScalar(1.15 * (1 - u * .75)); f.material.opacity = Math.sin(Math.min(1, u * 1.3 + .1) * Math.PI) * .85; }); fl.intensity = 14 + 3 * Math.sin(t * 11);
         rings.forEach((o, n) => { o.g.position.set(o.x + Math.sin(t * .6 + n) * .05, -2.76 + Math.sin(t * 1.7 + n) * .035, o.z); o.g.rotation.set(Math.sin(t * 1.4 + n) * .05, t * .15 * (n % 2 ? 1 : -1), 0); const on = clamp((e - o.u + .02) * 28), w = 1 + .14 * Math.sin(t * 19 + n * 3), b = Math.exp(-Math.max(0, e - o.u) * 10) * on; o.f.scale.set(on, on * 2 * w, on); o.h.scale.setScalar(.01 + (1.4 * w + 1.6 * b) * on); o.h.material.opacity = .8 * on; });
         const h = t - HIT; hay.scale.set(1 + (miss && h > 0 ? .12 * Math.sin(h * 13) * Math.exp(-h * 2.4) : 0), 1 - (miss && h > 0 ? .12 * Math.sin(h * 13) * Math.exp(-h * 2.4) : 0), 1); bits((d, i) => { const a = rnd(i) * 6.28, v = .3 + .9 * rnd(i + 5); d.position.set(-1.55 + Math.cos(a) * v * h, -2.2 + (1.8 + 1.6 * rnd(i + 8)) * h - 2.6 * h * h, 1.2 + Math.sin(a) * v * h); d.rotation.set(h * 5 + i, i, h * 4); d.scale.setScalar(miss && h > 0 && d.position.y > -2.8 ? 1 : 0); }); },
-      missLook: V(-1.05, -1.7, 1.2), missNear: 6, end: '건초 더미에 푹!' }; }
+      missLook: V(-1.05, -1.7, 1.2), missNear: 6, end: '건초 더미에 푹!' }; },
+  10: (s, fx) => { // 별빛 드라이브: 하늘을 나는 오픈카에서 쏜 화살이 아홉 개의 하트 등을 모두 켠다
+    s.background = sky('#070826', '#2a1760', '#7c2f86', '#ff8fa0'); fx.stars(380, .6); const moon = add(s, new T.CircleGeometry(1.15, 48), basic('#fff3d2'), 2.2, 4.3, -14); fx.halo(V(2.2, 4.3, -14.4), 6, '#ffd9a0', .55);
+    // 별빛 길
+    const curve = new T.CatmullRomCurve3([V(-7, -4.2, 2), V(-2.4, -3.7, -.5), V(1.6, -3.5, -3), V(3.4, -2.4, -7), V(.4, -.6, -11), V(-4, 1.6, -15)]), n = 90, pos = [], idx = []; for (let i = 0; i <= n; i++) { const p = curve.getPointAt(i / n), q = curve.getTangentAt(i / n), w = V(-q.z, 0, q.x).normalize().multiplyScalar(1.05); pos.push(p.x - w.x, p.y, p.z - w.z, p.x + w.x, p.y, p.z + w.z); if (i < n) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+    const rg = new T.BufferGeometry(); rg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals(); s.add(new T.Mesh(rg, mat('#4a3a92', { roughness: .5, side: T.DoubleSide, emissive: '#3a2480', emissiveIntensity: .7 }))); for (const m of [-1, 1]) add(s, new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({ length: 31 }, (_, i) => { const p = curve.getPointAt(i / 30), q = curve.getTangentAt(i / 30); return p.add(V(-q.z, 0, q.x).normalize().multiplyScalar(1.05 * m)); })), 120, .035, 6), basic('#ff9ac0'));
+    const dash = scatter(s, new T.BoxGeometry(.09, .02, .5), basic('#fff0b8'), 22), fog = mat('#e6d4ff', { roughness: 1, emissive: '#7a5ab0', emissiveIntensity: .5 }), sea = Array.from({ length: 9 }, (_, i) => cloud(s, fog, (rnd(i) - .5) * 9, -5.1 - .4 * rnd(i + 3), mix(-7, 1.5, i / 8), .8 + .5 * rnd(i + 6)));
+    // 빨간 오픈카
+    const car = new T.Group(); s.add(car); const red = new T.MeshPhysicalMaterial({ color: '#f0203f', roughness: .28, clearcoat: 1, clearcoatRoughness: .15, envMapIntensity: .9 }), cream = mat('#fff0d8', { roughness: .7 }), rub = mat('#1c1826', { roughness: .8 }), chrome = mat('#f2f0ff', { roughness: .15, metalness: .9, envMapIntensity: 1.2 });
+    ball(car, red, 1, 0, 0, .15, .84, .36, 1.42, 36); ball(car, red, 1, 0, .1, .98, .66, .27, .68, 30); ball(car, red, 1, 0, .1, -.86, .72, .32, .55, 30); const rim = add(car, new T.TorusGeometry(.56, .085, 10, 40), cream, 0, .27, -.02); rim.rotation.x = Math.PI / 2; rim.scale.y = 1.05; add(car, new T.CylinderGeometry(.53, .5, .05, 30), mat('#5a1830'), 0, .25, -.02);
+    const glass = add(car, new T.CylinderGeometry(.62, .66, .34, 30, 1, true, -.95, 1.9), new T.MeshPhysicalMaterial({ color: '#cfe6ff', transparent: true, opacity: .32, roughness: .05, side: T.DoubleSide, depthWrite: false }), 0, .42, .06); add(car, new T.TorusGeometry(.62, .022, 8, 40, 1.9), chrome, 0, .59, .06).rotation.set(Math.PI / 2, 0, Math.PI / 2 - .95);
+    const wheels = []; for (const [x, z] of [[-.8, .92], [.8, .92], [-.8, -.72], [.8, -.72]]) { const w = new T.Group(); w.position.set(x, -.24, z); car.add(w); const o = add(w, new T.TorusGeometry(.24, .1, 12, 28), rub); o.rotation.y = Math.PI / 2; const h = add(w, new T.CylinderGeometry(.16, .16, .1, 20), chrome); h.rotation.z = Math.PI / 2; for (let i = 0; i < 3; i++) { const b = add(w, new T.BoxGeometry(.13, .27, .035), fx.gold); b.rotation.x = i * 1.047; } wheels.push(w); }
+    const beams = []; for (const m of [-1, 1]) { ball(car, mat('#fff6cf', { emissive: '#ffe08a', emissiveIntensity: 1 }), .14, m * .42, .1, 1.5, 1, 1, .5); const r = add(car, new T.TorusGeometry(.145, .028, 8, 24), chrome, m * .42, .1, 1.53); const h = fx.puff('#ffe6a0', true, car); h.position.set(m * .42, .1, 1.62); h.scale.setScalar(.75); beams.push(h); } const bump = add(car, new T.CapsuleGeometry(.05, .95, 6, 12), chrome, 0, -.14, 1.55); bump.rotation.z = Math.PI / 2; add(car, heartGeo(.17, .05, .04, 10), fx.gold, 0, .1, 1.63);
+    const trail = Array.from({ length: 18 }, (_, i) => fx.puff(['#ffd0e4', '#ffe9b0', '#cfd6ff'][i % 3], true));
+    // 하트 등 아홉
+    const HC = ['#ff5d8f', '#ff8a4a', '#ffd23e', '#9be15d', '#3fd6b0', '#4ab8ff', '#7a86ff', '#c06bff', '#ff6fd0'], lamps = HC.map(c => { const g = new T.Group(), m = mat(c, { roughness: .3, emissive: c, emissiveIntensity: .1 }); add(g, heartGeo(.2, .07, .06, 12), m); const h = fx.puff(c, true, g); s.add(g); return { g, m, h }; }), US = [.1, .185, .27, .355, .44, .525, .61, .695, .78];
+    // 표지판
+    const sign = new T.Group(); sign.position.set(-1.45, -3.6, 1); s.add(sign); add(sign, new T.CylinderGeometry(.06, .06, 1.9, 12), chrome, 0, .6, 0); const board = add(sign, new T.CylinderGeometry(.56, .56, .07, 36), [mat('#ff4d6d'), mat('#ffffff', { map: paint(256, 256, (g, w) => { g.fillStyle = '#ff3b62'; g.fillRect(0, 0, w, w); g.fillStyle = '#fff'; g.beginPath(); g.arc(128, 128, 98, 0, 7); g.fill(); g.fillStyle = '#3a1030'; g.font = '700 58px "Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('천천히', 128, 132); }) }), mat('#cfc6e6')], 0, 1.6, .06); board.rotation.set(Math.PI / 2, Math.PI / 2, 0);
+    const at = t => V(mix(4, -.5, smooth(t, 0, 2.4)) + Math.sin(Math.max(0, t - SHOT) * .7) * .28, mix(-1.2, 1.0, smooth(t, 0, 2.4)) + Math.sin(t * 1.8) * .1, mix(-8, -.7, smooth(t, 0, 2.4)));
+    return { heart: V(.6, -1.75, .6), hs: .86, face: .2, chase: .55, wide: [V(1.3, .8, 12.8), V(0, 0, 0)], mid: [V(-1.2, .5, 11.4), V(0, -.1, 0)],
+      girl(t) { const p = at(t), v = 1 - smooth(t, 1.3, 2.4), yaw = .5 - v * .9; car.position.copy(p).add(V(0, -.93, .05)); car.rotation.set(-.12 - .05 * Math.sin(t * 1.8), yaw, v * .28 + .04 * Math.sin(t * 1.5)); wheels.forEach(w => { w.rotation.x = t * 9; }); beams.forEach(b => { b.material.opacity = .75 + .15 * Math.sin(t * 13); }); trail.forEach((m, i) => { const u = (t * .9 + i / 18) % 1, d = V(Math.sin(i * 2.4) * .3, -.15, -1.3 - u * 3.4).applyEuler(car.rotation); m.position.copy(car.position).add(d); m.scale.setScalar(.3 + .7 * u); m.material.opacity = .6 * (1 - u); }); return { p, r: [0, 0, car.rotation.z * .6], sit: .9, kick: 0 }; },
+      path: (k, m) => [V(1.4 * k, 1.2, 2.7), V(1.95 * k, -.1, 1.7), V(1.5, -.9, -1.6), V(-.2, -.6, -3), V(-1.8 * k, -.7, -1.7), V(-1.95 * k, -.6, 1.1), V(-.4, -.5, 3), V(1.7 * k, -.3, 2), V(1.8 * k, .1, -.6), V(.6, -.2, -1.9), ...(m ? [V(-.6, -.4, -.8), V(-1.2, -.7, .8), V(-1.0, -1.4, 2.4), V(-1.45, -2.0, 1.12)] : [V(-.8, -.5, -.7), V(-1.1 * k, -1, 1.3), V(-.1, -1.45, 2.1)])],
+      setPath(p) { lamps.forEach((o, i) => p.getPointAt(US[i], o.g.position)); },
+      update(t, e) { dash((d, i) => { const u = (i / 22 + t * .035) % 1, p = curve.getPointAt(1 - u), q = curve.getTangentAt(1 - u); d.position.copy(p).add(V(0, .03, 0)); d.rotation.set(0, Math.atan2(q.x, q.z), 0); d.scale.setScalar(1); }); sea.forEach((c, i) => { c.position.x = (rnd(i) - .5) * 9 + Math.sin(t * .25 + i) * .4; });
+        lamps.forEach((o, i) => { const on = clamp((e - US[i] + .02) * 28), b = Math.exp(-Math.max(0, e - US[i]) * 9) * on; o.g.scale.setScalar(.9 + .25 * on + b * .7 + .05 * Math.sin(t * 3 + i)); o.g.rotation.y = Math.sin(t * 1.2 + i) * .5; o.m.emissiveIntensity = .1 + .8 * on; o.h.scale.setScalar(.01 + 1.05 * on + 1.3 * b); o.h.material.opacity = .5 * on; });
+        const h = t - HIT; sign.rotation.z = .05 * Math.sin(t) + (miss && h > 0 ? Math.sin(h * 26) * .16 * Math.exp(-h * 2.2) : 0); },
+      missLook: V(-1.05, -1.9, 1.1), missNear: 6, end: '표지판에 땡!' }; }
 };
 let miss = false; // 지금 트는 장면이 빗나가는 쪽인지
 
@@ -280,7 +306,7 @@ function build(renderer, no) {
   const scene = new T.Scene(), room = new T.Scene();
   for (const [x, y, z, w, h, c, k] of [[0, 6, 2, 8, 4, '#fff1d0', 5], [-7, 1, 3, 3, 7, '#ffc4d4', 3], [7, 2, 0, 3, 7, '#ffd27a', 4], [0, -6, 0, 9, 9, '#a05070', 1], [0, 0, 8, 3, 3, '#ffffff', 1.6]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .03).texture; pm.dispose();
-  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'], 7: ['#f2fff8', '#5f9a90', '#fff2d0', '#a8f0e0'], 8: ['#fff0ea', '#7a5a86', '#ffe6c4', '#ffb0a0'], 9: ['#ffe0e0', '#54407a', '#ffd8a8', '#ff9a70'] }[no];
+  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'], 7: ['#f2fff8', '#5f9a90', '#fff2d0', '#a8f0e0'], 8: ['#fff0ea', '#7a5a86', '#ffe6c4', '#ffb0a0'], 9: ['#ffe0e0', '#54407a', '#ffd8a8', '#ff9a70'], 10: ['#f0e0ff', '#4a2a7a', '#ffe6cc', '#ff90c0'] }[no];
   scene.add(new T.HemisphereLight(L[0], L[1], 1.45)); const key = new T.DirectionalLight(L[2], 2.1); key.position.set(3, 6, 7); scene.add(key); const rim = new T.DirectionalLight(L[3], 2.4); rim.position.set(-4, 3, -6); scene.add(rim);
 
   const soft = c => paint(128, 128, g => { const k = g.createRadialGradient(64, 64, 0, 64, 64, 64); c.forEach(([o, x]) => k.addColorStop(o, x)); g.fillStyle = k; g.fillRect(0, 0, 128, 128); });
