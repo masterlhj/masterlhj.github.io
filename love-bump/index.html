@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>사랑의 온도</title>
-<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르거나 12문항으로 알아보면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. A등급인 두 사람이 모두 허락하면 가까워질 때 팡파레가 울린다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
+<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르거나 12문항으로 알아보면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. 3단계는 반짝이는 밤하늘에서 생년월일로 별점을 본다. A등급인 두 사람이 모두 허락하면 가까워질 때 팡파레가 울린다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Lee Hong-jae">
 <meta name="theme-color" content="#ffc4cf">
@@ -42,11 +42,12 @@ button:disabled{opacity:.5}
 </style>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <main>
 <header><h1 id="ttl">사랑의 온도</h1><button class="link" id="back" hidden>처음으로</button></header>
 
 <style>
-#stage{position:relative;flex:1 1 260px;min-height:260px;margin-inline:-16px}
+#stage{position:relative;overflow:clip;flex:1 1 260px;min-height:260px;margin-inline:-16px}
 #cv{position:absolute;inset:0;width:100%;height:100%}
 #temp{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);text-align:center;font-size:clamp(64px,21vw,104px);line-height:1;color:#fff;-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;pointer-events:none}
 #grade{position:absolute;right:14px;top:4px;padding:0;background:none;color:var(--ink);display:grid;justify-items:center;gap:2px;font-size:13px}
@@ -93,10 +94,10 @@ li u{display:block;height:8px;border-radius:4px;background:var(--a);text-decorat
 li div+div u{background:var(--ink)}
 li .num{font-size:19px;text-align:right}
 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%234b0a1e' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px;padding-right:32px}
-#axes{gap:5px}
-#axes li{grid-template-columns:4.2em minmax(0,1fr) 3.2em;font-size:15px;gap:8px}
-#axes b{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:18px}
-#axes li span:last-child{text-align:right;font-weight:700}
+.axes{gap:5px}
+.axes li{grid-template-columns:4.2em minmax(0,1fr) 3.2em;font-size:15px;gap:8px}
+.axes b{font-family:Jua,"Apple SD Gothic Neo",sans-serif;font-weight:400;font-size:18px}
+.axes li span:last-child{text-align:right;font-weight:700}
 #temp.boil{font-size:clamp(50px,15vw,76px);-webkit-text-stroke-width:8px}
 .note{font-size:14px;text-align:center}
 </style>
@@ -126,7 +127,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 </section>
 
 <section id="home">
-<p style="text-align:center;font-size:17px">1단계는 폰을 톡, 2단계는 MBTI. 뜨거울수록 증기가 크게 솟아요.</p>
+<p style="text-align:center;font-size:17px">1단계는 폰을 톡, 2단계는 MBTI, 3단계는 별점이에요.</p>
 <button id="goDuo">두 폰으로 범핑하기</button>
 <button id="goSolo" class="sub">한 폰으로 함께 누르기</button>
 <div class="two"><button id="goAlone" class="link">혼자 연습하기</button><button id="goGift" class="link">하트 앱 주기</button></div>
@@ -188,10 +189,48 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 </div>
 <div id="pair" hidden><div class="two"><label for="t1">왼쪽 MBTI<select id="t1"></select></label><label for="t2">오른쪽 MBTI<select id="t2"></select></label></div><div class="two"><button id="dun1" class="link">왼쪽: 몰라요, 알아보기</button><button id="dun2" class="link">오른쪽: 몰라요, 알아보기</button></div><button id="boilIt">MBTI 온도 재기</button></div>
 <div id="mEnd" hidden>
-<ol id="axes"></ol>
-<button id="mSend">1·2단계 결과 보내기</button>
-<div class="two"><button id="rePick" class="link">MBTI 다시 고르기</button><button id="restart" class="link">1단계부터 다시</button></div>
+<ol id="axes" class="axes"></ol>
+<button id="next3">3단계 별점으로 넘기기</button>
+<div class="three"><button id="rePick" class="link">다시 고르기</button><button id="restart" class="link">처음부터</button><button id="mSend" class="link">결과 보내기</button></div>
 <p class="note">A 90° · B 80° · C 70° · D 60° 이상, 그 아래 F. 재미용이에요.</p>
+</div>
+</section>
+
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:none}
+html.night,html.night body{background:#060820}
+html.night body{background:none}
+html.night #sky{display:block}
+main.night{--ink:#fff4dc;--paper:#1c2259;--a:#ffd25e;color:var(--ink)}
+main.night button:not(.link):not(.sub):not(#grade):not(#bell){color:#2a1240}
+main.night #na{color:#ff9db0}main.night #nb{color:#a9bcff}
+main.night #temp{font-size:clamp(46px,14vw,70px);-webkit-text-stroke-color:#0b0d33}
+main.night #grade.top b,main.night #bell.call{color:#4b0a1e;border-color:#4b0a1e}
+main.night #bell.call svg{stroke:#4b0a1e}
+main.night select{border-color:#8f9be8;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23fff4dc' stroke-width='2'/%3E%3C/svg%3E")}
+main.night .note,main.night #sMsg,main.night #axes3{text-shadow:0 0 6px #060820,0 0 3px #060820}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.three .link{padding:8px 2px}
+#birth,#sEnd{display:grid;gap:7px}
+#sEnd .axes{gap:3px}
+#birth fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+#birth legend{font-size:15px;padding:0 0 4px}
+#birth select{padding-left:12px;padding-right:26px;background-position:right 9px center}
+</style>
+<section id="star" hidden>
+<p id="sMsg" role="status" style="text-align:center;font-size:18px"></p>
+<div id="birth">
+<fieldset id="f0"><legend></legend><select id="y0" aria-label="태어난 해"></select><select id="m0" aria-label="태어난 달"></select><select id="d0" aria-label="태어난 날"></select></fieldset>
+<fieldset id="f1"><legend></legend><select id="y1" aria-label="태어난 해"></select><select id="m1" aria-label="태어난 달"></select><select id="d1" aria-label="태어난 날"></select></fieldset>
+<button id="readIt">별점 보기</button>
+<p class="note" id="bNote"></p>
+</div>
+<div id="sEnd" hidden>
+<ol id="axes3" class="axes"></ol>
+<p id="total" class="num" style="text-align:center;font-size:20px"></p>
+<button id="sSend">1·2·3단계 결과 보내기</button>
+<div class="two"><button id="reStar" class="link">생일 다시 고르기</button><button id="restart3" class="link">1단계부터 다시</button></div>
+<p class="note">재미로 보는 별점 · 별자리 경계 생일은 다를 수 있어요.</p>
 </div>
 </section>
 
@@ -248,7 +287,7 @@ function vessel(line){
   g.restore();
 }
 function draw(now){
-  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);if(view==='near')return drawNear(now);const dance=!calm&&$('eros').hidden&&$('fan').hidden,sw=swing(now);let moving=dance;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
+  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);if(view==='near')return drawNear(now);if(view==='star')return drawStar(now);const dance=!calm&&$('eros').hidden&&$('fan').hidden,sw=swing(now);let moving=dance;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
   g.save();g.translate(cx+sw.x*R,cy+sw.y*R);g.rotate(sw.a);g.scale(1+sw.k,1-sw.k);g.translate(-cx,-cy);
   if(boil&&!calm&&hot>.5)g.translate(Math.sin(now/38)*R*.012*(hot-.5)*2,0);
   $('temp').style.transform=calm?'':`translate(${sw.x*R}px,calc(-50% + ${sw.y*R}px)) rotate(${sw.a}rad)`;
@@ -301,16 +340,16 @@ function pour(n,size,at=false){
   kick();
 }
 const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);layout();draw(performance.now())});
-function layout(){R=boil?Math.min(W*.35,H*.32):Math.min(W*.41,H*.45);cx=W/2;cy=boil?H-R*1.08:H/2+R*.02;$('temp').style.top=(cy-R*(boil?.14:.12))+'px'}
+function layout(){if(view==='star'){R=Math.min(W*.33,H*.4);cx=W/2;cy=H*.54;$('temp').style.top=cy-R*.12+'px';return}R=boil?Math.min(W*.35,H*.32):Math.min(W*.41,H*.45);cx=W/2;cy=boil?H-R*1.08:H/2+R*.02;$('temp').style.top=(cy-R*(boil?.14:.12))+'px'}
 ro.observe(cv);
 
 /* ---------- 화면 ---------- */
-const views=['get','gift','home','duo','wait','solo','mbti','near','play'];
-let view='', mode='', names=['',''], types=['',''], mTemp=0, bTemp=0, rounds=[], busy=false, pend=[null,null], timer=0;
+const views=['get','gift','home','duo','wait','solo','mbti','star','near','play'];
+let view='', mode='', names=['',''], types=['',''], mTemp=0, bTemp=0, stars=[null,null], sTemp=0, rounds=[], busy=false, pend=[null,null], timer=0;
 let peer=null, conn=null, isHost=true, offset=0, bestRtt=1e9, sensorOn=false, lock=null;
 let practice=false;
-function show(v){if(['home','duo','solo','wait'].includes(v)||practice&&view==='near'&&v!=='near')nearStop();if(v==='home'||v==='duo'||v==='solo')practice=false;view=v;$('bell').hidden=true;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=v!=='play'&&v!=='mbti';$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':'');kick();$('grade').hidden=true;erosOff();cool();
-  if(v!=='play'&&v!=='mbti')$('temp').hidden=true;
+function show(v){if(['home','duo','solo','wait'].includes(v)||practice&&view==='near'&&v!=='near')nearStop();if(v==='home'||v==='duo'||v==='solo')practice=false;view=v;$('bell').hidden=true;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=!['play','mbti','star'].includes(v);night(v==='star');$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':v==='star'?' 3단계':'');kick();$('grade').hidden=true;erosOff();cool();
+  if(!['play','mbti','star'].includes(v))$('temp').hidden=true;
   if(v==='home'){hearts=[];pour(74,.55,true)}}
 const say=t=>$('msg').textContent=t;
 function bye(){clearTimeout(timer);nearStop();const c=conn,p=peer;conn=peer=null;setTimeout(()=>{try{c?.close()}catch{}try{p?.destroy()}catch{}},250);lock?.release?.().catch(()=>{});lock=null}
@@ -346,13 +385,13 @@ const AXES=[[13,22,'둘의 에너지가 비슷해요','서로 끌어 주고 쉬�
 function match(a,b){const ax=AXES.map((x,i)=>{const same=a[i]===b[i];return{l:a[i]+' · '+b[i],p:x[same?0:1],m:Math.max(x[0],x[1]),t:x[same?2:3]}}),sum=ax.reduce((s,x)=>s+x.p,0);return{ax,temp:42+57*(sum-45)/55}}
 const MB=[[85,'증기가 폭발해요! 천생연분급이에요'],[70,'보글보글, 잘 끓는 사이예요'],[55,'김이 모락모락 올라와요'],[0,'천천히 데우는 뚝배기 사이예요']];
 let mText='';
-function who(){$('na').textContent=names[0]+(types[0]?' · '+types[0]:'');$('nb').textContent=(types[1]?types[1]+' · ':'')+names[1]}
+function who(){const t=i=>view==='star'?(stars[i]?SIGN[stars[i][0]]+'자리':''):types[i];$('na').textContent=names[0]+(t(0)?' · '+t(0):'');$('nb').textContent=(t(1)?t(1)+' · ':'')+names[1]}
 function turn(change){ // 지금 화면을 종이처럼 복사해 왼쪽으로 넘긴다
   document.getElementById('sheet')?.remove();
   if(calm)return change();
   const m=document.querySelector('main'),d=document.createElement('div'),c=m.cloneNode(true),k=c.querySelector('canvas');
   k.width=cv.width;k.height=cv.height;if(cv.width&&cv.height)k.getContext('2d').drawImage(cv,0,0);
-  d.id='sheet';d.setAttribute('aria-hidden','true');d.inert=true;d.append(c);c.style.height='100%';c.style.marginTop=-scrollY+'px';
+  d.id='sheet';for(const v of['--ink','--paper','--a','--bg'])d.style.setProperty(v,getComputedStyle(m).getPropertyValue(v));d.setAttribute('aria-hidden','true');d.inert=true;d.append(c);c.style.height='100%';c.style.marginTop=-scrollY+'px';
   document.body.append(d);change();scrollTo(0,0);
   const P='perspective(1400px) ';
   d.animate([{transform:P+'rotateY(0)'},{transform:P+'rotateY(-24deg) skewY(-1.5deg)',offset:.35},{transform:P+'rotateY(-100deg)'}],{duration:1000,easing:'cubic-bezier(.45,.05,.4,1)',fill:'forwards'}).finished.catch(()=>{}).then(()=>d.remove());
@@ -394,7 +433,7 @@ $('useIt').onclick=()=>{leave();
   else choose(qType)};
 function choose(t){for(const x of $('grid').children)x.setAttribute('aria-pressed',String(x.textContent===t));tell({k:'type',t});pickType(mine(),t)}
 function stage2(){ // 2단계: MBTI 고르기
-  types=['',''];mTemp=0;bTemp=rounds.length?rounds.reduce((t,x)=>t+x.temp,0)/rounds.length:0;
+  types=['',''];mTemp=sTemp=0;stars=[null,null];bTemp=rounds.length?rounds.reduce((t,x)=>t+x.temp,0)/rounds.length:0;
   const go=()=>{clearTimeout(timer);hearts=[];show('mbti');who();$('temp').hidden=true;$('mEnd').hidden=true;
     panel('');
     $('grid').style.setProperty('--mine',isHost?'var(--a)':'var(--b)');for(const b of $('grid').children)b.setAttribute('aria-pressed','false');
@@ -414,11 +453,117 @@ function boilNow(){
 }
 $('next').onclick=$('rePick').onclick=()=>{tell({k:'next'});stage2()};
 $('restart').onclick=()=>{tell({k:'again'});begin()};
+/* ---------- 3단계 별점: 태어난 날 태양·금성·화성이 있던 별자리 ---------- */
+const SIGN=['양','황소','쌍둥이','게','사자','처녀','천칭','전갈','사수','염소','물병','물고기'];
+function planets(y,m,d){ // 한국 시각 정오의 황경(도). 행성 궤도 요소로 계산
+  const D=Date.UTC(y,m-1,d,3)/864e5-10956, K=Math.PI/180, S=x=>Math.sin(x*K), C=x=>Math.cos(x*K);
+  const orbit=(N,i,w,a,e,M)=>{M*=K;let E=M;for(let n=0;n<8;n++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));const X=a*(Math.cos(E)-e),Y=a*Math.sqrt(1-e*e)*Math.sin(E),r=Math.hypot(X,Y),v=Math.atan2(Y,X)/K+w;return[r*(C(N)*C(v)-S(N)*S(v)*C(i)),r*(S(N)*C(v)+C(N)*S(v)*C(i))]};
+  const sun=orbit(0,0,282.9404+4.70935e-5*D,1,.016709-1.151e-9*D,356.047+.9856002585*D);
+  const ven=orbit(76.6799+2.4659e-5*D,3.3946,54.891+1.38374e-5*D,.72333,.006773-1.302e-9*D,48.0052+1.6021302244*D);
+  const mar=orbit(49.5574+2.11081e-5*D,1.8497,286.5016+2.92961e-5*D,1.523688,.093405+2.516e-9*D,18.6021+.5240207766*D);
+  return[sun,[ven[0]+sun[0],ven[1]+sun[1]],[mar[0]+sun[0],mar[1]+sun[1]]].map(p=>(Math.atan2(p[1],p[0])/K+360)%360);
+}
+const signs=(y,m,d)=>planets(y,m,d).map(x=>Math.floor(x/30)%12);
+// 두 별자리 사이 칸 수(0~6)마다 [점수, 말]
+const ASPECT=[[88,'꼭 닮았어요'],[50,'서로 새로워요'],[82,'다정한 친구예요'],[45,'불꽃이 튀어요'],[100,'찰떡같이 맞아요'],[52,'알쏭달쏭해요'],[75,'자석처럼 끌려요']];
+function horoscope(a,b){
+  const rows=[['성격',a[0],b[0],.4],['애정',a[1],b[1],.2],['끌림',a[1],b[2],.2],['설렘',a[2],b[1],.2]].map(([l,x,y,w])=>{const k=Math.abs(x-y),g=ASPECT[Math.min(k,12-k)];return{l,x,y,p:g[0]*w,t:g[1]}});
+  return{rows,temp:42+57*clamp((rows.reduce((t,r)=>t+r.p,0)-45)/55)**.7};
+}
+
+let sText='', starAt=0;
+const thisYear=new Date().getFullYear(), opt=(a,b,u,step=1)=>{let h='';for(let i=a;step>0?i<=b:i>=b;i+=step)h+=`<option value="${i}">${i}${u}</option>`;return h};
+for(const i of[0,1]){$('y'+i).innerHTML='<option value="">년</option>'+opt(thisYear-14,1930,'년',-1);$('m'+i).innerHTML='<option value="">월</option>'+opt(1,12,'월');$('d'+i).innerHTML='<option value="">일</option>'+opt(1,31,'일')}
+const clearBirth=()=>{for(const i of['y0','m0','d0','y1','m1','d1'])$(i).value=''};
+function birth(i){const y=+$('y'+i).value,m=+$('m'+i).value,d=+$('d'+i).value;if(!y||!m||!d)return null;const t=new Date(y,m-1,d);return t.getMonth()===m-1&&t.getDate()===d?signs(y,m,d):null}
+function stage3(){ // 3단계: 밤하늘 별점
+  const go=()=>{hearts=[];stars=[null,null];sTemp=0;starAt=performance.now();show('star');who();$('temp').hidden=true;$('sEnd').hidden=true;$('birth').hidden=false;
+    $('f0').firstChild.textContent=mode==='solo'?names[0]+'의 생년월일':'내 생년월일';$('f1').firstChild.textContent=names[1]+'의 생년월일';$('f1').hidden=mode!=='solo';
+    $('bNote').textContent=mode==='duo'?'생일은 이 폰에만 있고, 상대에게는 별자리만 보내요.':'생일은 저장하지 않아요.';
+    $('sMsg').textContent=practice?'연습: 1983년 10월 23일과 1979년 5월 23일은 A등급이에요':mode==='solo'?'두 사람이 태어난 날을 골라 주세요':'태어난 날의 별을 찾아볼까요?';kick()};
+  view==='mbti'?turn(go):go();
+}
+const starMsg=t=>$('sMsg').textContent=t;
+$('readIt').onclick=()=>{const a=birth(0);
+  if(mode==='solo'){const b=birth(1);if(!a||!b)return starMsg('두 사람의 생년월일을 바르게 골라 주세요');stars=[a,b];who();return readStars()}
+  if(!a)return starMsg('생년월일을 바르게 골라 주세요');tell({k:'star',s:a});pickStar(mine(),a)};
+function pickStar(i,v){stars[i]=v;who();if(stars[0]&&stars[1])readStars();else starMsg(stars[mine()]?`나는 ${SIGN[stars[mine()][0]]}자리! 상대를 기다리고 있어요`:'상대는 별을 찾았어요. 내 생년월일을 골라 주세요')}
+const STARB=[[85,'별들이 축하하는 인연이에요'],[70,'별빛이 포근하게 감싸는 사이예요'],[55,'천천히 밝아지는 별빛이에요'],[0,'아직은 서로를 찾아가는 별이에요']];
+function readStars(){
+  const h=horoscope(...stars),w=STARB.find(x=>h.temp>=x[0])[1];sTemp=h.temp;clearBirth();award(h.temp,2100);
+  starMsg(w);$('birth').hidden=true;$('sEnd').hidden=false;
+  $('axes3').innerHTML=h.rows.map(x=>`<li><b>${x.l}</b><span>${SIGN[x.x]}·${SIGN[x.y]}, ${x.t}</span><span>+${Math.round(x.p)}</span></li>`).join('');
+  const all=[bTemp,mTemp,sTemp].filter(Boolean),avg=all.reduce((t,x)=>t+x,0)/all.length;
+  $('total').textContent=`${all.length}단계 종합 ${avg.toFixed(1)}° · ${gradeOf(avg)}등급`;
+  sText=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도! ${bTemp?`1단계 ${bTemp.toFixed(1)}°, `:''}2단계 MBTI(${types[0]}·${types[1]}) ${mTemp.toFixed(1)}°, 3단계 별점(${SIGN[stars[0][0]]}·${SIGN[stars[1][0]]}자리) ${sTemp.toFixed(1)}°. 종합 ${avg.toFixed(1)}°, ${gradeOf(avg)}등급! ${w}`;
+  heat=(h.temp-36.5)/63.5;heatAt=starAt=performance.now();shown=36.5;count(h.temp);kick();
+}
+$('next3').onclick=$('reStar').onclick=()=>{tell({k:'next3'});stage3()};
+$('restart3').onclick=()=>$('restart').onclick();
+$('sSend').onclick=e=>give(sText,e.currentTarget);
+
+/* 밤하늘: 은하수와 잔별은 한 번만 그려 두고, 밝은 별만 매 순간 반짝인다 */
+const sky=$('sky'), sg=sky.getContext('2d');let skyBack=null, lights=[], SW=0, SH=0;
+const glint=(()=>{const make=(col)=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),G=x.createRadialGradient(80,80,0,80,80,80);G.addColorStop(0,'#fff');G.addColorStop(.06,'#fff');G.addColorStop(.14,col+'cc');G.addColorStop(.4,col+'33');G.addColorStop(1,col+'00');x.fillStyle=G;x.fillRect(0,0,160,160);
+  x.globalCompositeOperation='lighter';for(const[a,L,b]of[[0,80,2.4],[Math.PI/2,80,2.4],[Math.PI/4,40,1.4],[-Math.PI/4,40,1.4]]){x.save();x.translate(80,80);x.rotate(a);const g2=x.createLinearGradient(-L,0,L,0);g2.addColorStop(0,col+'00');g2.addColorStop(.5,'#fff');g2.addColorStop(1,col+'00');x.fillStyle=g2;x.beginPath();x.moveTo(-L,0);x.quadraticCurveTo(0,-b,L,0);x.quadraticCurveTo(0,b,-L,0);x.fill();x.restore()}return c};return['#9fc4ff','#ffffff','#ffe0a3','#ffb3c8'].map(make)})();
+function skySize(){
+  const d=Math.min(devicePixelRatio||1,2);SW=innerWidth;SH=innerHeight;if(!SW||!SH)return;sky.width=SW*d;sky.height=SH*d;sg.setTransform(d,0,0,d,0,0);
+  skyBack=document.createElement('canvas');skyBack.width=sky.width;skyBack.height=sky.height;const x=skyBack.getContext('2d');x.scale(d,d);
+  const G=x.createLinearGradient(0,0,0,SH);G.addColorStop(0,'#04051a');G.addColorStop(.5,'#0c1244');G.addColorStop(.85,'#2a1b62');G.addColorStop(1,'#4d2470');x.fillStyle=G;x.fillRect(0,0,SW,SH);
+  const L=Math.hypot(SW,SH);x.save();x.translate(SW*.5,SH*.42);x.rotate(-.95);x.globalCompositeOperation='lighter';
+  for(let i=0;i<90;i++){const u=(rnd(i+400)-.5)*L*1.1,v=(rnd(i+500)+rnd(i+600)-1)*L*.1,q=L*(.05+.09*rnd(i+700)),c=['120,140,255','190,130,255','255,150,200','140,200,255'][i%4],g2=x.createRadialGradient(u,v,0,u,v,q);g2.addColorStop(0,`rgba(${c},.075)`);g2.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g2;x.fillRect(u-q,v-q,q*2,q*2)}
+  const n=Math.round(SW*SH/190);for(let i=0;i<n;i++){const u=(rnd(i+1e4)-.5)*L*1.1,v=(rnd(i+2e4)+rnd(i+3e4)+rnd(i+4e4)-1.5)*L*.12;x.globalAlpha=.25+.65*rnd(i+5e4);x.fillStyle=['#fff','#cfe0ff','#ffe9c4'][i%3];const z=.35+.65*rnd(i+6e4)**3;x.fillRect(u,v,z*1.5,z*1.5)}x.restore();
+  for(let i=0,m=Math.round(SW*SH/420);i<m;i++){x.globalAlpha=.35+.65*rnd(i+7e4);x.fillStyle=['#fff','#bcd2ff','#ffe3b0','#ffc9dc'][i%4];x.beginPath();x.arc(rnd(i+8e4)*SW,rnd(i+9e4)*SH,.35+1*rnd(i+1.1e5)**3,0,7);x.fill()}
+  lights=Array.from({length:Math.round(clamp(SW*SH/2600,90,300))},(_,i)=>({x:rnd(i+1.2e5)*SW,y:rnd(i+1.3e5)*SH,s:i%11===0?30+30*rnd(i+1.4e5):7+13*rnd(i+1.4e5)**2,c:i%4,w:.9+2.6*rnd(i+1.5e5),p:rnd(i+1.6e5)*6.3}));
+}
+function drawSky(now){
+  if(SW!==innerWidth||SH!==innerHeight)skySize();if(!skyBack)return;
+  sg.globalCompositeOperation='source-over';sg.globalAlpha=1;sg.drawImage(skyBack,0,0,SW,SH);sg.globalCompositeOperation='lighter';
+  for(const l of lights){const u=calm?.8:.5+.5*Math.sin(now/1000*l.w+l.p),b=.35+.65*u*u,z=l.s*(.7+.5*b);sg.globalAlpha=l.y>SH*.5?b*.5:b;sg.drawImage(glint[l.c],l.x-z,l.y-z,z*2,z*2)}
+  if(!calm)for(let k=0;k<2;k++){const T=2600+1900*k,n=Math.floor(now/T),u=(now%T)/900;if(u>1)continue;const X=(.25+.9*rnd(n*7+k))*SW,Y=SH*.45*rnd(n*13+k),d=SW*.75*u,x=X-d,y=Y+d*.55,q=SW*.24*Math.sin(u*Math.PI),G=sg.createLinearGradient(x,y,x+q,y-q*.55);G.addColorStop(0,'#fff');G.addColorStop(1,'rgba(160,190,255,0)');sg.globalAlpha=Math.sin(u*Math.PI);sg.strokeStyle=G;sg.lineWidth=2.4;sg.lineCap='round';sg.beginPath();sg.moveTo(x,y);sg.lineTo(x+q,y-q*.55);sg.stroke();sg.drawImage(glint[1],x-16,y-16,32,32)}
+}
+function night(on){document.documentElement.classList.toggle('night',on);document.querySelector('main').classList.toggle('night',on);document.querySelector('meta[name=theme-color]').content=on?'#04051a':'#ffc4cf'}
+// 별자리 모양 [점들, 잇는 선]
+const ZOD=[
+[[[.05,.62],[.5,.32],[.82,.42],[.95,.6]],[[0,1],[1,2],[2,3]]],
+[[[0,.08],[.38,.42],[.55,.6],[.68,.5],[.98,.2],[.6,.78],[.75,.98]],[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6]]],
+[[[.25,.05],[.7,.1],[.27,.35],[.7,.38],[.05,.42],[.95,.45],[.2,.68],[.12,.95],[.72,.68],[.85,.95]],[[0,2],[1,3],[2,3],[2,4],[3,5],[2,6],[6,7],[3,8],[8,9]]],
+[[[.5,.05],[.5,.4],[.48,.58],[.12,.92],[.9,.85]],[[0,1],[1,2],[2,3],[2,4]]],
+[[[.3,.08],[.14,.16],[.12,.36],[.27,.46],[.28,.7],[.8,.5],[1,.72],[.78,.74]],[[0,1],[1,2],[2,3],[3,4],[3,5],[5,6],[6,7],[7,4]]],
+[[[.05,.2],[.3,.28],[.5,.42],[.72,.28],[.82,.05],[.45,.68],[.7,.82],[.95,.75],[.25,.95]],[[0,1],[1,2],[2,3],[3,4],[2,5],[5,6],[6,7],[5,8]]],
+[[[.5,.05],[.12,.38],[.85,.36],[.18,.9],[.88,.85]],[[0,1],[0,2],[1,2],[1,3],[2,4]]],
+[[[.98,.08],[1,.28],[.9,.45],[.72,.3],[.6,.4],[.48,.68],[.3,.88],[.1,.82],[.05,.62],[.18,.55]],[[0,3],[1,3],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9]]],
+[[[.2,.1],[.35,.35],[.3,.68],[.62,.3],[.8,.5],[.6,.72],[.05,.45],[.95,.25],[.45,.95]],[[0,1],[1,2],[1,3],[3,4],[4,5],[5,2],[6,1],[6,2],[3,7],[2,8]]],
+[[[.02,.2],[.15,.28],[.5,.38],[.98,.3],[.78,.72],[.5,.92],[.28,.62]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,1]]],
+[[[.02,.38],[.25,.2],[.42,.3],[.52,.18],[.65,.28],[.62,.55],[.82,.75],[.7,.98],[.35,.62]],[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[2,8]]],
+[[[.05,.05],[.2,.12],[.12,.28],[.3,.5],[.45,.92],[.62,.75],[.8,.62],[.93,.68],[.97,.84],[.84,.88]],[[0,1],[1,2],[2,0],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,6]]]];
+const RIM=Array.from({length:26},(_,i)=>{const t=i/26*2*Math.PI,x=16*Math.sin(t)**3,y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);return[x/16,-y/15-.08]});
+function drawStar(now){
+  drawSky(now);
+  const age=calm?9:(now-starAt)/1000, hot=sTemp?heatNow(now):0, sw=swing(now), spr=(k,x,y,z,a)=>{g.globalAlpha=a;g.drawImage(glint[k],x-z,y-z,z*2,z*2)};
+  g.save();g.globalCompositeOperation='lighter';g.lineCap='round';
+  // 두 사람의 별자리
+  for(const i of[0,1]){if(!stars[i])continue;const[P,E]=ZOD[stars[i][0]],q=Math.min(W*.36,H*.42),ox=i?W-q-10:10,oy=H*.3+(calm?0:Math.sin(now/900+i*2)*4),at=n=>[ox+P[n][0]*q,oy+P[n][1]*q];
+    E.forEach(([a,b],n)=>{const u=sTemp?1:clamp(age>=0?1:0),A=at(a),B=at(b);g.globalAlpha=.75*u;g.strokeStyle=i?'#8fa8ff':'#ff9db8';g.lineWidth=1.6;g.beginPath();g.moveTo(...A);g.lineTo(...B);g.stroke()});
+    P.forEach((_,n)=>{const[x,y]=at(n);spr(i?0:3,x,y,13+5*(calm?0:Math.sin(now/300+n*2)),1)})}
+  // 별로 이은 춤추는 하트
+  g.translate(cx+sw.x*R,cy+sw.y*R);g.rotate(sw.a);g.scale(1+sw.k,1-sw.k);
+  g.save();g.scale(R,R);g.globalCompositeOperation='source-over';g.globalAlpha=sTemp?.78:.45;g.fillStyle='#120f45';g.beginPath();RIM.forEach(([x,y],n)=>n?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill();
+  if(hot){g.clip();const G=g.createLinearGradient(0,1,0,-1);G.addColorStop(0,'rgba(255,70,130,.95)');G.addColorStop(.55,'rgba(255,120,120,.75)');G.addColorStop(1,'rgba(255,205,100,.55)');g.globalAlpha=.35+.65*hot;g.fillStyle=G;g.fillRect(-1.2,1.1-2.25*hot,2.4,3)}
+  g.restore();
+  const N=Math.round(slots.length*(sTemp?hot:.12));for(let i=0;i<N;i++){const[x,y]=slots[i],b=calm?.8:.5+.5*Math.sin(now/1000*(1.5+2*rnd(i))+i);spr([2,1,3,0][i%4],x*R*.93,y*R*.93,R*(.05+.1*rnd(i+30))*(.7+.5*b),.35+.6*b)}
+  g.globalAlpha=.9;g.strokeStyle='#ffe3a0';g.lineWidth=2;g.beginPath();RIM.forEach(([x,y],n)=>n?g.lineTo(x*R,y*R):g.moveTo(x*R,y*R));g.closePath();g.stroke();
+  RIM.forEach(([x,y],n)=>spr(2,x*R,y*R,(n%3?9:17)*(1+.35*(calm?0:Math.sin(now/230+n*1.7))),1));
+  g.restore();
+  $('temp').style.transform=calm?'':`translate(${sw.x*R}px,calc(-50% + ${sw.y*R}px)) rotate(${sw.a}rad)`;
+  if(!calm&&$('eros').hidden&&$('fan').hidden)raf=requestAnimationFrame(draw);
+}
+addEventListener('resize',()=>{if(view==='star')kick()});
 $('mSend').onclick=e=>give(mText,e.currentTarget);
 
 function begin(){
   if(view!=='play')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});
-  types=['',''];import('./eros.js').catch(()=>{});show('play');who();
+  types=['',''];mTemp=sTemp=0;stars=[null,null];import('./eros.js').catch(()=>{});show('play');who();
   $('pm').classList.toggle('guest',!isHost);reset();
 }
 function reset(){
@@ -536,7 +681,9 @@ function wire(c,back=false){
     else if(m.k==='bump'&&isHost&&num(m.t)&&num(m.f))bump(1,m.t,clamp(m.f));
     else if(m.k==='round'&&!isHost&&m.r&&['size','n','temp','dt'].every(k=>num(m.r[k])))land({size:clamp(m.r.size),n:clamp(Math.round(m.r.n),0,60),temp:m.r.temp,dt:m.r.dt});
     else if(m.k==='miss'&&!isHost)miss();
-    else if(m.k==='again'&&(view==='play'||view==='mbti'||view==='near'))begin();
+    else if(m.k==='next3'&&(view==='mbti'&&mTemp||view==='star'||view==='near'&&mTemp))stage3();
+    else if(m.k==='star'&&view==='star'&&Array.isArray(m.s)&&m.s.length===3&&m.s.every(x=>Number.isInteger(x)&&x>=0&&x<12))pickStar(isHost?1:0,m.s);
+    else if(m.k==='again'&&['play','mbti','near','star'].includes(view))begin();
   });
   c.on('close',()=>{if(c===conn&&near.on){conn=null;nearSay()}else if(c===conn)fail('상대 폰과 연결이 끊겼어요. 다시 연결해 주세요')});
 }
@@ -570,7 +717,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(view==='
 /* ---------- 가까워지면 팡파레: A등급인 두 사람이 모두 허락했을 때만 ---------- */
 const NEAR=30, FAR=80; // m. 한 번 울리면 FAR보다 멀어졌다가 와야 다시 울린다
 var near={on:false,peer:false,me:null,you:null,armed:false,far:0,level:0,watch:null,beat:0,seen:0}, actx=null;
-function bellShow(){const on=near.on&&!practice,ok=aOK&&(practice||mode==='duo'&&(on||!!conn?.open))&&(view==='play'&&rounds.length>=ROUNDS||view==='mbti'&&!!mTemp);$('bell').hidden=!ok;$('bell').classList.toggle('call',near.peer||on);$('bell').lastChild.innerHTML=on?(near.peer?'팡파레<br>켜짐':'상대 허락<br>기다림'):near.peer?'상대가<br>기다려요':'가까워지면<br>팡파레'}
+function bellShow(){const on=near.on&&!practice,ok=aOK&&(practice||mode==='duo'&&(on||!!conn?.open))&&(view==='play'&&rounds.length>=ROUNDS||view==='mbti'&&!!mTemp||view==='star'&&!!sTemp);$('bell').hidden=!ok;$('bell').classList.toggle('call',near.peer||on);$('bell').lastChild.innerHTML=on?(near.peer?'팡파레<br>켜짐':'상대 허락<br>기다림'):near.peer?'상대가<br>기다려요':'가까워지면<br>팡파레'}
 function nearUI(){const on=near.on;$('autoPL').hidden=!practice;$('nTell').hidden=on;$('nTry').hidden=$('nYes').hidden=practice&&on;$('nYes').textContent=on?'켜 둔 채 결과로 돌아가기':practice?'가상 상대 출발시키기':'허락하고 자동으로 켜기';$('nNo').textContent=on?'멈추고 결과로 돌아가기':'결과로 돌아가기'}
 $('bell').onclick=()=>{erosOff();show('near');$('ttl').textContent='가까워지면 팡파레';$('temp').hidden=true;
   $('nTell').textContent=practice?'연습이라 내 위치는 쓰지 않아요. 가상 상대가 멀리 갔다가 다시 걸어와요. 미디어 음량을 올려 두세요.':TELL;nearUI();nearSay();kick()};
@@ -632,6 +779,7 @@ function measure(){
 }
 $('nNo').onclick=()=>{nearStop();nearNo=true;back()};
 function back(){hush=true;
+  if(sTemp){show('star');who();return readStars()}
   if(types[0]&&types[1]){show('mbti');who();boilNow()}
   else{show('play');who();controls(false);$('temp').hidden=false;finish(rounds.reduce((t,x)=>t+x.temp,0)/rounds.length)}}
 function drawNear(now){ // 가까울수록 두 하트가 모인다
