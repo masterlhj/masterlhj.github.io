@@ -1,4 +1,4 @@
-// 큐피드 소녀가 주인공인 여섯 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
+// 큐피드 소녀가 주인공인 일곱 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
 import * as T from './three.module.min.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -112,9 +112,9 @@ function makeArrow(gold) {
   return g;
 }
 
-/* ================= 여섯 편의 짧은 영화 ================= */
+/* ================= 일곱 편의 짧은 영화 ================= */
 const AIM = 2.1, SHOT = 3.7, HIT = 6.2, END = 9.6;
-export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고'];
+export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고', '오색 용의 구슬'];
 const lerpV = (a, b, u) => a.clone().lerp(b, clamp(u));
 const sky = (...c) => paint(16, 512, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => k.addColorStop(i / (c.length - 1), x)); g.fillStyle = k; g.fillRect(0, 0, w, h); });
 const cloud = (p, m, x, y, z, k) => { const g = new T.Group(); for (const [a, b, c] of [[-.9, 0, .55], [-.25, .3, .75], [.5, .15, .62], [1.1, -.05, .45], [.1, -.15, .7]]) ball(g, m, c, a, b, 0, 1, .85, .8, 18); g.position.set(x, y, z); g.scale.setScalar(k); p.add(g); return g; };
@@ -213,7 +213,23 @@ const FILMS = {
       girl(t) { const p = at(t), tilt = (1 - smooth(t, 1.2, 2.5)) * -.3, flap = Math.sin(t * 5.2); bird.position.copy(p).add(V(0, -.86, -.05)); bird.rotation.set(-.06 + .05 * flap, .3 + (1 - smooth(t, .8, 2.4)) * .7, tilt); sails.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (.16 + .52 * flap); }); return { p, r: [0, 0, tilt * .5], sit: .8, kick: .12 }; },
       path: (k, m) => [V(1.4 * k, 1.3, 2.8), V(1.9 * k, -.2, 1.6), V(.9, -.9, -2.2), V(-1.6 * k, -.7, -1.8), V(-1.9 * k, -.2, 1.2), V(-.1, .1, 3.2), V(1.8 * k, -.1, 1.4), V(1.5 * k, -.4, -1), ...(m ? [V(.5, -.5, -.2), V(-.5, -.35, 1.1), V(-1.2, -.6, 1.4), V(-1.6, -1.5, .75)] : [V(.7, -.2, -1.3), V(1.95 * k, -.7, .5), V(1.55, -1.25, 1.7)])],
       update(t) { sea.forEach((c, i) => { c.position.x = (rnd(i) - .5) * 9 + Math.sin(t * .25 + i) * .4; }); pine.rotation.z = Math.sin(t * 1.2) * .03 + (miss && t > HIT ? Math.sin((t - HIT) * 24) * .14 * Math.exp(-(t - HIT) * 2.5) : 0); },
-      missLook: V(-1.25, -1.6, .6), missNear: 6, end: '소나무에 콕!' }; }
+      missLook: V(-1.25, -1.6, .6), missNear: 6, end: '소나무에 콕!' }; },
+
+  7: (s, fx) => { // 오색 용의 구슬: 화살이 다섯 구슬을 차례로 깨운다
+    s.background = sky('#1d7c94', '#58b6b8', '#bfe8d6', '#f3f4dc'); const EC = ['#2fae62', '#f0402f', '#ffb42a', '#f4f6ff', '#2f62e0'];
+    for (const [x, c, g] of [[-2.6, '#fdfdf2', '#ffffff'], [2.7, '#ee4a30', '#ff9a6a']]) { add(s, new T.CircleGeometry(.95, 40), basic(c), x, 3.6, -13); fx.halo(V(x, 3.6, -13.4), 5, g, .6); }
+    for (const [x, r, h, c, z] of [[-4.6, 2.6, 5, '#2b8a68', -11], [4.6, 2.6, 5, '#2b8a68', -11.1], [-2.5, 2.5, 6.3, '#23787c', -11.8], [2.5, 2.5, 6.3, '#23787c', -11.9], [0, 2.9, 8, '#226796', -12.6]]) { const o = add(s, new T.LatheGeometry([[0, 1], [.16, .96], [.32, .8], [.5, .5], [.7, .2], [.9, 0]].map(p => new T.Vector2(p[0] * r, p[1] * h)), 24), mat(c, { roughness: 1 }), x, -5.4, z); o.scale.z = .35; }
+    const tint = ['#ffffff', '#ffd9d6', '#fff0c4', '#d6f3df', '#d9e4ff'].map(c => mat(c, { roughness: 1, emissive: c, emissiveIntensity: .32 })), sea = Array.from({ length: 13 }, (_, i) => cloud(s, tint[i % 5], (rnd(i) - .5) * 9, -4.1 - .5 * rnd(i + 3), mix(-7, 2.6, i / 12), .8 + .55 * rnd(i + 6)));
+    // 용: 구슬처럼 이은 몸통이 물결친다
+    const jade = mat('#2fa98a', { roughness: .45 }), belly = mat('#ffe9a8', { roughness: .6 }), red = mat('#f0503a', { roughness: .7 }), eye = mat('#1a1216', { roughness: .2 }), N = 24, body = Array.from({ length: N }, (_, i) => { const g = new T.Group(), q = .4 * (1 - (i / N) ** 1.7) + .06; ball(g, jade, q, 0, 0, 0, 1, 1, 1.15, 18); ball(g, belly, q * .8, 0, -q * .34, 0, .85, .8, 1.1, 14); const f = add(g, new T.ConeGeometry(q * .3, q * .7, 6), red, 0, q * 1.02, 0); f.rotation.x = -.45; s.add(g); return g; });
+    const head = new T.Group(); s.add(head); ball(head, jade, .52, 0, 0, 0, 1, .9, 1.05); ball(head, jade, .36, 0, -.1, .5, 1.05, .72, 1); ball(head, belly, .3, 0, -.26, .46, 1, .5, 1); for (const m of [-1, 1]) { ball(head, mat('#ffffff'), .16, m * .27, .24, .34); ball(head, eye, .09, m * .29, .26, .46); ball(head, eye, .035, m * .13, -.02, .85); const h = add(head, new T.ConeGeometry(.07, .6, 8), fx.gold, m * .24, .62, -.12); h.rotation.set(-.5, 0, -m * .3); add(head, new T.TubeGeometry(new T.CatmullRomCurve3([V(m * .2, -.08, .8), V(m * .55, .05, .95), V(m * .85, -.12, .7), V(m * 1.1, .02, .4)]), 18, .025, 6), fx.gold); for (let i = 0; i < 4; i++) ball(head, red, .17, m * (.34 + .06 * i), .22 - i * .17, -.34 - .05 * i, .8, 1, 1.5, 10); }
+    const orbs = EC.map(c => { const g = new T.Group(), m = mat(c, { roughness: .15, emissive: c, emissiveIntensity: .3 }); ball(g, m, .24, 0, 0, 0); const h = fx.puff(c, true, g); s.add(g); return { g, m, h }; }), at = t => V(mix(3.4, -.55, smooth(t, 0, 2.5)) + Math.sin(Math.max(0, t - SHOT) * .7) * .3, mix(.1, 1.0, smooth(t, 0, 2.5)) + Math.sin(t * 1.7) * .12, mix(-6, -.7, smooth(t, 0, 2.5))), US = [.16, .3, .44, .58, .72];
+    return { heart: V(.62, -1.75, .5), hs: .86, face: .2, wide: [V(1.4, .9, 12.8), V(0, .1, 0)], mid: [V(-1.3, .5, 11.3), V(0, -.1, 0)],
+      girl(t) { const p = at(t); for (let i = 0; i < N; i++) { const u = i / (N - 1), b = body[i], x = p.x + 1.05 - u * 6.2 + u * u * 1.2, y = p.y - .92 + Math.sin(u * 8.5 - t * 3.1) * .38 * u * 1.3 - u * .5, z = p.z - .15 + Math.cos(u * 6 - t * 2) * .5 * u - u * 3.4; b.position.set(x, i < 7 ? mix(p.y - .92, y, i / 7) : y, z); b.rotation.set(0, .9, 0); } head.position.set(p.x + 1.5, p.y - .45 + Math.sin(t * 2) * .05, p.z + .3); head.rotation.set(.05 * Math.sin(t * 2.3), .42, .05 * Math.sin(t * 1.6)); return { p, r: [0, 0, Math.sin(t * 1.7) * .05], sit: .9, kick: .12 }; },
+      path: (k, m) => [V(1.3 * k, 1.3, 2.8), V(1.95 * k, 0, 1.8), V(1.2, -.9, -1.8), V(-1.5 * k, -.8, -1.9), V(-1.9 * k, -.4, 1.2), V(-.2, -.1, 3.2), V(1.8 * k, -.2, 1.4), V(1.6 * k, -.5, -1), ...(m ? [V(.5, -.65, -.2), V(-.5, -.5, 1.1), V(-1.2, -1.1, 1.7), V(-1.5, -3.3, 1.9)] : [V(.8, -.4, -1.3), V(1.95 * k, -.9, .5), V(1.55, -1.45, 1.7)])],
+      setPath(p) { orbs.forEach((o, i) => p.getPointAt(US[i], o.g.position)); },
+      update(t, e) { sea.forEach((c, i) => { c.position.x = (rnd(i) - .5) * 9 + Math.sin(t * .25 + i) * .4; if (miss && t > HIT && i === 11) c.scale.setScalar(1 + .12 * Math.sin((t - HIT) * 12) * Math.exp(-(t - HIT) * 2)); }); orbs.forEach((o, i) => { const on = clamp((e - US[i]) * 26), b = Math.exp(-Math.max(0, e - US[i]) * 9) * on; o.g.scale.setScalar(1 + .06 * Math.sin(t * 3 + i) + b * .7); o.m.emissiveIntensity = .25 + .9 * on; o.h.scale.setScalar(.9 + 1.5 * on + 2.4 * b); o.h.material.opacity = .25 + .6 * on; }); },
+      missLook: V(-1.15, -2.4, 1.7), missNear: 6, end: '구름에 쏙!' }; }
 };
 let miss = false; // 지금 트는 장면이 빗나가는 쪽인지
 
@@ -221,7 +237,7 @@ function build(renderer, no) {
   const scene = new T.Scene(), room = new T.Scene();
   for (const [x, y, z, w, h, c, k] of [[0, 6, 2, 8, 4, '#fff1d0', 5], [-7, 1, 3, 3, 7, '#ffc4d4', 3], [7, 2, 0, 3, 7, '#ffd27a', 4], [0, -6, 0, 9, 9, '#a05070', 1], [0, 0, 8, 3, 3, '#ffffff', 1.6]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .03).texture; pm.dispose();
-  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'] }[no];
+  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'], 7: ['#f2fff8', '#5f9a90', '#fff2d0', '#a8f0e0'] }[no];
   scene.add(new T.HemisphereLight(L[0], L[1], 1.45)); const key = new T.DirectionalLight(L[2], 2.1); key.position.set(3, 6, 7); scene.add(key); const rim = new T.DirectionalLight(L[3], 2.4); rim.position.set(-4, 3, -6); scene.add(rim);
 
   const soft = c => paint(128, 128, g => { const k = g.createRadialGradient(64, 64, 0, 64, 64, 64); c.forEach(([o, x]) => k.addColorStop(o, x)); g.fillStyle = k; g.fillRect(0, 0, 128, 128); });
