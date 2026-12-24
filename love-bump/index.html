@@ -65,6 +65,11 @@ button:disabled{opacity:.5}
 #eros canvas{display:block}
 @keyframes fade{from{opacity:0}}
 #cap{position:absolute;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));text-align:center;font:29px/1.2 Jua,"Apple SD Gothic Neo",sans-serif;color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
+#eros::before,#eros::after{content:"";position:absolute;left:0;right:0;height:5.5%;background:#0a060c;z-index:1;pointer-events:none}
+#eros::before{top:0}#eros::after{bottom:0;height:calc(5.5% + env(safe-area-inset-bottom))}
+#chap{position:absolute;left:16px;right:16px;top:calc(8% + env(safe-area-inset-top));z-index:1;text-align:center;font:26px/1.3 Jua,"Apple SD Gothic Neo",sans-serif;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;animation:chap 2.6s both;pointer-events:none}
+@keyframes chap{0%{opacity:0;transform:translateY(10px)}20%,75%{opacity:1;transform:none}100%{opacity:0}}
+#skipE{z-index:2}
 #skipE{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));min-height:46px;font-size:17px;background:rgb(255 244 245/.92);color:var(--ink)}
 #who{display:flex;justify-content:space-between;gap:12px;font-size:17px;padding-block:4px}
 #who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
@@ -333,7 +338,7 @@ main.night.moon #temp{font-size:clamp(38px,12vw,60px)}
 </section>
 <footer id="by" lang="en" style="text-align:center;font-size:14px;padding-top:12px;line-height:1.45"><strong style="display:block;font-size:15px">AIQUANTUM RESEARCH CENTER</strong>Made by Lee Hong-jae</footer>
 </main>
-<div id="eros" hidden><p id="cap" role="status"></p><button id="skipE">건너뛰기</button></div>
+<div id="eros" hidden><p id="chap"></p><p id="cap" role="status"></p><button id="skipE">건너뛰기</button></div>
 <div id="fan" hidden><canvas aria-hidden="true"></canvas><p role="alert"></p><button id="fanX">닫기</button></div>
 
 <script src="peerjs.min.js"></script>
@@ -445,17 +450,17 @@ const nm=(i,d)=>$(i).value.trim()||d;
 
 /* ---------- 등급과 에로스 ---------- */
 const GRADES=[[90,'A'],[80,'B'],[70,'C'],[60,'D'],[-1e9,'F']], gradeOf=t=>GRADES.find(x=>+t.toFixed(1)>=x[0])[1];
-let eStop=null,eWait=0,eRun=0,eTemp=0;
+let eStop=null,eWait=0,eRun=0,eTemp=0,eStage=1;
 function erosOff(){eRun++;clearTimeout(eWait);eStop?.();eStop=null;$('eros').hidden=true;kick()}
 async function eros(temp){
   erosOff();const run=eRun,G=gradeOf(temp),miss=temp.toFixed(1)<80;
   try{const m=await import('./eros.js');if(run!==eRun)return;
-    $('cap').textContent='';$('eros').hidden=false;
-    eStop=m.play($('eros'),{miss,still:calm?6.9:null,onHit:()=>{$('cap').textContent=miss?`${G}등급, 빗나갔어요!`:`${G}등급, 사랑에 명중!`;try{navigator.vibrate?.(miss?[30,60,30]:[60,40,140])}catch{}},onEnd:()=>{if(run===eRun)erosDone()}});$('skipE').focus({preventScroll:true})
+    $('cap').textContent='';$('eros').hidden=false;$('chap').textContent=`제${eStage}장 ${m.TITLES[eStage]}`;$('chap').style.animation='none';void $('chap').offsetWidth;$('chap').style.animation='';
+    eStop=m.play($('eros'),{stage:eStage,miss,still:calm?8.4:null,onHit:end=>{$('cap').textContent=miss?`${G}등급, ${end}`:`${G}등급, 사랑에 명중!`;try{navigator.vibrate?.(miss?[30,60,30]:[60,40,140])}catch{}},onEnd:()=>{if(run===eRun)erosDone()}});$('skipE').focus({preventScroll:true})
   }catch(e){if(run===eRun)erosOff()}
 }
 let aOK=false, hush=false, nearNo=false, walked=false;
-function award(temp,wait){erosOff();$('grade').hidden=true;eTemp=temp;const G=gradeOf(temp),still=hush;hush=false;if(G==='A')aOK=true;
+function award(temp,wait){erosOff();$('grade').hidden=true;eTemp=temp;eStage={play:1,mbti:2,star:3,tarot:4,moon:5}[view]||1;const G=gradeOf(temp),still=hush;hush=false;if(G==='A')aOK=true;
   eWait=setTimeout(()=>{$('grade').hidden=false;$('grade').classList.toggle('top',G==='A'||G==='B');$('grade').firstChild.textContent=G;$('grade').setAttribute('aria-label',G+'등급, 에로스 다시 보기');if(G==='A'&&!still&&!nearNo&&!near.on&&mode==='duo'&&$('auto').checked)nearStart();bellShow();if(!still)eWait=setTimeout(()=>eros(temp),1100)},wait)}
 $('grade').onclick=()=>eros(eTemp);$('skipE').onclick=()=>erosDone();
 function erosDone(){erosOff();if(practice&&aOK&&!walked&&view==='mbti'){walked=true;$('bell').onclick();walk()}} // 연습도 A등급이면 자동으로 이어진다
