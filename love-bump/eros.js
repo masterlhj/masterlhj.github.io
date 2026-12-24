@@ -1,4 +1,4 @@
-// 큐피드 소녀가 주인공인 다섯 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
+// 큐피드 소녀가 주인공인 여섯 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
 import * as T from './three.module.min.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -112,9 +112,9 @@ function makeArrow(gold) {
   return g;
 }
 
-/* ================= 다섯 편의 짧은 영화 ================= */
+/* ================= 여섯 편의 짧은 영화 ================= */
 const AIM = 2.1, SHOT = 3.7, HIT = 6.2, END = 9.6;
-export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎'];
+export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고'];
 const lerpV = (a, b, u) => a.clone().lerp(b, clamp(u));
 const sky = (...c) => paint(16, 512, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => k.addColorStop(i / (c.length - 1), x)); g.fillStyle = k; g.fillRect(0, 0, w, h); });
 const cloud = (p, m, x, y, z, k) => { const g = new T.Group(); for (const [a, b, c] of [[-.9, 0, .55], [-.25, .3, .75], [.5, .15, .62], [1.1, -.05, .45], [.1, -.15, .7]]) ball(g, m, c, a, b, 0, 1, .85, .8, 18); g.position.set(x, y, z); g.scale.setScalar(k); p.add(g); return g; };
@@ -197,7 +197,23 @@ const FILMS = {
       update(t, e) { glints((d, i) => { d.position.set((rnd(i) - .5) * (1.5 + 6 * rnd(i + 5)), -2.82, mix(-12, 4, rnd(i + 9))); d.rotation.set(-Math.PI / 2, 0, 0); d.scale.set(.3 + 1.4 * Math.abs(Math.sin(t * 1.3 + i)), 1, 1); }); flies.forEach((f, i) => { f.position.set((rnd(i) - .5) * 5 + Math.sin(t * .8 + i) * .5, mix(-2.4, 2.6, rnd(i + 5)) + Math.sin(t * 1.1 + i * 2) * .3, mix(-5, 3, rnd(i + 9))); f.scale.setScalar(.34); f.material.opacity = Math.max(0, Math.sin(t * 2 + i * 1.7)); });
         const u = clamp((t - SHOT + .9) / .9); pet((d, i) => { const a = i / 6 * 6.283 + u * 5, r = Math.sin(u * Math.PI) * .55; d.position.set(-.55 + Math.cos(a) * r, -1.45 + Math.sin(a) * r + u * .1, -.4 + u * .7); d.rotation.z = a; d.scale.set(u > 0 && u < 1 ? .5 : 0, u > 0 && u < 1 ? 1.1 : 0, .2); });
         const h = t - HIT; if (miss) { cup.scale.set(1.5 * (1 - .35 * smooth(h, 0, .4)), 1.5 * (1 + .3 * smooth(h, 0, .4) + (h > 0 ? .12 * Math.sin(h * 14) * Math.exp(-h * 2) : 0)), 1.5 * (1 - .35 * smooth(h, 0, .4))); } },
-      missLook: V(-1.0, -2.0, 1.6), missNear: 5.8, end: '연꽃이 꿀꺽!' }; }
+      missLook: V(-1.0, -2.0, 1.6), missNear: 5.8, end: '연꽃이 꿀꺽!' }; },
+
+  6: (s, fx) => { // 학을 타고: 구름 바다 위 해돋이
+    s.background = sky('#e9b98f', '#f7d8b0', '#fbeed6', '#f6ecd8'); add(s, new T.CircleGeometry(2.7, 48), basic('#e9492f'), .5, 1.5, -14); fx.halo(V(.5, 1.5, -14.4), 12, '#ff9a5a', .55);
+    const ink = ['#8d979e', '#5d6a72', '#3a444c'].map(c => mat(c, { roughness: 1 })), peak = (x, y, z, r, h, k) => { const o = add(s, new T.LatheGeometry([[0, 1], [.1, .95], [.2, .72], [.34, .5], [.46, .22], [.75, 0]].map(p => new T.Vector2(p[0] * r, p[1] * h)), 14), ink[k], x, y, z); o.rotation.y = x; o.scale.z = .7; return o; };
+    for (const a of [[-3.4, -5, -11, 2.6, 6.6, 0], [3.6, -5, -11.5, 2.8, 7.4, 0], [-4.2, -5.2, -7.5, 2.2, 5.4, 1], [3.9, -5.4, -7, 2, 5, 1], [-1.75, -6, .4, 1.5, 3.5, 2]]) peak(...a);
+    const pine = new T.Group(); pine.position.set(-1.7, -2.6, .45); s.add(pine); add(pine, new T.TubeGeometry(new T.CatmullRomCurve3([V(0, 0, 0), V(.12, .4, 0), V(-.06, .75, .05), V(.1, 1.1, 0)]), 16, .06, 8), mat('#4a3328', { roughness: 1 })); for (const [x, y, r] of [[.1, 1.2, .42], [-.32, .85, .36], [.42, .72, .34], [-.02, 1.45, .28]]) ball(pine, mat('#3f6b50', { roughness: 1 }), r, x, y, 0, 1.35, .42, 1, 16);
+    const fog = mat('#fffaf0', { roughness: 1, emissive: '#c9b698', emissiveIntensity: .55 }), sea = Array.from({ length: 13 }, (_, i) => cloud(s, fog, (rnd(i) - .5) * 9, -4.3 - .5 * rnd(i + 3), mix(-7, 2.6, i / 12), .8 + .6 * rnd(i + 6)));
+    const bird = new T.Group(), white = mat('#fffdf8', { roughness: .8, emissive: '#8a8078', emissiveIntensity: .35 }), dark = mat('#25252b', { roughness: .9 }); s.add(bird); ball(bird, white, .5, 0, 0, 0, .78, .62, 1.75);
+    add(bird, new T.TubeGeometry(new T.CatmullRomCurve3([V(0, .05, .7), V(0, .22, 1.05), V(0, .18, 1.4), V(0, .42, 1.75)]), 20, .085, 10), dark); ball(bird, white, .15, 0, .46, 1.8, .9, .9, 1.15); ball(bird, mat('#e2302a'), .1, 0, .57, 1.8, 1, .55, 1.1); const bill = add(bird, new T.ConeGeometry(.045, .5, 10), mat('#c99a3a'), 0, .43, 2.12); bill.rotation.x = Math.PI / 2 + .1; for (const x of [-.12, .12]) ball(bird, dark, .022, x, .49, 1.86); for (const x of [-.12, .12]) limb(bird, dark, .025, V(x, -.12, -.7), V(x, -.2, -1.75)); ball(bird, dark, .26, 0, .02, -.95, .9, .5, 1.5);
+    const sails = [-1, 1].map(m => { const g = new T.Group(); g.position.set(m * .25, .1, .1); g.scale.x = m; for (let i = 0; i < 9; i++) { const f = ball(g, i > 5 ? dark : white, 1, .35 + i * .17, 0, .1 - i * .04, .16, .035, .62 - .02 * i, 12); f.rotation.y = -.12 * i; } bird.add(g); return g; });
+    const at = t => V(mix(-3.6, -.55, smooth(t, 0, 2.5)) + Math.sin(Math.max(0, t - SHOT) * .7) * .35, mix(-.6, .95, smooth(t, 0, 2.5)) + Math.sin(t * 1.7) * .13, mix(-5.5, -.7, smooth(t, 0, 2.5)));
+    return { heart: V(.6, -1.55, .5), hs: .88, face: .2, wide: [V(1.6, .9, 12.6), V(0, .1, 0)], mid: [V(-1.3, .5, 11.2), V(0, -.1, 0)],
+      girl(t) { const p = at(t), tilt = (1 - smooth(t, 1.2, 2.5)) * -.3, flap = Math.sin(t * 5.2); bird.position.copy(p).add(V(0, -.86, -.05)); bird.rotation.set(-.06 + .05 * flap, .3 + (1 - smooth(t, .8, 2.4)) * .7, tilt); sails.forEach((w, i) => { w.rotation.z = (i ? 1 : -1) * (.16 + .52 * flap); }); return { p, r: [0, 0, tilt * .5], sit: .8, kick: .12 }; },
+      path: (k, m) => [V(1.4 * k, 1.3, 2.8), V(1.9 * k, -.2, 1.6), V(.9, -.9, -2.2), V(-1.6 * k, -.7, -1.8), V(-1.9 * k, -.2, 1.2), V(-.1, .1, 3.2), V(1.8 * k, -.1, 1.4), V(1.5 * k, -.4, -1), ...(m ? [V(.5, -.5, -.2), V(-.5, -.35, 1.1), V(-1.2, -.6, 1.4), V(-1.6, -1.5, .75)] : [V(.7, -.2, -1.3), V(1.95 * k, -.7, .5), V(1.55, -1.25, 1.7)])],
+      update(t) { sea.forEach((c, i) => { c.position.x = (rnd(i) - .5) * 9 + Math.sin(t * .25 + i) * .4; }); pine.rotation.z = Math.sin(t * 1.2) * .03 + (miss && t > HIT ? Math.sin((t - HIT) * 24) * .14 * Math.exp(-(t - HIT) * 2.5) : 0); },
+      missLook: V(-1.25, -1.6, .6), missNear: 6, end: '소나무에 콕!' }; }
 };
 let miss = false; // 지금 트는 장면이 빗나가는 쪽인지
 
@@ -205,7 +221,7 @@ function build(renderer, no) {
   const scene = new T.Scene(), room = new T.Scene();
   for (const [x, y, z, w, h, c, k] of [[0, 6, 2, 8, 4, '#fff1d0', 5], [-7, 1, 3, 3, 7, '#ffc4d4', 3], [7, 2, 0, 3, 7, '#ffd27a', 4], [0, -6, 0, 9, 9, '#a05070', 1], [0, 0, 8, 3, 3, '#ffffff', 1.6]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .03).texture; pm.dispose();
-  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'] }[no];
+  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'] }[no];
   scene.add(new T.HemisphereLight(L[0], L[1], 1.45)); const key = new T.DirectionalLight(L[2], 2.1); key.position.set(3, 6, 7); scene.add(key); const rim = new T.DirectionalLight(L[3], 2.4); rim.position.set(-4, 3, -6); scene.add(rim);
 
   const soft = c => paint(128, 128, g => { const k = g.createRadialGradient(64, 64, 0, 64, 64, 64); c.forEach(([o, x]) => k.addColorStop(o, x)); g.fillStyle = k; g.fillRect(0, 0, 128, 128); });
