@@ -1,4 +1,4 @@
-// 큐피드 소녀가 주인공인 일곱 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
+// 큐피드 소녀가 주인공인 여덟 편의 짧은 3D 영화. 모든 움직임이 시간 t(초)만으로 정해진다.
 import * as T from './three.module.min.js';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -112,9 +112,9 @@ function makeArrow(gold) {
   return g;
 }
 
-/* ================= 일곱 편의 짧은 영화 ================= */
+/* ================= 여덟 편의 짧은 영화 ================= */
 const AIM = 2.1, SHOT = 3.7, HIT = 6.2, END = 9.6;
-export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고', '오색 용의 구슬'];
+export const TITLES = ['', '벚꽃 그네', '노을 나룻배', '별똥별을 타고', '타로의 마술', '달빛 꽃잎', '학을 타고', '오색 용의 구슬', '방패연과 네 기둥'];
 const lerpV = (a, b, u) => a.clone().lerp(b, clamp(u));
 const sky = (...c) => paint(16, 512, (g, w, h) => { const k = g.createLinearGradient(0, 0, 0, h); c.forEach((x, i) => k.addColorStop(i / (c.length - 1), x)); g.fillStyle = k; g.fillRect(0, 0, w, h); });
 const cloud = (p, m, x, y, z, k) => { const g = new T.Group(); for (const [a, b, c] of [[-.9, 0, .55], [-.25, .3, .75], [.5, .15, .62], [1.1, -.05, .45], [.1, -.15, .7]]) ball(g, m, c, a, b, 0, 1, .85, .8, 18); g.position.set(x, y, z); g.scale.setScalar(k); p.add(g); return g; };
@@ -229,7 +229,29 @@ const FILMS = {
       path: (k, m) => [V(1.3 * k, 1.3, 2.8), V(1.95 * k, 0, 1.8), V(1.2, -.9, -1.8), V(-1.5 * k, -.8, -1.9), V(-1.9 * k, -.4, 1.2), V(-.2, -.1, 3.2), V(1.8 * k, -.2, 1.4), V(1.6 * k, -.5, -1), ...(m ? [V(.5, -.65, -.2), V(-.5, -.5, 1.1), V(-1.2, -1.1, 1.7), V(-1.5, -3.3, 1.9)] : [V(.8, -.4, -1.3), V(1.95 * k, -.9, .5), V(1.55, -1.45, 1.7)])],
       setPath(p) { orbs.forEach((o, i) => p.getPointAt(US[i], o.g.position)); },
       update(t, e) { sea.forEach((c, i) => { c.position.x = (rnd(i) - .5) * 9 + Math.sin(t * .25 + i) * .4; if (miss && t > HIT && i === 11) c.scale.setScalar(1 + .12 * Math.sin((t - HIT) * 12) * Math.exp(-(t - HIT) * 2)); }); orbs.forEach((o, i) => { const on = clamp((e - US[i]) * 26), b = Math.exp(-Math.max(0, e - US[i]) * 9) * on; o.g.scale.setScalar(1 + .06 * Math.sin(t * 3 + i) + b * .7); o.m.emissiveIntensity = .25 + .9 * on; o.h.scale.setScalar(.9 + 1.5 * on + 2.4 * b); o.h.material.opacity = .25 + .6 * on; }); },
-      missLook: V(-1.15, -2.4, 1.7), missNear: 6, end: '구름에 쏙!' }; }
+      missLook: V(-1.15, -2.4, 1.7), missNear: 6, end: '구름에 쏙!' }; },
+  8: (s, fx) => { // 방패연과 네 기둥: 화살이 네 계절의 나무를 차례로 피운다
+    s.background = sky('#2a2f6e', '#7a5a9c', '#f0a08c', '#ffe0b4'); const sun = add(s, new T.CircleGeometry(1.5, 48), basic('#fff0c4'), .2, -.9, -14); fx.halo(V(.2, -.9, -14.4), 9, '#ffc27a', .7); fx.stars(110, .2);
+    const hill = ['#8a6a9a', '#5e4a80', '#40376a'].map(c => mat(c, { roughness: 1 })); for (const [x, y, z, r, k] of [[-4, -7.4, -11, 4.6, 0], [4.4, -7.2, -11.5, 4.6, 0], [0, -8.2, -9, 4.6, 1], [-4.4, -8, -7, 3.6, 2], [4.6, -8.2, -7, 3.6, 2]]) ball(s, hill[k], r, x, y, z, 1.25, 1, .5, 36);
+    const fog = mat('#ffe9dc', { roughness: 1, emissive: '#c98a80', emissiveIntensity: .45 }), sea = Array.from({ length: 11 }, (_, i) => cloud(s, fog, (rnd(i) - .5) * 9, -4.9 - .4 * rnd(i + 3), mix(-7, 2, i / 10), .8 + .5 * rnd(i + 6)));
+    // 네 기둥 위의 네 계절
+    const red = mat('#c23a2c', { roughness: .55 }), teal = mat('#1f8a78', { roughness: .6 }), stone = mat('#e9dcc8', { roughness: .95 }), bark = mat('#6a4438', { roughness: 1 }), grey = new T.Color('#9a93a6');
+    const POS = [[1.85, -2.35, -.5], [1.7, -.25, -4.2], [-1.8, -.35, -3.9], [-1.65, -2.45, .8]], COL = [['#ff9fc0', '#ffc6d9'], ['#3fb45e', '#86d86a'], ['#f2622c', '#ffb02e'], ['#ffffff', '#d4e6ff']];
+    const trees = POS.map((q, n) => { const [x, y, z] = q; add(s, new T.CylinderGeometry(.2, .22, 5, 20), red, x, y - 3.05, z); add(s, new T.CylinderGeometry(.31, .24, .2, 20), teal, x, y - .55, z); add(s, new T.CylinderGeometry(.25, .25, .07, 20), fx.gold, x, y - .72, z); add(s, new T.CylinderGeometry(.44, .36, .14, 24), stone, x, y - .39, z);
+      const g = new T.Group(); g.position.set(x, y - .32, z); s.add(g); limb(g, bark, .055, V(0, 0, 0), V(.03, .42, 0)); limb(g, bark, .035, V(.02, .25, 0), V(.24, .5, .04)); limb(g, bark, .035, V(.02, .28, 0), V(-.22, .52, 0)); const ms = COL[n].map(c => mat('#9a93a6', { roughness: .9 })), puffs = [[0, .74, 0, .3], [.28, .58, .05, .23], [-.27, .6, .03, .24], [.12, .56, .22, .2], [-.1, .9, .02, .2], [.17, .86, -.06, .2]].map(([a, b, c, r], i) => ball(g, ms[i % 2], r, a, b, c, 1, .9, 1, 16));
+      return { g, ms, puffs, u: 0, c: COL[n].map(k => new T.Color(k)), bits: scatter(s, n === 3 ? new T.SphereGeometry(.05, 8, 6) : new T.CircleGeometry(.075, 6), basic(COL[n][n === 3 ? 0 : 1], { side: T.DoubleSide }), 22) }; });
+    // 방패연: 가운데 구멍과 태극
+    const kite = new T.Group(); s.add(kite); const face = paint(300, 380, (g, w, h) => { g.fillStyle = '#fffaf0'; g.fillRect(0, 0, w, h); g.fillStyle = '#e23b35'; g.fillRect(0, 0, w, h * .2); g.fillStyle = '#2b55c4'; g.fillRect(0, h * .8, w, h * .2); g.translate(w / 2, h / 2); g.rotate(-.5); const r = 74; g.fillStyle = '#e23b35'; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.fillStyle = '#2b55c4'; g.beginPath(); g.arc(0, 0, r, 0, Math.PI); g.arc(-r / 2, 0, r / 2, Math.PI, 0, true); g.arc(r / 2, 0, r / 2, Math.PI, 0); g.fill(); });
+    const edge = mat('#c99a5a'), sheet = mat('#ffffff', { map: face, roughness: .9, emissive: '#ffffff', emissiveMap: face, emissiveIntensity: .25 }); const board = add(kite, new T.BoxGeometry(1.75, 2.15, .05), [edge, edge, edge, edge, sheet, sheet]); board.rotation.x = -1.02; const tails = [-.7, 0, .7].map((x, j) => Array.from({ length: 12 }, () => ball(s, mat(['#e23b35', '#ffd24a', '#2b55c4'][j], { roughness: .8 }), .085, 0, 0, 0, 1, 1, .5, 8)));
+    const at = t => V(mix(-3.4, -.5, smooth(t, 0, 2.5)) + Math.sin(Math.max(0, t - SHOT) * .7) * .3, mix(3.2, 1.05, smooth(t, 0, 2.5)) + Math.sin(t * 1.7) * .13, mix(-6, -.6, smooth(t, 0, 2.5)));
+    return { heart: V(.42, -1.7, .7), hs: .84, chase: .5, face: .2, wide: [V(1.3, .8, 12.8), V(0, 0, 0)], mid: [V(-1.2, .5, 11.4), V(0, -.15, 0)],
+      girl(t) { const p = at(t), tilt = Math.sin(t * 1.5) * .09 - .4 * (1 - smooth(t, 1.2, 2.5)); kite.position.copy(p).add(V(0, -.98, .02)); kite.rotation.set(.04 * Math.sin(t * 2.1), .12, tilt); tails.forEach((row, j) => row.forEach((b, i) => { const u = (i + 1) / 12; b.position.set(p.x + (j - 1) * .62 - u * .7, p.y - 1.45 - u * 1.1 + Math.sin(u * 7 - t * 5 + j) * .13 * u, p.z - .9 - u * 1.4); })); return { p, r: [0, 0, tilt * .7], sit: 0, kick: .1 }; },
+      path: (k, m) => [V(1.4 * k, 1.2, 2.7), V(2.0 * k, -.5, 1.4), V(1.95, -1.05, -.5), V(2.1 * k, .2, -2.4), V(1.6, 1.0, -4.0), V(0, 1.5, -4.4), V(-1.7, .9, -3.7), V(-2.1 * k, -.3, -1.6), V(-1.75, -1.15, .7), V(-.5, -.7, 3), V(1.5 * k, -.5, 2.6), V(1.9 * k, -.4, .6), V(.8, -.35, -.9), ...(m ? [V(-.4, -.4, -.4), V(-1.2, -.7, .4), V(-1.6, -1.9, .95)] : [V(-.7, -.5, -.1), V(-1.0 * k, -.9, 1.3), V(-.2, -1.35, 2.1)])],
+      setPath(p) { trees.forEach((o, n) => { let b = 9; for (let i = 0; i < 240; i++) { const d = p.getPointAt(i / 240).distanceTo(V(...POS[n]).add(V(0, .9, 0))); if (d < b - .02 && i / 240 < .8) { b = d; o.u = i / 240; } } }); },
+      update(t, e) { sun.position.y = -.9 + t * .05; sea.forEach((c, i) => { c.position.x = (rnd(i) - .5) * 9 + Math.sin(t * .25 + i) * .4; });
+        trees.forEach((o, n) => { const on = clamp((e - o.u + .045) * 22), pop = Math.sin(Math.PI * clamp((e - o.u + .045) * 8)) * .22, hitMe = miss && n === 3 && t > HIT ? Math.sin((t - HIT) * 22) * .16 * Math.exp(-(t - HIT) * 2.4) : 0; o.ms.forEach((m, i) => { m.color.copy(grey).lerp(o.c[i], on); m.emissive.copy(o.c[i]); m.emissiveIntensity = .28 * on; }); o.puffs.forEach(b => { b.userData.r ??= b.scale.clone(); b.scale.copy(b.userData.r).multiplyScalar(.55 + .5 * on + pop); }); o.g.rotation.z = Math.sin(t * 1.3 + n) * .03 + hitMe; o.g.scale.setScalar(1.25);
+          o.bits((d, i) => { const f = (rnd(i + n * 30) + t * .22) % 1, w = miss && n === 3 && t > HIT ? 1.7 : 1; d.position.set(POS[n][0] + (rnd(i + 5 + n) - .5) * 1.5 * w + Math.sin(t * 1.6 + i) * .15, POS[n][1] + mix(.8, -1.7, f), POS[n][2] + (rnd(i + 9) - .5) * 1.3); d.rotation.set(t * 2 + i, t + i * 2, i); d.scale.setScalar(on * w * Math.sin(Math.PI * f)); }); }); },
+      missLook: V(-1.15, -1.7, .9), missNear: 6, end: '눈꽃에 폭!' }; }
 };
 let miss = false; // 지금 트는 장면이 빗나가는 쪽인지
 
@@ -237,7 +259,7 @@ function build(renderer, no) {
   const scene = new T.Scene(), room = new T.Scene();
   for (const [x, y, z, w, h, c, k] of [[0, 6, 2, 8, 4, '#fff1d0', 5], [-7, 1, 3, 3, 7, '#ffc4d4', 3], [7, 2, 0, 3, 7, '#ffd27a', 4], [0, -6, 0, 9, 9, '#a05070', 1], [0, 0, 8, 3, 3, '#ffffff', 1.6]]) { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }
   const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .03).texture; pm.dispose();
-  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'], 7: ['#f2fff8', '#5f9a90', '#fff2d0', '#a8f0e0'] }[no];
+  const L = { 1: ['#fff6ee', '#b98a7a', '#fff2dc', '#ffd0e0'], 2: ['#ffe2c8', '#a8506a', '#ffd9a0', '#ff8a50'], 3: ['#d8d4ff', '#4a2a80', '#fff0d8', '#b08aff'], 4: ['#ffdcc8', '#5a2060', '#ffd9a0', '#ff70b0'], 5: ['#dff4ff', '#1f5060', '#fff0d0', '#9fe8ff'], 6: ['#fff2e0', '#a88a6a', '#ffe2c0', '#ffb08a'], 7: ['#f2fff8', '#5f9a90', '#fff2d0', '#a8f0e0'], 8: ['#fff0ea', '#7a5a86', '#ffe6c4', '#ffb0a0'] }[no];
   scene.add(new T.HemisphereLight(L[0], L[1], 1.45)); const key = new T.DirectionalLight(L[2], 2.1); key.position.set(3, 6, 7); scene.add(key); const rim = new T.DirectionalLight(L[3], 2.4); rim.position.set(-4, 3, -6); scene.add(rim);
 
   const soft = c => paint(128, 128, g => { const k = g.createRadialGradient(64, 64, 0, 64, 64, 64); c.forEach(([o, x]) => k.addColorStop(o, x)); g.fillStyle = k; g.fillRect(0, 0, 128, 128); });
@@ -295,8 +317,8 @@ function build(renderer, no) {
     // 카메라: 전경 → 얼굴 클로즈업 → 화살 추격 → 순간 → 결말
     const hp = V(0, .62, 0).applyEuler(girl.G.rotation).add(girl.G.position), fy = girl.G.rotation.y + girl.head.rotation.y, near = clamp(.52 / aspect, .72, 1.15); cam.up.set(0, 1, 0); cam.fov = 40;
     if (t < AIM) { const u = t / AIM; cam.position.copy(lerpV(film.wide[0], film.wide[0].clone().multiplyScalar(.9), u)); look.copy(film.wide[1]); cam.position.z *= near; }
-    else if (!live) { const u = (t - AIM) / (SHOT - AIM), a = fy + film.face - .1 + .12 * u, d = mix(6.6, 5.5, u) * near; cam.position.set(hp.x + Math.sin(a) * d, hp.y + .12, hp.z + Math.cos(a) * d); look.set(hp.x, hp.y - .12, hp.z); }
-    else if (h < -.95) { const q = path.getPointAt(Math.max(0, e - .11)), r = path.getPointAt(Math.min(1, e + .07)); cam.position.copy(q).addScaledVector(path.getTangentAt(Math.max(0, e - .11)), -1.9).add(V(0, .75, .5)); look.copy(r); cam.up.set(Math.sin(t * 2.4) * .16, 1, 0); cam.fov = 58; }
+    else if (!live || film.chase && t < SHOT + .22) { const u = (t - AIM) / (SHOT - AIM), a = fy + film.face - .1 + .12 * u, d = mix(6.6, 5.5, u) * near; cam.position.set(hp.x + Math.sin(a) * d, hp.y + .12, hp.z + Math.cos(a) * d); look.set(hp.x, hp.y - .12, hp.z); }
+    else if (h < -.95) { const c = film.chase ?? 1, q = path.getPointAt(Math.max(0, e - .11 * c)), r = path.getPointAt(Math.min(1, e + .07 * c)); cam.position.copy(q).addScaledVector(path.getTangentAt(Math.max(0, e - .11 * c)), -1.9).add(V(0, .75, .5)); look.copy(r); cam.up.set(Math.sin(t * 2.4) * .16, 1, 0); cam.fov = 58; }
     else if (h < (miss ? -.22 : 1.15)) { const u = (h + .95) / 2.1; cam.position.set(H.x + mix(1.9, -.7, u), H.y + mix(.9, .35, u), H.z + mix(7.6, 8.8, u) * near); look.copy(H).add(V(0, miss ? .35 : .1, 0)); if (!miss && h > 0) cam.position.add(V(Math.sin(h * 70), Math.cos(h * 61), 0).multiplyScalar(.1 * Math.exp(-h * 5))); }
     else if (miss && h < 1.2) { const u = (h + .22) / 1.42; cam.position.set(film.missLook.x + mix(1.1, .3, u), film.missLook.y + .7, film.missLook.z + film.missNear * near); look.copy(film.missLook); }
     else if (miss) { const u = (h - 1.2) / 2.2, d = mix(5.6, 6.6, u) * near, a = fy; cam.position.set(hp.x + Math.sin(a) * d, hp.y + .1, hp.z + Math.cos(a) * d); look.set(hp.x, hp.y - .25, hp.z); }
