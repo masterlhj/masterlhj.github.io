@@ -607,7 +607,7 @@ function match(a,b){const ax=AXES.map((x,i)=>{const same=a[i]===b[i];return{l:a[
 const MB=[[90,'증기가 폭발해요! 천생연분급이에요'],[80,'보글보글, 잘 끓는 사이예요'],[60,'김이 모락모락 올라와요'],[0,'천천히 데우는 뚝배기 사이예요']];
 let mText='';
 const past=n=>[['1단계',bTemp],['2단계 MBTI',mTemp],['3단계 별점',sTemp],['4단계 타로',tTemp],['5단계 달 궁합',lTemp],['6단계 주역',gTemp],['7단계 음양오행',oTemp]].slice(0,n).filter(x=>x[1]).map(([k,t])=>`${k} ${t.toFixed(1)}°, `).join('');
-const sumUp=(a,v)=>a.length>1?`${a.length}단계 종합 ${v.toFixed(1)}° · ${gradeOf(v)}등급`:`${v.toFixed(1)}° · ${gradeOf(v)}등급`;
+const sumUp=(a,v)=>a.length>1?`${eStage}단계 종합 ${v.toFixed(1)}° · ${gradeOf(v)}등급${a.length<eStage?` (${a.length}개 평균)`:''}`:`${v.toFixed(1)}° · ${gradeOf(v)}등급`;
 function who(){const t=i=>view==='saju'?(ju[i]?TTI[ju[i][0]%12]+'띠':''):view==='ohaeng'?(oh[i]?dayName(i):''):view==='gua'?(yao[i].length===3?triName(i):''):view==='moon'?(moons[i]?NAK[moons[i].q>>2]+' 달':''):view==='tarot'?(tTemp?TAROT[drawn[i].id].name:''):view==='star'?(stars[i]?SIGN[stars[i][0]]+'자리':''):types[i];$('na').textContent=names[0]+(t(0)?' · '+t(0):'');$('nb').textContent=(t(1)?t(1)+' · ':'')+names[1]}
 function turn(change){ // 지금 화면을 종이처럼 복사해 왼쪽으로 넘긴다
   document.getElementById('sheet')?.remove();

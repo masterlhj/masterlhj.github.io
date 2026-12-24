@@ -1,5 +1,5 @@
 // 인터넷이 있으면 최신 파일을, 없으면 저장해 둔 파일을 쓴다.
-const NAME = 'love-ondo-v26';
+const NAME = 'love-ondo-v27';
 const FILES = ['./', 'index.html', 'peerjs.min.js', 'eros.js', 'tarot.js', 'juyeok.js', 'three.module.min.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(
