@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>사랑의 온도</title>
-<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르거나 12문항으로 알아보면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. 3단계는 반짝이는 밤하늘에서 생년월일로 별점을 본다. A등급인 두 사람이 모두 허락하면 가까워질 때 팡파레가 울린다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
+<meta name="claude:search" content="두 사람이 폰을 서로 부딪치면 하트가 쏟아지고, 하트의 크기와 양으로 사랑의 온도를 보여 주는 커플 앱. 1단계가 끝나면 페이지가 넘어가고, 2단계에서 두 사람이 MBTI를 고르거나 12문항으로 알아보면 궁합 온도만큼 하트 냄비에서 증기가 솟는다. 3단계는 반짝이는 밤하늘에서 생년월일로 별점을 보고, 4단계는 촛불 켜진 방에서 타로 카드를 뽑는다. A등급인 두 사람이 모두 허락하면 가까워질 때 팡파레가 울린다. A~F 등급이 나오고, 3D 에로스가 금빛 화살을 쏜다. 분홍 바탕에 커다란 하트 그릇이 채워진다. 러브 테스트, 커플 게임, 폰 범핑.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Lee Hong-jae">
 <meta name="theme-color" content="#ffc4cf">
@@ -127,7 +127,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 </section>
 
 <section id="home">
-<p style="text-align:center;font-size:17px">1단계는 폰을 톡, 2단계는 MBTI, 3단계는 별점이에요.</p>
+<p style="text-align:center;font-size:17px">1단계 폰 톡, 2단계 MBTI, 3단계 별점, 4단계 타로</p>
 <button id="goDuo">두 폰으로 범핑하기</button>
 <button id="goSolo" class="sub">한 폰으로 함께 누르기</button>
 <div class="two"><button id="goAlone" class="link">혼자 연습하기</button><button id="goGift" class="link">하트 앱 주기</button></div>
@@ -230,9 +230,52 @@ main.night .note,main.night #sMsg,main.night #axes3{text-shadow:0 0 6px #060820,
 <div id="sEnd" hidden>
 <ol id="axes3" class="axes"></ol>
 <p id="total" class="num" style="text-align:center;font-size:20px"></p>
-<button id="sSend">1·2·3단계 결과 보내기</button>
-<div class="two"><button id="reStar" class="link">생일 다시 고르기</button><button id="restart3" class="link">1단계부터 다시</button></div>
+<button id="next4">4단계 타로로 넘기기</button>
+<div class="three"><button id="reStar" class="link">다시 고르기</button><button id="restart3" class="link">처음부터</button><button id="sSend" class="link">결과 보내기</button></div>
 <p class="note">재미로 보는 별점 · 별자리 경계 생일은 다를 수 있어요.</p>
+</div>
+</section>
+
+<style>
+html.tarot{background:#1a0826}
+html.tarot body{background:none}html.tarot #sky{display:block}
+main.tarot #stage{min-height:170px;flex-basis:170px}
+main.tarot select{border-color:#c99bff}
+main.night.tarot{--paper:#3a1650}
+main.night.tarot #temp{font-size:clamp(34px,10.5vw,54px);-webkit-text-stroke-width:7px}
+main.night.tarot .note,main.night.tarot #tMsg,main.night.tarot #means{text-shadow:0 0 6px #1a0826,0 0 3px #1a0826}
+#fan22{display:grid;gap:6px;padding:4px 0 2px}
+#fan22 div{display:flex;justify-content:center}
+.back{flex:0 0 auto;width:13.2%;aspect-ratio:.62;min-height:0;margin:0 -2.35%;padding:0;border-radius:7px;border:2px solid #ffd76a;transition:transform .2s,opacity .3s;box-shadow:-2px 3px 6px rgb(0 0 0/.45);transform:translateY(var(--dy)) rotate(var(--ro));animation:deal .5s backwards;animation-delay:calc(var(--i)*28ms)}
+@keyframes deal{from{transform:translateY(-160px) rotate(40deg);opacity:0}}
+.back,.card .rear{background:radial-gradient(circle at 50% 50%,#ffd76a 0 9%,transparent 10%),radial-gradient(circle at 50% 50%,transparent 0 24%,#ffd76a 25% 28%,transparent 29%),repeating-conic-gradient(from 0deg at 50% 50%,#6a2aa0 0 15deg,#4a1a7c 15deg 30deg)}
+.back:active,.back:focus-visible{transform:translateY(calc(var(--dy) - 14px)) rotate(var(--ro));z-index:2}
+.back[disabled]{opacity:.12}
+.back.mine{opacity:1;box-shadow:0 0 0 3px #ff6f91,0 0 18px #ff6f91;transform:translateY(calc(var(--dy) - 16px)) rotate(var(--ro));z-index:3}
+.back.other{opacity:1;box-shadow:0 0 0 3px #8fa8ff,0 0 18px #8fa8ff;transform:translateY(calc(var(--dy) - 16px)) rotate(var(--ro));z-index:3}
+#spread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;perspective:900px;max-width:400px;margin:auto;width:100%}
+.card{display:grid;gap:4px;text-align:center;font-size:14px;line-height:1.25}
+.flip{position:relative;aspect-ratio:.84;transform-style:preserve-3d;transform:rotateY(180deg);animation:flip .9s cubic-bezier(.3,.9,.4,1) backwards;animation-delay:var(--w)}
+@keyframes flip{from{transform:rotateY(0) translateY(-10px)}50%{transform:rotateY(90deg) scale(1.12)}}
+.flip>*{position:absolute;inset:0;border:3px solid #ffd76a;border-radius:11px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 5px 14px rgb(0 0 0/.5)}
+.flip .rear{transform:none}.flip .front{transform:rotateY(180deg)}
+.flip svg{display:block;width:100%;height:100%}.flip .rev svg{transform:rotate(180deg)}
+.card b,.card .lab,#means,#tTotal{animation:fade .6s backwards;animation-delay:calc(var(--w,0s) + .5s)}
+.card b{white-space:nowrap;font:400 16px/1.2 Jua,"Apple SD Gothic Neo",sans-serif}
+#means{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:15px}
+#means li{display:block;text-align:center;font-size:15px}
+#tEnd,#tPick{display:grid;gap:7px}
+@media (prefers-reduced-motion:reduce){.flip{transform:rotateY(180deg)}}
+</style>
+<section id="tarot" hidden>
+<p id="tMsg" role="status" style="text-align:center;font-size:18px"></p>
+<div id="tPick"><div id="fan22" role="group" aria-label="뒤집힌 타로 카드 22장"></div><p class="note">재미로 보는 타로예요. 셋째 카드는 두 사람이 고른 자리로 정해져요.</p></div>
+<div id="tEnd" hidden>
+<div id="spread"></div>
+<ul id="means"></ul>
+<p id="tTotal" class="num" style="text-align:center;font-size:20px"></p>
+<button id="tSend">1~4단계 결과 보내기</button>
+<div class="two"><button id="reTarot" class="link">카드 다시 뽑기</button><button id="restart4" class="link">1단계부터 다시</button></div>
 </div>
 </section>
 
@@ -259,6 +302,7 @@ main.night .note,main.night #sMsg,main.night #axes3{text-shadow:0 0 6px #060820,
 <div id="fan" hidden><canvas aria-hidden="true"></canvas><p role="alert"></p><button id="fanX">닫기</button></div>
 
 <script src="peerjs.min.js"></script>
+<script src="tarot.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), ROUNDS=3, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -289,7 +333,7 @@ function vessel(line){
   g.restore();
 }
 function draw(now){
-  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);if(view==='near')return drawNear(now);if(view==='star')return drawStar(now);if(scene)drawSky(now);const dance=!calm&&$('eros').hidden&&$('fan').hidden,sw=swing(now);let moving=dance;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
+  raf=0;if(!W||!H)return;g.clearRect(0,0,W,H);if(view==='near')return drawNear(now);if(view==='star')return drawStar(now);if(view==='tarot')return drawTarot(now);if(scene)drawSky(now);const dance=!calm&&$('eros').hidden&&$('fan').hidden,sw=swing(now);let moving=dance;const hot=boil?heatNow(now):0;if(boil)steam(now,hot);
   g.save();g.translate(cx+sw.x*R,cy+sw.y*R);g.rotate(sw.a);g.scale(1+sw.k,1-sw.k);g.translate(-cx,-cy);
   if(boil&&!calm&&hot>.5)g.translate(Math.sin(now/38)*R*.012*(hot-.5)*2,0);
   $('temp').style.transform=calm?'':`translate(${sw.x*R}px,calc(-50% + ${sw.y*R}px)) rotate(${sw.a}rad)`;
@@ -342,16 +386,16 @@ function pour(n,size,at=false){
   kick();
 }
 const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);layout();draw(performance.now())});
-function layout(){if(view==='star'){R=Math.min(W*.33,H*.4);cx=W/2;cy=H*.54;$('temp').style.top=cy-R*.12+'px';return}R=boil?Math.min(W*.35,H*.32):Math.min(W*.41,H*.45);cx=W/2;cy=boil?H-R*1.08:H/2+R*.02;$('temp').style.top=(cy-R*(boil?.14:.12))+'px'}
+function layout(){if(view==='tarot'){R=Math.min(W*.3,H*.36);cx=W/2;cy=H*.44;$('temp').style.top=cy-R*.12+'px';return}if(view==='star'){R=Math.min(W*.33,H*.4);cx=W/2;cy=H*.54;$('temp').style.top=cy-R*.12+'px';return}R=boil?Math.min(W*.35,H*.32):Math.min(W*.41,H*.45);cx=W/2;cy=boil?H-R*1.08:H/2+R*.02;$('temp').style.top=(cy-R*(boil?.14:.12))+'px'}
 ro.observe(cv);
 
 /* ---------- 화면 ---------- */
-const views=['get','gift','home','duo','wait','solo','mbti','star','near','play'];
-let view='', mode='', names=['',''], types=['',''], mTemp=0, bTemp=0, stars=[null,null], sTemp=0, rounds=[], busy=false, pend=[null,null], timer=0;
+const views=['get','gift','home','duo','wait','solo','mbti','star','tarot','near','play'];
+let view='', mode='', names=['',''], types=['',''], mTemp=0, bTemp=0, stars=[null,null], sTemp=0, tTemp=0, rounds=[], busy=false, pend=[null,null], timer=0;
 let peer=null, conn=null, isHost=true, offset=0, bestRtt=1e9, sensorOn=false, lock=null;
 let practice=false;
-function show(v){if(['home','duo','solo','wait'].includes(v)||practice&&view==='near'&&v!=='near')nearStop();if(v==='home'||v==='duo'||v==='solo')practice=false;view=v;$('bell').hidden=true;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=!['play','mbti','star'].includes(v);setScene({play:'day',mbti:'dusk',star:'night'}[v]||'');$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':v==='star'?' 3단계':'');kick();$('grade').hidden=true;erosOff();cool();
-  if(!['play','mbti','star'].includes(v))$('temp').hidden=true;
+function show(v){if(['home','duo','solo','wait'].includes(v)||practice&&view==='near'&&v!=='near')nearStop();if(v==='home'||v==='duo'||v==='solo')practice=false;view=v;$('bell').hidden=true;for(const x of views)$(x).hidden=x!==v;$('back').hidden=v==='home'||v==='get';$('stage').hidden=v==='get'||v==='gift';$('by').hidden=v!=='get'&&v!=='home';$('who').hidden=!['play','mbti','star','tarot'].includes(v);setScene({play:'day',mbti:'dusk',star:'night',tarot:'tarot'}[v]||'');$('ttl').textContent='사랑의 온도'+(v==='play'?' 1단계':v==='mbti'?' 2단계':v==='star'?' 3단계':v==='tarot'?' 4단계':'');kick();$('grade').hidden=true;erosOff();cool();
+  if(!['play','mbti','star','tarot'].includes(v))$('temp').hidden=true;
   if(v==='home'){hearts=[];pour(74,.55,true)}}
 const say=t=>$('msg').textContent=t;
 function bye(){clearTimeout(timer);nearStop();const c=conn,p=peer;conn=peer=null;setTimeout(()=>{try{c?.close()}catch{}try{p?.destroy()}catch{}},250);lock?.release?.().catch(()=>{});lock=null}
@@ -387,7 +431,7 @@ const AXES=[[13,22,'둘의 에너지가 비슷해요','서로 끌어 주고 쉬�
 function match(a,b){const ax=AXES.map((x,i)=>{const same=a[i]===b[i];return{l:a[i]+' · '+b[i],p:x[same?0:1],m:Math.max(x[0],x[1]),t:x[same?2:3]}}),sum=ax.reduce((s,x)=>s+x.p,0);return{ax,temp:42+57*(sum-45)/55}}
 const MB=[[85,'증기가 폭발해요! 천생연분급이에요'],[70,'보글보글, 잘 끓는 사이예요'],[55,'김이 모락모락 올라와요'],[0,'천천히 데우는 뚝배기 사이예요']];
 let mText='';
-function who(){const t=i=>view==='star'?(stars[i]?SIGN[stars[i][0]]+'자리':''):types[i];$('na').textContent=names[0]+(t(0)?' · '+t(0):'');$('nb').textContent=(t(1)?t(1)+' · ':'')+names[1]}
+function who(){const t=i=>view==='tarot'?(tTemp?TAROT[drawn[i].id].name:''):view==='star'?(stars[i]?SIGN[stars[i][0]]+'자리':''):types[i];$('na').textContent=names[0]+(t(0)?' · '+t(0):'');$('nb').textContent=(t(1)?t(1)+' · ':'')+names[1]}
 function turn(change){ // 지금 화면을 종이처럼 복사해 왼쪽으로 넘긴다
   document.getElementById('sheet')?.remove();
   if(calm)return change();
@@ -435,7 +479,7 @@ $('useIt').onclick=()=>{leave();
   else choose(qType)};
 function choose(t){for(const x of $('grid').children)x.setAttribute('aria-pressed',String(x.textContent===t));tell({k:'type',t});pickType(mine(),t)}
 function stage2(){ // 2단계: MBTI 고르기
-  types=['',''];mTemp=sTemp=0;stars=[null,null];bTemp=rounds.length?rounds.reduce((t,x)=>t+x.temp,0)/rounds.length:0;
+  types=['',''];mTemp=sTemp=tTemp=0;stars=[null,null];bTemp=rounds.length?rounds.reduce((t,x)=>t+x.temp,0)/rounds.length:0;
   const go=()=>{clearTimeout(timer);hearts=[];show('mbti');who();$('temp').hidden=true;$('mEnd').hidden=true;
     panel('');
     $('grid').style.setProperty('--mine',isHost?'var(--a)':'var(--b)');for(const b of $('grid').children)b.setAttribute('aria-pressed','false');
@@ -479,7 +523,7 @@ for(const i of[0,1]){$('y'+i).innerHTML='<option value="">년</option>'+opt(this
 const clearBirth=()=>{for(const i of['y0','m0','d0','y1','m1','d1'])$(i).value=''};
 function birth(i){const y=+$('y'+i).value,m=+$('m'+i).value,d=+$('d'+i).value;if(!y||!m||!d)return null;const t=new Date(y,m-1,d);return t.getMonth()===m-1&&t.getDate()===d?signs(y,m,d):null}
 function stage3(){ // 3단계: 밤하늘 별점
-  const go=()=>{hearts=[];stars=[null,null];sTemp=0;starAt=performance.now();show('star');who();$('temp').hidden=true;$('sEnd').hidden=true;$('birth').hidden=false;
+  const go=()=>{hearts=[];stars=[null,null];sTemp=tTemp=0;starAt=performance.now();show('star');who();$('temp').hidden=true;$('sEnd').hidden=true;$('birth').hidden=false;
     $('f0').firstChild.textContent=mode==='solo'?names[0]+'의 생년월일':'내 생년월일';$('f1').firstChild.textContent=names[1]+'의 생년월일';$('f1').hidden=mode!=='solo';
     $('bNote').textContent=mode==='duo'?'생일은 이 폰에만 있고, 상대에게는 별자리만 보내요.':'생일은 저장하지 않아요.';
     $('sMsg').textContent=practice?'연습: 1983년 10월 23일과 1979년 5월 23일은 A등급이에요':mode==='solo'?'두 사람이 태어난 날을 골라 주세요':'태어난 날의 별을 찾아볼까요?';kick()};
@@ -511,7 +555,7 @@ const glint=(()=>{const make=(col)=>{const c=document.createElement('canvas');c.
 function skySize(){
   painted=scene;
   const d=Math.min(devicePixelRatio||1,2);SW=innerWidth;SH=innerHeight;if(!SW||!SH)return;sky.width=SW*d;sky.height=SH*d;sg.setTransform(d,0,0,d,0,0);
-  skyBack=document.createElement('canvas');skyBack.width=sky.width;skyBack.height=sky.height;const x=skyBack.getContext('2d');x.scale(d,d);if(scene==='day')return paintDay(x);if(scene==='dusk')return paintDusk(x);
+  skyBack=document.createElement('canvas');skyBack.width=sky.width;skyBack.height=sky.height;const x=skyBack.getContext('2d');x.scale(d,d);if(scene==='day')return paintDay(x);if(scene==='dusk')return paintDusk(x);if(scene==='tarot')return paintRoom(x);
   const G=x.createLinearGradient(0,0,0,SH);G.addColorStop(0,'#04051a');G.addColorStop(.5,'#0c1244');G.addColorStop(.85,'#2a1b62');G.addColorStop(1,'#4d2470');x.fillStyle=G;x.fillRect(0,0,SW,SH);
   const L=Math.hypot(SW,SH);x.save();x.translate(SW*.5,SH*.42);x.rotate(-.95);x.globalCompositeOperation='lighter';
   for(let i=0;i<90;i++){const u=(rnd(i+400)-.5)*L*1.1,v=(rnd(i+500)+rnd(i+600)-1)*L*.1,q=L*(.05+.09*rnd(i+700)),c=['120,140,255','190,130,255','255,150,200','140,200,255'][i%4],g2=x.createRadialGradient(u,v,0,u,v,q);g2.addColorStop(0,`rgba(${c},.075)`);g2.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g2;x.fillRect(u-q,v-q,q*2,q*2)}
@@ -521,12 +565,12 @@ function skySize(){
 }
 function drawSky(now){
   if(SW!==innerWidth||SH!==innerHeight||painted!==scene)skySize();if(!skyBack)return;
-  sg.globalCompositeOperation='source-over';sg.globalAlpha=1;sg.drawImage(skyBack,0,0,SW,SH);if(scene==='day')return liveDay(now);if(scene==='dusk')return liveDusk(now);sg.globalCompositeOperation='lighter';
+  sg.globalCompositeOperation='source-over';sg.globalAlpha=1;sg.drawImage(skyBack,0,0,SW,SH);if(scene==='day')return liveDay(now);if(scene==='dusk')return liveDusk(now);if(scene==='tarot')return liveRoom(now);sg.globalCompositeOperation='lighter';
   for(const l of lights){const u=calm?.8:.5+.5*Math.sin(now/1000*l.w+l.p),b=.35+.65*u*u,z=l.s*(.7+.5*b);sg.globalAlpha=l.y>SH*.5?b*.5:b;sg.drawImage(glint[l.c],l.x-z,l.y-z,z*2,z*2)}
   if(!calm)for(let k=0;k<2;k++){const T=2600+1900*k,n=Math.floor(now/T),u=(now%T)/900;if(u>1)continue;const X=(.25+.9*rnd(n*7+k))*SW,Y=SH*.45*rnd(n*13+k),d=SW*.75*u,x=X-d,y=Y+d*.55,q=SW*.24*Math.sin(u*Math.PI),G=sg.createLinearGradient(x,y,x+q,y-q*.55);G.addColorStop(0,'#fff');G.addColorStop(1,'rgba(160,190,255,0)');sg.globalAlpha=Math.sin(u*Math.PI);sg.strokeStyle=G;sg.lineWidth=2.4;sg.lineCap='round';sg.beginPath();sg.moveTo(x,y);sg.lineTo(x+q,y-q*.55);sg.stroke();sg.drawImage(glint[1],x-16,y-16,32,32)}
 }
 var scene, painted;
-function setScene(n){scene=n;const m=document.querySelector('main');for(const c of['day','dusk','night'])document.documentElement.classList.toggle(c,c===n);m.classList.toggle('night',n==='night');document.querySelector('meta[name=theme-color]').content={day:'#8fcfff',dusk:'#ff8a70',night:'#04051a'}[n]||'#ffc4cf'}
+function setScene(n){scene=n;const m=document.querySelector('main');for(const c of['day','dusk','night','tarot'])document.documentElement.classList.toggle(c,c===n);m.classList.toggle('night',n==='night'||n==='tarot');m.classList.toggle('tarot',n==='tarot');document.querySelector('meta[name=theme-color]').content={day:'#8fcfff',dusk:'#ff8a70',night:'#04051a',tarot:'#1a0826'}[n]||'#ffc4cf'}
 /* 1단계 낮: 벚꽃 날리는 봄 언덕 / 2단계 노을: 김이 오르는 온천. 멈춘 풍경은 한 번만 그린다 */
 const grad=(x,y0,y1,...c)=>{const G=x.createLinearGradient(0,y0,0,y1);c.forEach(([o,k])=>G.addColorStop(o,k));return G};
 function ridge(x,base,amp,seed,col,n=7){x.fillStyle=col;x.beginPath();x.moveTo(-9,SH);let px=-20,py=base-amp*rnd(seed);x.lineTo(px,py);for(let i=1;i<=n;i++){const X=-20+(SW+40)*i/n,Y=base-amp*rnd(seed+i);x.quadraticCurveTo(px,py,(px+X)/2,(py+Y)/2);px=X;py=Y}x.lineTo(px,py);x.lineTo(SW+9,SH);x.fill()}
@@ -556,6 +600,24 @@ function paintDusk(x){
   // 온천 바위
   for(let i=0;i<16;i++){const m=i%2,u=(i>>1)/7,X=(m?1-u*.26:u*.26)*SW+(m?6:-6),z=SW*(.075-.045*u)*(1+.3*rnd(i+4)),Y=SH*.487+(1-u)*SH*.014;x.fillStyle='#6d4660';x.beginPath();x.ellipse(X,Y,z,z*.62,0,0,7);x.fill();x.fillStyle='#93647b';x.beginPath();x.ellipse(X+(m?-1:1)*z*.16,Y-z*.16,z*.7,z*.36,0,0,7);x.fill();x.fillStyle='rgba(255,225,190,.55)';x.beginPath();x.ellipse(X+(m?-1:1)*z*.34,Y-z*.28,z*.3,z*.12,0,0,7);x.fill()}
 }
+function paintRoom(x){ // 4단계: 촛불 켜진 점술 방
+  x.fillStyle=grad(x,0,SH*.5,[0,'#1c0a35'],[1,'#4a1a5e']);x.fillRect(0,0,SW,SH);
+  const G=x.createRadialGradient(SW/2,SH*.27,0,SW/2,SH*.27,SW*.8);G.addColorStop(0,'rgba(255,170,120,.42)');G.addColorStop(1,'rgba(120,40,140,0)');x.fillStyle=G;x.fillRect(0,0,SW,SH);
+  x.strokeStyle='rgba(255,215,106,.34)';x.fillStyle='rgba(255,215,106,.5)';x.lineWidth=1.5;const cX=SW/2,cY=SH*.25,q=Math.min(SW*.44,SH*.22);for(const k of[1,.9]){x.beginPath();x.arc(cX,cY,q*k,0,7);x.stroke()}for(let i=0;i<24;i++){const a=i/24*6.2832;x.beginPath();x.moveTo(cX+Math.cos(a)*q*.9,cY+Math.sin(a)*q*.9);x.lineTo(cX+Math.cos(a)*q,cY+Math.sin(a)*q);x.stroke();if(i%2){x.beginPath();x.arc(cX+Math.cos(a)*q*1.08,cY+Math.sin(a)*q*1.08,2.2,0,7);x.fill()}}
+  // 휘장
+  for(const m of[0,1]){x.save();if(m){x.translate(SW,0);x.scale(-1,1)}for(let i=0;i<5;i++){const a=SW*.052*i,b=SW*.052*(i+1),f=(5-i)/5;const g2=x.createLinearGradient(a,0,b,0);g2.addColorStop(0,'#5a0f45');g2.addColorStop(.5,'#b02868');g2.addColorStop(1,'#4a0c3c');x.fillStyle=g2;x.beginPath();x.moveTo(a*1.35,0);x.lineTo(b*1.35+1,0);x.bezierCurveTo(b*1.2,SH*.2,b*.45,SH*.3,b*.5,SH*.37);x.bezierCurveTo(b*.55,SH*.45,b*.8,SH*.5,b*.85+1,SH*.56);x.lineTo(a*.85,SH*.56);x.bezierCurveTo(a*.8,SH*.5,a*.55,SH*.45,a*.5,SH*.37);x.bezierCurveTo(a*.45,SH*.3,a*1.2,SH*.2,a*1.35,0);x.fill()}
+    x.fillStyle='#ffd76a';x.beginPath();x.roundRect(-4,SH*.362,SW*.15,SH*.014,4);x.fill();x.restore()}
+  const n=5;for(let i=0;i<n;i++){const a=SW*i/n,b=SW*(i+1)/n,g2=x.createLinearGradient(a,0,b,0);g2.addColorStop(0,'#6a1250');g2.addColorStop(.5,'#c23474');g2.addColorStop(1,'#6a1250');x.fillStyle=g2;x.beginPath();x.moveTo(a,0);x.lineTo(b,0);x.quadraticCurveTo((a+b)/2,SH*.15,a,0);x.fill();x.strokeStyle='#ffd76a';x.lineWidth=2.5;x.beginPath();x.moveTo(b,0);x.quadraticCurveTo((a+b)/2,SH*.15,a,0);x.stroke()}
+  // 벨벳 탁자
+  x.fillStyle=grad(x,SH*.45,SH,[0,'#7a1f6a'],[.14,'#551658'],[.6,'#34103f'],[1,'#1f0a2b']);x.beginPath();x.moveTo(0,SH*.485);x.quadraticCurveTo(SW/2,SH*.435,SW,SH*.485);x.lineTo(SW,SH);x.lineTo(0,SH);x.fill();x.strokeStyle='#ffd76a';x.lineWidth=3;x.beginPath();x.moveTo(0,SH*.485);x.quadraticCurveTo(SW/2,SH*.435,SW,SH*.485);x.stroke();x.lineWidth=1;x.globalAlpha=.6;x.beginPath();x.moveTo(0,SH*.497);x.quadraticCurveTo(SW/2,SH*.447,SW,SH*.497);x.stroke();x.globalAlpha=1;
+  // 초
+  for(const[X,Y,h]of CANDLE()){const w=Math.min(SW*.05,24);x.fillStyle='rgba(20,5,30,.45)';x.beginPath();x.ellipse(X+3,Y+2,w*.95,w*.28,0,0,7);x.fill();x.fillStyle='#d9a63a';x.beginPath();x.ellipse(X,Y,w*.85,w*.26,0,0,7);x.fill();const g2=x.createLinearGradient(X-w/2,0,X+w/2,0);g2.addColorStop(0,'#fff0d8');g2.addColorStop(.6,'#ffe0b8');g2.addColorStop(1,'#d9a588');x.fillStyle=g2;x.beginPath();x.roundRect(X-w/2,Y-h,w,h,4);x.fill();x.beginPath();x.ellipse(X-w*.3,Y-h*.72,w*.16,h*.24,0,0,7);x.fill();x.fillStyle='#ffd0a0';x.beginPath();x.ellipse(X,Y-h,w/2,w*.15,0,0,7);x.fill()}
+}
+const CANDLE=()=>[[SW*.085,SH*.488,SH*.075],[SW*.2,SH*.482,SH*.045],[SW*.915,SH*.488,SH*.085],[SW*.8,SH*.482,SH*.05]];
+function liveRoom(now){const t=calm?3:now/1000;
+  CANDLE().forEach(([X,Y,h],i)=>{const w=Math.min(SW*.05,24),b=1+.08*Math.sin(t*9+i*2)+.05*Math.sin(t*23+i),y=Y-h-2,lean=Math.sin(t*3.1+i)*w*.12;sg.globalCompositeOperation='lighter';const G=sg.createRadialGradient(X,y-w*.6,0,X,y-w*.6,w*4.6*b);G.addColorStop(0,'rgba(255,190,90,.62)');G.addColorStop(1,'rgba(255,120,60,0)');sg.fillStyle=G;sg.fillRect(X-w*5,y-w*5.6,w*10,w*10);sg.globalCompositeOperation='source-over';
+    for(const[k,c]of[[1,'#ff9a2e'],[.68,'#ffd75a'],[.36,'#fffbe0']]){const z=w*1.25*k*b;sg.fillStyle=c;sg.beginPath();sg.moveTo(X,y);sg.bezierCurveTo(X-w*.5*k,y-z*.2,X-w*.32*k,y-z*.8,X+lean*k,y-z*1.35);sg.bezierCurveTo(X+w*.32*k,y-z*.8,X+w*.5*k,y-z*.2,X,y);sg.fill()}});
+  sg.globalCompositeOperation='lighter';for(let i=0;i<46;i++){const u=frac(rnd(i+800)+t*(.012+.02*rnd(i+810))),X=(rnd(i+820)+.03*Math.sin(t*.7+i))*SW,Y=SH*(1-u),z=3+7*rnd(i+830)**2;sg.globalAlpha=Math.sin(u*Math.PI)*(.35+.65*Math.sin(t*2+i)**2)*(Y>SH*.5?.45:.9);sg.drawImage(glint[i%5?2:3],X-z,Y-z,z*2,z*2)}sg.globalAlpha=1;sg.globalCompositeOperation='source-over'}
 function lamp(x,X,Y,z,b){ // 온천 등불
   const G=x.createRadialGradient(X,Y,0,X,Y,z*3.4);G.addColorStop(0,`rgba(255,226,130,${.75*b})`);G.addColorStop(1,'rgba(255,190,90,0)');x.fillStyle=G;x.fillRect(X-z*4,Y-z*4,z*8,z*8);
   x.fillStyle='#4a2540';x.fillRect(X-z*.09,Y+z*.6,z*.18,z*2);x.fillRect(X-z*.62,Y+z*.58,z*1.24,z*.16);x.beginPath();x.moveTo(X-z*.95,Y-z*.62);x.quadraticCurveTo(X,Y-z*.86,X,Y-z*1.25);x.quadraticCurveTo(X,Y-z*.86,X+z*.95,Y-z*.62);x.fill();
@@ -602,11 +664,59 @@ function drawStar(now){
   if(!calm&&$('eros').hidden&&$('fan').hidden)raf=requestAnimationFrame(draw);
 }
 addEventListener('resize',()=>{if(scene)kick()});
+/* ---------- 4단계 타로: 같은 씨앗으로 섞으면 두 폰의 카드 순서가 같다 ---------- */
+let seed=0, turnNo=0, deck=[], picks=[null,null], drawn=[], tText='';
+function shuffle(n){let a=n>>>0;const f=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const d=TAROT.map((_,id)=>({id,rev:f()<.3}));for(let i=21;i>0;i--){const j=Math.floor(f()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
+function stage4(sd,no){
+  seed=sd;turnNo=no;deck=shuffle(sd);picks=[null,null];drawn=[];tTemp=0;
+  const go=()=>{hearts=[];starAt=performance.now();show('tarot');who();$('temp').hidden=true;$('tEnd').hidden=true;$('tPick').hidden=false;
+    $('fan22').innerHTML=[0,1].map(r=>'<div>'+Array.from({length:11},(_,i)=>`<button class="back" data-n="${r*11+i}" aria-label="${r*11+i+1}번째 카드" style="--i:${r*11+i};--ro:${(i-5)*2.6}deg;--dy:${((i-5)**2*.55).toFixed(1)}px"></button>`).join('')+'</div>').join('');tSay();kick()};
+  view==='star'?turn(go):go();
+}
+const tSay=t=>$('tMsg').textContent=t||(mode==='solo'?`${names[picks[0]===null?0:1]}: 마음이 끌리는 카드를 한 장 고르세요`:picks[mine()]===null?(picks[1-mine()]===null?'서로를 떠올리며 카드를 한 장 고르세요':'상대는 골랐어요. 내 카드를 고르세요'):'상대가 고르기를 기다리고 있어요');
+$('fan22').onclick=e=>{const b=e.target.closest('.back');if(!b||b.disabled)return;const n=+b.dataset.n,side=mode==='solo'?(picks[0]===null?0:1):mine();if(picks[side]!==null)return;if(mode==='duo')tell({k:'card',p:n,s:seed});pickCard(side,n)};
+function pickCard(side,n){if(picks[side]!==null)return;picks[side]=n;try{navigator.vibrate?.(20)}catch{}
+  const b=$('fan22').querySelector(`[data-n="${n}"]`);if(b){b.disabled=true;b.style.animation='none';b.classList.add(side?'other':'mine')}
+  if(picks[0]===null||picks[1]===null)return tSay();
+  {let[a,c]=picks;if(a===c)c=(c+1)%22;let f=(a+c+11)%22;while(f===a||f===c)f=(f+1)%22;drawn=[deck[a],deck[c],deck[f]]}
+  tSay('카드를 펼칠게요…');const at=seed;setTimeout(()=>{if(view==='tarot'&&at===seed&&drawn.length)readCards()},900);
+}
+const TBAND=[[90,'카드가 입을 모아 축복해요'],[80,'아주 따뜻한 카드가 나왔어요'],[70,'좋은 흐름이 다가오고 있어요'],[60,'천천히 살피면 더 좋아져요'],[0,'카드는 서로를 더 알아보래요']];
+function readCards(){
+  const fast=hush||calm,v=drawn.map(c=>{const t=TAROT[c.id];return c.rev?[t.down,t.downText]:[t.up,t.upText]});
+  tTemp=42+57*clamp((v[0][0]*.3+v[1][0]*.3+v[2][0]*.4-46)/50);who();award(tTemp,fast?0:4300);
+  $('tPick').hidden=true;$('tEnd').hidden=false;const w=TBAND.find(x=>tTemp>=x[0])[1];$('tMsg').textContent=fast?w:'카드를 펼칠게요…';$('who').hidden=true;
+  $('spread').innerHTML=drawn.map((c,i)=>`<div class="card" style="--w:${fast?-1:.3+i*.75}s"><div class="flip"><div class="rear"></div><div class="front${c.rev?' rev':''}">${TAROT[c.id].svg}</div></div><b>${TAROT[c.id].name}</b><span class="lab"></span></div>`).join('');
+  ['의 마음','의 마음'].forEach((t,i)=>$('spread').children[i].lastChild.textContent=names[i]+t);$('spread').children[2].lastChild.textContent='둘의 앞날';
+  for(const i of['means','tTotal']){const e=$(i);e.style.setProperty('--w',fast?'-1s':'2.3s');e.style.animation='none';void e.offsetWidth;e.style.animation=''}
+  $('means').innerHTML=drawn.map((c,i)=>`<li>${v[i][1]}${c.rev?' (거꾸로)':''}</li>`).join('');
+  const all=[bTemp,mTemp,sTemp,tTemp].filter(Boolean),avg=all.reduce((t,x)=>t+x,0)/all.length;
+  $('tTotal').textContent=`타로 ${tTemp.toFixed(1)}° · ${all.length}단계 종합 ${avg.toFixed(1)}° ${gradeOf(avg)}등급`;
+  tText=`${josa(names[0],'과','와')} ${names[1]}의 사랑의 온도! ${bTemp?`1단계 ${bTemp.toFixed(1)}°, `:''}2단계 MBTI ${mTemp.toFixed(1)}°, 3단계 별점 ${sTemp.toFixed(1)}°, 4단계 타로(${drawn.map(c=>TAROT[c.id].name).join('·')}) ${tTemp.toFixed(1)}°. 종합 ${avg.toFixed(1)}°, ${gradeOf(avg)}등급! ${w}`;
+  heat=(tTemp-36.5)/63.5;heatAt=performance.now()+(fast?0:2200);const go=tTemp;shown=36.5;$('temp').hidden=true;setTimeout(()=>{if(view==='tarot'&&tTemp===go){shown=36.5;count(go);$('tMsg').textContent=w}},fast?0:2200);kick();
+}
+$('next4').onclick=$('reTarot').onclick=()=>{const s=crypto.getRandomValues(new Uint32Array(1))[0],n=turnNo+1;tell({k:'next4',s,n});stage4(s,n)};
+$('restart4').onclick=()=>$('restart').onclick();
+$('tSend').onclick=e=>give(tText,e.currentTarget);
+function drawTarot(now){ // 수정 하트: 안개가 돌고, 온도만큼 밝게 차오른다
+  drawSky(now);const hot=tTemp?heatNow(now):0,sw=swing(now,.8),t=calm?3:now/1000;
+  g.save();const by=cy+R*1.16;g.fillStyle='rgba(20,5,30,.4)';g.beginPath();g.ellipse(cx,by+R*.26,R*.62,R*.1,0,0,7);g.fill();
+  const S=g.createLinearGradient(cx-R*.5,0,cx+R*.5,0);S.addColorStop(0,'#a8701c');S.addColorStop(.4,'#fff0a8');S.addColorStop(1,'#a8701c');g.fillStyle=S;g.beginPath();g.moveTo(cx-R*.3,by-R*.05);g.quadraticCurveTo(cx,by+R*.12,cx+R*.3,by-R*.05);g.quadraticCurveTo(cx+R*.16,by+R*.14,cx+R*.5,by+R*.25);g.lineTo(cx-R*.5,by+R*.25);g.quadraticCurveTo(cx-R*.16,by+R*.14,cx-R*.3,by-R*.05);g.fill();
+  const A=g.createRadialGradient(cx,cy,R*.3,cx,cy,R*1.9);A.addColorStop(0,`rgba(255,${150+60*hot|0},${220-90*hot|0},${.35+.45*hot})`);A.addColorStop(1,'rgba(200,90,255,0)');g.globalCompositeOperation='lighter';g.fillStyle=A;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+  g.translate(cx+sw.x*R,cy+sw.y*R);g.rotate(sw.a*.8);g.scale(R*(1+sw.k),R*(1-sw.k));
+  g.save();g.clip(HEART);const B=g.createRadialGradient(-.3,-.4,.05,0,0,1.15);B.addColorStop(0,'#e9b8ff');B.addColorStop(.4,'#9a4fe0');B.addColorStop(1,'#35126e');g.fillStyle=B;g.fillRect(-1.1,-1.1,2.2,2.2);
+  if(hot){const y=1-2.05*hot,F=g.createLinearGradient(0,-1,0,1);F.addColorStop(0,'#ffd36a');F.addColorStop(.5,'#ff6f91');F.addColorStop(1,'#e5173f');g.globalAlpha=.88;g.fillStyle=F;g.beginPath();g.moveTo(-1.2,1.2);for(let i=0;i<=24;i++)g.lineTo(-1.2+i*.1,y+.05*Math.sin(i*.6+t*3));g.lineTo(1.2,1.2);g.fill();g.globalAlpha=1}
+  for(let i=0;i<9;i++){const a=t*(.35+.1*(i%3))*(i%2?1:-1)+i*.7,q=.55+.2*rnd(i+9);g.globalAlpha=.3;g.drawImage(mist,Math.cos(a)*.5-q,Math.sin(a*1.2)*.4-q*.6,q*2,q*1.2)}
+  g.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const a=t*.5+i*2.4,d=.15+.75*rnd(i+60),b=.5+.5*Math.sin(t*3+i),z=.05+.09*rnd(i+70);g.globalAlpha=b;g.drawImage(glint[i%4],Math.cos(a)*d-z,Math.sin(a*.8+i)*d*.8-.1-z,z*2,z*2)}g.restore();
+  g.lineWidth=.05;g.strokeStyle='#ffd76a';g.lineJoin='round';g.stroke(HEART);g.strokeStyle='rgba(255,255,255,.85)';g.lineCap='round';g.beginPath();g.arc(-.45,-.42,.38,Math.PI*1.02,Math.PI*1.4);g.stroke();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(.62,-.62,.1,.05,.7,0,7);g.fill();
+  g.restore();$('temp').style.transform=calm?'':`translate(${sw.x*R}px,calc(-50% + ${sw.y*R}px)) rotate(${sw.a*.8}rad)`;
+  if(!calm&&$('eros').hidden&&$('fan').hidden)raf=requestAnimationFrame(draw);
+}
 $('mSend').onclick=e=>give(mText,e.currentTarget);
 
 function begin(){
   if(view!=='play')navigator.wakeLock?.request('screen').then(l=>lock=l).catch(()=>{});
-  types=['',''];mTemp=sTemp=0;stars=[null,null];import('./eros.js').catch(()=>{});show('play');who();
+  types=['',''];mTemp=sTemp=tTemp=0;stars=[null,null];import('./eros.js').catch(()=>{});show('play');who();
   $('pm').classList.toggle('guest',!isHost);reset();
 }
 function reset(){
@@ -726,7 +836,9 @@ function wire(c,back=false){
     else if(m.k==='miss'&&!isHost)miss();
     else if(m.k==='next3'&&(view==='mbti'&&mTemp||view==='star'||view==='near'&&mTemp))stage3();
     else if(m.k==='star'&&view==='star'&&Array.isArray(m.s)&&m.s.length===3&&m.s.every(x=>Number.isInteger(x)&&x>=0&&x<12))pickStar(isHost?1:0,m.s);
-    else if(m.k==='again'&&['play','mbti','near','star'].includes(view))begin();
+    else if(m.k==='next4'&&num(m.s)&&num(m.n)&&sTemp&&['star','tarot','near'].includes(view)&&(view!=='tarot'||m.n>turnNo||m.n===turnNo&&m.s<seed))stage4(m.s>>>0,m.n);
+    else if(m.k==='card'&&view==='tarot'&&m.s===seed&&Number.isInteger(m.p)&&m.p>=0&&m.p<22)pickCard(isHost?1:0,m.p);
+    else if(m.k==='again'&&['play','mbti','near','star','tarot'].includes(view))begin();
   });
   c.on('close',()=>{if(c===conn&&near.on){conn=null;nearSay()}else if(c===conn)fail('상대 폰과 연결이 끊겼어요. 다시 연결해 주세요')});
 }
@@ -760,7 +872,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(view==='
 /* ---------- 가까워지면 팡파레: A등급인 두 사람이 모두 허락했을 때만 ---------- */
 const NEAR=30, FAR=80; // m. 한 번 울리면 FAR보다 멀어졌다가 와야 다시 울린다
 var near={on:false,peer:false,me:null,you:null,armed:false,far:0,level:0,watch:null,beat:0,seen:0}, actx=null;
-function bellShow(){const on=near.on&&!practice,ok=aOK&&(practice||mode==='duo'&&(on||!!conn?.open))&&(view==='play'&&rounds.length>=ROUNDS||view==='mbti'&&!!mTemp||view==='star'&&!!sTemp);$('bell').hidden=!ok;$('bell').classList.toggle('call',near.peer||on);$('bell').lastChild.innerHTML=on?(near.peer?'팡파레<br>켜짐':'상대 허락<br>기다림'):near.peer?'상대가<br>기다려요':'가까워지면<br>팡파레'}
+function bellShow(){const on=near.on&&!practice,ok=aOK&&(practice||mode==='duo'&&(on||!!conn?.open))&&(view==='play'&&rounds.length>=ROUNDS||view==='mbti'&&!!mTemp||view==='star'&&!!sTemp||view==='tarot'&&!!tTemp);$('bell').hidden=!ok;$('bell').classList.toggle('call',near.peer||on);$('bell').lastChild.innerHTML=on?(near.peer?'팡파레<br>켜짐':'상대 허락<br>기다림'):near.peer?'상대가<br>기다려요':'가까워지면<br>팡파레'}
 function nearUI(){const on=near.on;$('autoPL').hidden=!practice;$('nTell').hidden=on;$('nTry').hidden=$('nYes').hidden=practice&&on;$('nYes').textContent=on?'켜 둔 채 결과로 돌아가기':practice?'가상 상대 출발시키기':'허락하고 자동으로 켜기';$('nNo').textContent=on?'멈추고 결과로 돌아가기':'결과로 돌아가기'}
 $('bell').onclick=()=>{erosOff();show('near');$('ttl').textContent='가까워지면 팡파레';$('temp').hidden=true;
   $('nTell').textContent=practice?'연습이라 내 위치는 쓰지 않아요. 가상 상대가 멀리 갔다가 다시 걸어와요. 미디어 음량을 올려 두세요.':TELL;nearUI();nearSay();kick()};
@@ -822,6 +934,7 @@ function measure(){
 }
 $('nNo').onclick=()=>{nearStop();nearNo=true;back()};
 function back(){hush=true;
+  if(tTemp){show('tarot');return readCards()}
   if(sTemp){show('star');who();return readStars()}
   if(types[0]&&types[1]){show('mbti');who();boilNow()}
   else{show('play');who();controls(false);$('temp').hidden=false;finish(rounds.reduce((t,x)=>t+x.temp,0)/rounds.length)}}
