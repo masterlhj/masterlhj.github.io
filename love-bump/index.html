@@ -549,7 +549,8 @@ const signs=(y,m,d)=>planets(y,m,d).map(x=>Math.floor(x/30)%12);
 const ASPECT=[[88,'꼭 닮았어요'],[50,'서로 새로워요'],[82,'다정한 친구예요'],[45,'불꽃이 튀어요'],[100,'찰떡같이 맞아요'],[52,'알쏭달쏭해요'],[75,'자석처럼 끌려요']];
 function horoscope(a,b){
   const rows=[['성격',a[0],b[0],.4],['애정',a[1],b[1],.2],['끌림',a[1],b[2],.2],['설렘',a[2],b[1],.2]].map(([l,x,y,w])=>{const k=Math.abs(x-y),g=ASPECT[Math.min(k,12-k)];return{l,x,y,p:g[0]*w,t:g[1]}});
-  return{rows,temp:42+57*clamp((rows.reduce((t,r)=>t+r.p,0)-45)/55)**.7};
+  const v=rows.reduce((t,r)=>t+r.p,0);
+  return{rows,temp:v<72?42+38*(v-45)/27:80+19*(v-72)/28} // 72점부터 B: 네 줄이 모두 좋으면 반드시 B 이상;
 }
 
 let sText='', starAt=0;
