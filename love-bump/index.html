@@ -464,7 +464,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('eros').hidden)erosDone()
 /* ---------- MBTI 온도: 글자별 [같을 때, 다를 때] 점수와 말 ---------- */
 const AXES=[[13,22,'둘의 에너지가 비슷해요','서로 끌어 주고 쉬게 해 줘요'],[40,8,'말이 척척 통해요','보는 눈이 달라 배울 게 많아요'],[20,13,'마음을 푸는 방식이 같아요','머리와 가슴이 서로 채워 줘요'],[11,18,'생활 리듬이 닮았어요','계획과 즉흥이 균형을 이뤄요']];
 function match(a,b){const ax=AXES.map((x,i)=>{const same=a[i]===b[i];return{l:a[i]+' · '+b[i],p:x[same?0:1],m:Math.max(x[0],x[1]),t:x[same?2:3]}}),sum=ax.reduce((s,x)=>s+x.p,0);return{ax,temp:42+57*(sum-45)/55}}
-const MB=[[85,'증기가 폭발해요! 천생연분급이에요'],[70,'보글보글, 잘 끓는 사이예요'],[55,'김이 모락모락 올라와요'],[0,'천천히 데우는 뚝배기 사이예요']];
+const MB=[[90,'증기가 폭발해요! 천생연분급이에요'],[80,'보글보글, 잘 끓는 사이예요'],[60,'김이 모락모락 올라와요'],[0,'천천히 데우는 뚝배기 사이예요']];
 let mText='';
 function who(){const t=i=>view==='moon'?(moons[i]?NAK[moons[i].q>>2]+' 달':''):view==='tarot'?(tTemp?TAROT[drawn[i].id].name:''):view==='star'?(stars[i]?SIGN[stars[i][0]]+'자리':''):types[i];$('na').textContent=names[0]+(t(0)?' · '+t(0):'');$('nb').textContent=(t(1)?t(1)+' · ':'')+names[1]}
 function turn(change){ // 지금 화면을 종이처럼 복사해 왼쪽으로 넘긴다
@@ -569,7 +569,7 @@ $('readIt').onclick=()=>{const a=birth(0);
   if(mode==='solo'){const b=birth(1);if(!a||!b)return starMsg('두 사람의 생년월일을 바르게 골라 주세요');stars=[a,b];who();return readStars()}
   if(!a)return starMsg('생년월일을 바르게 골라 주세요');tell({k:'star',s:a});pickStar(mine(),a)};
 function pickStar(i,v){stars[i]=v;who();if(stars[0]&&stars[1])readStars();else starMsg(stars[mine()]?`나는 ${SIGN[stars[mine()][0]]}자리! 상대를 기다리고 있어요`:'상대는 별을 찾았어요. 내 생년월일을 골라 주세요')}
-const STARB=[[85,'별들이 축하하는 인연이에요'],[70,'별빛이 포근하게 감싸는 사이예요'],[55,'천천히 밝아지는 별빛이에요'],[0,'아직은 서로를 찾아가는 별이에요']];
+const STARB=[[90,'별들이 축하하는 인연이에요'],[80,'별빛이 포근하게 감싸는 사이예요'],[60,'천천히 밝아지는 별빛이에요'],[0,'아직은 서로를 찾아가는 별이에요']];
 function readStars(){
   const h=horoscope(...stars),w=STARB.find(x=>h.temp>=x[0])[1];sTemp=h.temp;clearBirth();award(h.temp,2100);
   starMsg(w);$('birth').hidden=true;$('sEnd').hidden=false;
@@ -807,9 +807,10 @@ $('moonIt').onclick=()=>{const a=born(0);
   if(mode==='solo'){const b=born(1);if(!a||!b)return lSay('두 사람의 생년월일을 바르게 골라 주세요');moons=[a,b];return readMoon()}
   if(!a)return lSay('생년월일을 바르게 골라 주세요');tell({k:'moon',q:a.q,p:a.p});pickMoon(mine(),a)};
 function pickMoon(i,v){moons[i]=v;who();if(moons[0]&&moons[1])readMoon();else lSay(moons[mine()]?`내 달은 ${NAK[moons[mine()].q>>2]}에 있었어요. 상대를 기다려요`:'상대는 달을 찾았어요. 내 생년월일을 골라 주세요')}
-const LBAND=[[31,'달님도 반한 천생연분이에요'],[25,'보름달 같은 인연이에요'],[18,'달빛이 비추는 좋은 인연이에요'],[0,'막 차오르는 초승달이에요']];
+const LBAND=[[27.5,'달님도 반한 천생연분이에요'],[23,'보름달 같은 인연이에요'],[18,'달빛이 비추는 좋은 인연이에요'],[0,'막 차오르는 초승달이에요']];
 function readMoon(){
-  const k=guna(moons[0].q,moons[1].q),sum=k.reduce((t,x)=>t+x[1],0),w=LBAND.find(x=>sum>=x[0])[1];lTemp=42+57*sum/36;who();award(lTemp,2100);
+  const k=guna(moons[0].q,moons[1].q),sum=k.reduce((t,x)=>t+x[1],0),w=LBAND.find(x=>sum>=x[0])[1];lTemp=sum<18?42+38*sum/18:80+19*(sum-18)/18; // 18점(좋은 인연)이 80°, B등급의 시작
+  who();award(lTemp,2100);
   lSay(`36점 만점에 ${sum}점! ${w}`);$('lBirth').hidden=true;$('lEnd').hidden=false;
   $('koota').innerHTML=k.map(([n,v,m])=>`<li><span>${n}</span><i><u style="width:${v/m*100}%"></u></i><b>${v}/${m}</b></li>`).join('');
   const all=[bTemp,mTemp,sTemp,tTemp,lTemp].filter(Boolean),avg=all.reduce((t,x)=>t+x,0)/all.length;
@@ -883,7 +884,7 @@ function count(to){
   const el=$('temp'),from=shown,t0=performance.now();shown=to;el.hidden=false;
   const f=n=>{const u=calm?1:clamp((n-t0-500)/1500);if(shown!==to)return;el.textContent=(from+(to-from)*(1-(1-u)**3)).toFixed(1)+'°';if(u<1)requestAnimationFrame(f)};f(t0);
 }
-const BANDS=[[88,'펄펄 끓어요. 지금 바로 안아 주세요'],[76,'뜨겁게 타오르는 사이예요'],[64,'따끈따끈, 자꾸 생각나는 사이예요'],[52,'기분 좋게 데워지는 중이에요'],[0,'은은한 온기예요. 한 번 더 부딪쳐 볼까요?']];
+const BANDS=[[90,'펄펄 끓어요. 지금 바로 안아 주세요'],[80,'뜨겁게 타오르는 사이예요'],[70,'따끈따끈, 자꾸 생각나는 사이예요'],[60,'기분 좋게 데워지는 중이에요'],[0,'은은한 온기예요. 한 번 더 부딪쳐 볼까요?']];
 let result='';
 function finish(m){const b=BANDS.find(x=>m>=x[0])[1];
   say(`${josa(names[0],'과','와')} ${names[1]}: ${b}`);
