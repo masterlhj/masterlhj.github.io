@@ -1,3 +1,4 @@
+/*! © 2026 Lee Hong Jae. 무단 복제·변형·배포 금지 */
 // 유사예제 생성기: (r)=>[문제, 값, 정답 LaTeX, 풀이[], 검산용 수치함수]
 {const R=String.raw,g=(a,b)=>b?g(b,a%b):Math.abs(a),
 F=(n,d=1)=>{if(d<0){n=-n;d=-d}const k=g(n,d)||1;n/=k;d/=k;return d==1?''+n:(n<0?'-':'')+R`\dfrac{${Math.abs(n)}}{${d}}`},

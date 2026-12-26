@@ -1,3 +1,4 @@
+/*! © 2026 Lee Hong Jae. 무단 복제·변형·배포 금지 */
 {const R=String.raw,{F,S,C,P,cb,I,D,pick,sq}=window.GH;Object.assign(window.GEN,{
 onelim:r=>{const a=r(1,3),b=r(-4,5),c=r(1,5),d=r(-3,4);return[R`$f(x)=\begin{cases}${P([a,b])}&(x<2)\\x^2${d?S(d):''}&(x\ge2)\end{cases}$일 때 $\displaystyle\lim_{x\to2-}f(x)+${C(c)}\lim_{x\to2+}f(x)$의 값을 구하시오.`,2*a+b+c*(4+d),''+(2*a+b+c*(4+d)),[R`왼쪽에서는 위의 식: $${2*a+b}$`,R`오른쪽에서는 아래의 식: $${4+d}$`,R`$${2*a+b}+${c}\times(${4+d})=${2*a+b+c*(4+d)}$`],()=>a*(2-1e-9)+b+c*((2+1e-9)**2+d)]},
 sinper:r=>{const k=r(2,9),a=r(2,6);return[R`양수 $k$에 대하여 $f(x)=${a}\sin\dfrac{\pi x}k+k$의 주기가 ${2*k}일 때 $f$의 최댓값을 구하시오.`,a+k,''+(a+k),[R`주기 $2\pi\div\dfrac\pi k=2k=${2*k}$에서 $k=${k}$`,R`sin의 최댓값은 1이므로 $${a}+${k}=${a+k}$`],()=>{let m=-99;for(let x=0;x<2*k;x+=.001)m=Math.max(m,a*Math.sin(Math.PI*x/k)+k);return m}]},

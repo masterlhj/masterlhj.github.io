@@ -1,3 +1,4 @@
+/*! © 2026 Lee Hong Jae. 무단 복제·변형·배포 금지 */
 {const $=i=>document.getElementById(i),SUB={c:'공통',p:'확률과 통계',m:'미적분',g:'기하'},YS=[27,26,25],DATA={27:window.D27,26:window.D26,25:window.D25},
 TABS=[['base','기초부터'],['sol','풀이'],['how','방법론'],['ex','유사예제'],['org','수식의 기원']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
