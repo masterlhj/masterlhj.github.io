@@ -1,18 +1,19 @@
 {
   "name": "사랑의 온도",
   "short_name": "사랑의 온도",
-  "description": "두 폰을 톡 부딪쳐 하트로 재는 사랑의 온도",
+  "description": "열 가지 방법으로 재는 우리 사이의 온도",
   "lang": "ko",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffc4cf",
-  "theme_color": "#ffc4cf",
+  "background_color": "#5b1b5e",
+  "theme_color": "#5b1b5e",
+  "categories": ["lifestyle", "entertainment"],
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {"src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
