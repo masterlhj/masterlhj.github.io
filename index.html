@@ -149,8 +149,6 @@ canvas.cbox{height:56px!important;width:100%!important;}
 .fm-panel{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);padding:24px;}
 .fm-panel-title{font-family:var(--sc);font-size:16px;letter-spacing:0.08em;color:white;margin-bottom:5px;}
 .fm-panel-sub{font-family:var(--body);font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:18px;}
-.drop-zone{border:2px dashed rgba(255,255,255,0.22);padding:24px 12px;text-align:center;cursor:pointer;transition:all 0.2s;background:rgba(255,255,255,0.02);}
-.drop-zone:hover,.drop-zone.drag-over{border-color:var(--gold4);background:rgba(212,168,0,0.07);}
 .drop-icon{font-size:30px;margin-bottom:8px;display:block;}
 .drop-text{font-family:var(--body);font-size:14px;color:rgba(255,255,255,0.78);margin-bottom:4px;}
 .drop-sub{font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.38);letter-spacing:0.07em;}
@@ -165,8 +163,6 @@ input[type=file]{display:none;}
 .file-btns{grid-column:1/-1;display:flex;gap:8px;margin-top:8px;}
 .btn-dl{flex:1;padding:10px;background:var(--gold2);border:none;color:white;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:background 0.2s;text-align:center;min-height:44px;}
 .btn-dl:hover{background:var(--gold3);}
-.btn-del{padding:10px 16px;background:rgba(139,26,26,0.4);border:1px solid rgba(185,28,28,0.5);color:rgba(255,255,255,0.8);font-family:var(--mono);font-size:11px;cursor:pointer;transition:all 0.2s;min-height:44px;white-space:nowrap;}
-.btn-del:hover{background:#b91c1c;}
 .empty-msg{font-family:var(--body);font-size:13px;color:rgba(255,255,255,0.35);text-align:center;padding:18px;font-style:italic;}
 .sample-file{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;gap:3px 12px;padding:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.11);margin-bottom:8px;transition:background 0.2s;}
 .sample-file:hover{background:rgba(255,255,255,0.09);}
@@ -182,8 +178,6 @@ input[type=file]{display:none;}
 .sec-fm-title{font-family:var(--sc);font-size:13px;letter-spacing:0.1em;color:white;}
 .sec-fm-sub{font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.45);letter-spacing:0.1em;text-transform:uppercase;}
 .sec-fm-body{padding:18px;}
-.btn-upload-sm{display:block;width:100%;margin-bottom:4px;padding:11px;background:var(--navy);border:none;color:white;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:background 0.2s;text-align:center;min-height:44px;}
-.btn-upload-sm:hover{background:var(--navy3);}
 .sec-file-list{margin-top:14px;}
 .sec-file-item{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;gap:3px 10px;padding:12px;background:var(--silver);border:1px solid var(--border);margin-bottom:6px;}
 .sfi-icon{font-size:20px;grid-row:1/4;align-self:center;}
@@ -192,9 +186,6 @@ input[type=file]{display:none;}
 .sfi-btns{grid-column:1/-1;display:flex;gap:7px;margin-top:8px;}
 .btn-sdl{flex:1;padding:10px;background:var(--navy);border:none;color:white;font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;font-weight:600;transition:background 0.2s;text-align:center;min-height:44px;}
 .btn-sdl:hover{background:var(--navy3);}
-.btn-sdel{padding:10px 14px;background:none;border:1px solid var(--red);color:var(--red);font-family:var(--mono);font-size:10px;cursor:pointer;transition:all 0.2s;min-height:44px;white-space:nowrap;}
-.btn-sdel:hover{background:var(--red);color:white;}
-.sec-empty{font-family:var(--body);font-size:12px;color:var(--text3);font-style:italic;padding:10px 0;}
 .edu-row{padding:20px 0;border-bottom:1px solid var(--silver2);}
 .edu-row:last-child{border-bottom:none;}
 .edu-period{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--navy2);margin-bottom:5px;}
@@ -225,21 +216,9 @@ footer{background:var(--navy);padding:28px var(--px);text-align:center;}
 .fade-up{opacity:0;transform:translateY(12px);transition:opacity 0.6s ease,transform 0.6s ease;}
 .fade-up.visible{opacity:1;transform:none;}
 
-/* ── PASSWORD MODAL ── */
-.pw-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:9999;align-items:center;justify-content:center;}
-.pw-overlay.show{display:flex;}
-.pw-box{background:#152d56;border:2px solid #b38b00;padding:32px 28px;width:90%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.6);}
-.pw-icon{font-size:32px;text-align:center;margin-bottom:10px;}
-.pw-title{font-family:'Cormorant SC','Georgia',serif;font-size:19px;color:white;margin-bottom:6px;text-align:center;}
-.pw-sub{font-family:'Source Serif 4','Georgia',serif;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:20px;text-align:center;line-height:1.5;}
-.pw-input{width:100%;padding:13px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);color:white;font-family:'JetBrains Mono',monospace;font-size:20px;margin-bottom:12px;outline:none;letter-spacing:0.25em;text-align:center;}
-.pw-input:focus{border-color:#b38b00;}
-.pw-btns{display:flex;gap:10px;}
-.pw-ok{flex:1;padding:13px;background:#b38b00;border:none;color:white;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;font-weight:700;min-height:48px;transition:background 0.2s;}
-.pw-ok:hover{background:#d4a800;}
-.pw-cancel{padding:13px 18px;background:none;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.6);font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;min-height:48px;}
-.pw-cancel:hover{border-color:rgba(255,255,255,0.5);color:white;}
-.pw-err{font-family:'JetBrains Mono',monospace;font-size:11px;color:#f87171;margin-top:10px;display:none;text-align:center;padding:8px;background:rgba(139,26,26,0.3);}
+/* 업로드 기능을 없앤 뒤: 예전에 이 브라우저에 저장한 파일이 있을 때만 내려받기 목록을 보인다 */
+[hidden]{display:none !important;}
+.fm-grid.is-single{grid-template-columns:1fr;}
 </style>
 </head>
 <body>
@@ -328,11 +307,9 @@ footer{background:var(--navy);padding:28px var(--px);text-align:center;}
       <div class="exp-card ec5"><div class="exp-cn">05</div><div class="exp-icon">◉</div><div class="exp-ct">AI &amp; Machine Learning Finance</div><div class="exp-cd">Stock prediction via Random Forest, XGBoost, LSTM, GRU, Transformer (TFT), GNN/GCN. Volatility: EGARCH, APARCH, Wavelet-LSTM. FinBERT sentiment. RL trading via DQN/PPO.</div><div class="exp-tags"><span class="etag">LSTM/GRU</span><span class="etag">XGBoost</span><span class="etag">Transformer</span><span class="etag">GNN</span><span class="etag">FinBERT</span></div></div>
       <div class="exp-card ec6"><div class="exp-cn">06</div><div class="exp-icon">◆</div><div class="exp-ct">Corporate Valuation &amp; Capital</div><div class="exp-cd">WACC/APV (Grinblatt-Titman &amp; Miles-Ezzell), EVA, DCF automation, MM optimal capital structure, CAPM/Hamada beta. Financial stability analysis for Korea Hydro &amp; Nuclear Power.</div><div class="exp-tags"><span class="etag">DCF/APV</span><span class="etag">EVA</span><span class="etag">WACC</span><span class="etag">CAPM</span></div></div>
     </div>
-    <div class="sec-fm fade-up">
-      <div class="sec-fm-header"><div class="sec-fm-title">Expertise Documents</div><div class="sec-fm-sub">Upload / Download</div></div>
+    <div class="sec-fm fade-up" hidden>
+      <div class="sec-fm-header"><div class="sec-fm-title">Expertise Documents</div><div class="sec-fm-sub">Saved in this browser</div></div>
       <div class="sec-fm-body">
-        <input type="file" id="fi-exp" multiple>
-        <button class="btn-upload-sm" onclick="pwAsk('sec_upload',0,'fi-exp')">🔐 Upload File</button>
         <div class="sec-file-list" id="fl-exp"></div>
       </div>
     </div>
@@ -359,11 +336,9 @@ footer{background:var(--navy);padding:28px var(--px);text-align:center;}
         </tbody>
       </table>
     </div>
-    <div class="sec-fm fade-up">
+    <div class="sec-fm fade-up" hidden>
       <div class="sec-fm-header"><div class="sec-fm-title">Career Documents</div><div class="sec-fm-sub">Reports · Certificates</div></div>
       <div class="sec-fm-body">
-        <input type="file" id="fi-car" multiple>
-        <button class="btn-upload-sm" onclick="pwAsk('sec_upload',0,'fi-car')">🔐 Upload File</button>
         <div class="sec-file-list" id="fl-car"></div>
       </div>
     </div>
@@ -387,11 +362,9 @@ footer{background:var(--navy);padding:28px var(--px);text-align:center;}
       <div class="pub"><div class="pub-yr">2004</div><div class="pub-ttl">Effective Financial Strategy and VBM for Korea Railway Business</div><div class="pub-jnl">Ministry of Railways</div><div class="pub-award">Best Paper Award</div></div>
       <div class="pub"><div class="pub-yr">2002</div><div class="pub-ttl">Valuation Using WACC and APV by Grinblatt-Titman and Miles-Ezzell</div><div class="pub-jnl">Korea Enterprise Evaluation Institute</div><div class="pub-award">Best Paper Award · SMBA</div></div>
     </div>
-    <div class="sec-fm fade-up">
+    <div class="sec-fm fade-up" hidden>
       <div class="sec-fm-header"><div class="sec-fm-title">Research Paper Files</div><div class="sec-fm-sub">Papers · Data</div></div>
       <div class="sec-fm-body">
-        <input type="file" id="fi-pub" multiple>
-        <button class="btn-upload-sm" onclick="pwAsk('sec_upload',0,'fi-pub')">🔐 Upload File</button>
         <div class="sec-file-list" id="fl-pub"></div>
       </div>
     </div>
@@ -405,18 +378,10 @@ footer{background:var(--navy);padding:28px var(--px);text-align:center;}
       <h2 class="sec-ttl-w">Research Resources &amp; Files</h2>
     </div>
     <div class="fm-grid fade-up">
-      <div class="fm-panel">
-        <div class="fm-panel-title">Upload &amp; Store Files</div>
-        <div class="fm-panel-sub">🔐 업로드/삭제는 관리자만 · 다운로드는 누구나</div>
-        <div class="drop-zone" id="dropZone">
-          <span class="drop-icon">📂</span>
-          <div class="drop-text">Tap or drag files here</div>
-          <div class="drop-sub">DOCX · XLSX · PDF · CSV · PNG · PPTX</div>
-        </div>
-        <input type="file" id="fileInput" multiple accept=".docx,.xlsx,.pdf,.csv,.png,.jpg,.pptx,.py,.txt">
-        <button class="btn-gold" onclick="pwAsk('upload',0,'')">🔐 Select Files to Upload</button>
+      <div class="fm-panel" id="myFiles" hidden>
+        <div class="fm-panel-title">Files Saved in This Browser</div>
+        <div class="fm-panel-sub">예전에 이 브라우저에 저장한 파일 · 내려받기만 가능</div>
         <div class="file-list" id="fileList">
-          <div class="empty-msg" id="emptyMsg">No files stored yet.</div>
         </div>
       </div>
       <div class="fm-panel">
@@ -451,26 +416,6 @@ footer{background:var(--navy);padding:28px var(--px);text-align:center;}
   <div class="f-r">© 2026 · Seoul, Korea</div>
   <div style="margin-top:10px;font-size:13px;color:rgba(255,255,255,.72)">© 2026 Lee Hong Jae. 무단 복제·변형·배포 금지</div>
 </footer>
-
-<!-- ══════════════════════════════════
-     비밀번호 팝업 모달
-     업로드/삭제 시 공통으로 사용
-══════════════════════════════════ -->
-<div class="pw-overlay" id="pwOverlay">
-  <div class="pw-box">
-    <div class="pw-icon" id="pwIcon">🔐</div>
-    <div class="pw-title" id="pwTitle">관리자 인증</div>
-    <div class="pw-sub" id="pwSub">비밀번호를 입력하세요</div>
-    <input type="password" class="pw-input" id="pwInput"
-      placeholder="••••••••"
-      onkeydown="if(event.key==='Enter')pwConfirm()">
-    <div class="pw-btns">
-      <button class="pw-ok" onclick="pwConfirm()">✓ 확인</button>
-      <button class="pw-cancel" onclick="pwClose()">✕ 취소</button>
-    </div>
-    <div class="pw-err" id="pwErr">❌ 비밀번호가 틀렸습니다</div>
-  </div>
-</div>
 
 <script>
 /* TOP BAR */
@@ -577,92 +522,20 @@ document.addEventListener('DOMContentLoaded',()=>{
   setInterval(loadMarket,180000);
 });
 
-/* ════════════════════════════════════════
-   비밀번호 팝업 시스템
-   FS_PW = 관리자 비밀번호 (여기서 변경)
-════════════════════════════════════════ */
-const FS_PW = 'aiquant2026';
-
-let _pwAction = null;  // 'upload' | 'delete' | 'sec_upload' | 'sec_delete'
-let _pwId     = 0;
-let _pwMeta   = '';
-
-function pwAsk(action, id, meta) {
-  _pwAction = action;
-  _pwId     = id;
-  _pwMeta   = meta;
-
-  const icon  = document.getElementById('pwIcon');
-  const title = document.getElementById('pwTitle');
-  const sub   = document.getElementById('pwSub');
-
-  if (action === 'upload' || action === 'sec_upload') {
-    icon.textContent  = '📤';
-    title.textContent = '업로드 인증';
-    sub.textContent   = '파일을 업로드하려면 관리자 비밀번호를 입력하세요';
-  } else {
-    icon.textContent  = '🗑️';
-    title.textContent = '삭제 인증';
-    sub.textContent   = '파일을 삭제하려면 관리자 비밀번호를 입력하세요';
-  }
-
-  document.getElementById('pwInput').value = '';
-  document.getElementById('pwErr').style.display = 'none';
-  document.getElementById('pwOverlay').classList.add('show');
-  setTimeout(() => document.getElementById('pwInput').focus(), 100);
-}
-
-function pwClose() {
-  document.getElementById('pwOverlay').classList.remove('show');
-  _pwAction = null; _pwId = 0; _pwMeta = '';
-}
-
-async function pwConfirm() {
-  const pw = document.getElementById('pwInput').value;
-  if (pw !== FS_PW) {
-    document.getElementById('pwErr').style.display = 'block';
-    document.getElementById('pwInput').value = '';
-    document.getElementById('pwInput').focus();
-    const box = document.querySelector('.pw-box');
-    if(box){box.style.transform='translateX(-8px)';setTimeout(()=>{box.style.transform='translateX(8px)';},80);setTimeout(()=>{box.style.transform='none';},160);}
-    return;
-  }
-  /* 비번 맞음 — 값 저장 후 즉시 초기화 → 모달 닫기 → 실행 */
-  const action = _pwAction;
-  const id     = _pwId;
-  const meta   = _pwMeta;
-  _pwAction = null; _pwId = 0; _pwMeta = '';
-  document.getElementById('pwOverlay').classList.remove('show');
-
-  if (action === 'upload') {
-    document.getElementById('fileInput').click();
-  } else if (action === 'sec_upload') {
-    document.getElementById(meta).click();
-  } else if (action === 'delete') {
-    await dbDel(id);
-    renderGlobal();
-  } else if (action === 'sec_delete') {
-    const [sec, listId] = meta.split('|');
-    await dbDel(id);
-    renderSection(sec, listId);
-  }
-}
-
 /* INDEXEDDB */
 const DB='AIQuantFiles';let db=null;
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=e=>e.target.result.createObjectStore('files',{keyPath:'id',autoIncrement:true});r.onsuccess=e=>{db=e.target.result;res();};r.onerror=rej;});}
-function dbAdd(rec){return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').add(rec).onsuccess=e=>res(e.target.result);t.onerror=rej;});}
 function dbAll(){return new Promise((res,rej)=>{const t=db.transaction('files','readonly');t.objectStore('files').getAll().onsuccess=e=>res(e.target.result);t.onerror=rej;});}
-function dbDel(id){return new Promise((res,rej)=>{const t=db.transaction('files','readwrite');t.objectStore('files').delete(id).onsuccess=res;t.onerror=rej;});}
 
 function icon(n){const e=(n.split('.').pop()||'').toLowerCase();if(['xlsx','xls','csv'].includes(e))return'📊';if(['docx','doc'].includes(e))return'📄';if(e==='pdf')return'📕';if(['png','jpg'].includes(e))return'🖼️';if(e==='pptx')return'📑';if(e==='py')return'🐍';return'📁';}
 function sz(b){return b>1048576?(b/1048576).toFixed(1)+' MB':(b/1024).toFixed(0)+' KB';}
 function dt(ts){const d=new Date(ts);return`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;}
 
 async function renderGlobal(){
-  const list=document.getElementById('fileList');const em=document.getElementById('emptyMsg');
+  const list=document.getElementById('fileList');
   const all=await dbAll();const items=all.filter(f=>!f.section);
-  em.style.display=items.length?'none':'block';
+  document.getElementById('myFiles').hidden=!items.length;
+  document.querySelector('#files .fm-grid').classList.toggle('is-single',!items.length);
   list.querySelectorAll('.file-item').forEach(el=>el.remove());
   items.forEach(f=>{
     const d=document.createElement('div');d.className='file-item';
@@ -671,7 +544,6 @@ async function renderGlobal(){
       <div class="file-meta">${sz(f.size)} · ${dt(f.ts)}</div>
       <div class="file-btns">
         <button class="btn-dl" onclick="dlStored(${f.id})">⬇ Download</button>
-        <button class="btn-del" onclick="pwAsk('delete',${f.id},'${f.name.replace(/'/g,"\\'")}')">🔐 Delete</button>
       </div>`;
     list.appendChild(d);
   });
@@ -681,7 +553,7 @@ async function renderSection(sec,listId){
   const list=document.getElementById(listId);if(!list)return;
   const all=await dbAll();const items=all.filter(f=>f.section===sec);
   list.innerHTML='';
-  if(!items.length){list.innerHTML='<div class="sec-empty">No files uploaded yet.</div>';return;}
+  list.closest('.sec-fm').hidden=!items.length;if(!items.length)return;
   items.forEach(f=>{
     const d=document.createElement('div');d.className='sec-file-item';
     d.innerHTML=`<div class="sfi-icon">${icon(f.name)}</div>
@@ -689,7 +561,6 @@ async function renderSection(sec,listId){
       <div class="sfi-meta">${sz(f.size)} · ${dt(f.ts)}</div>
       <div class="sfi-btns">
         <button class="btn-sdl" onclick="dlStored(${f.id})">⬇ Download</button>
-        <button class="btn-sdel" onclick="pwAsk('sec_delete',${f.id},'${sec}|${listId}')">🔐</button>
       </div>`;
     list.appendChild(d);
   });
@@ -703,86 +574,12 @@ async function renderAll(){
   await renderSection('edu','fl-edu');
 }
 
-async function storeFile(f,sec){
-  const buf=await f.arrayBuffer();
-  await dbAdd({name:f.name,size:f.size,type:f.type,data:buf,ts:Date.now(),section:sec||null});
-}
-
 async function dlStored(id){
   const all=await dbAll();const f=all.find(x=>x.id===id);if(!f)return;
   const blob=new Blob([f.data],{type:f.type||'application/octet-stream'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download=f.name;document.body.appendChild(a);a.click();document.body.removeChild(a);
   setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-
-/* 드롭존 & 파일입력 */
-const dz=document.getElementById('dropZone');
-const fi=document.getElementById('fileInput');
-dz.addEventListener('click',()=>pwAsk('upload',0,''));
-dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag-over');});
-dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
-dz.addEventListener('drop',async e=>{
-  e.preventDefault();dz.classList.remove('drag-over');
-  const files=e.dataTransfer.files;
-  if(!files||files.length===0)return;
-  // 드래그 드롭도 비번 먼저
-  _pwAction='upload';_pwId=0;_pwMeta='drop';
-  document.getElementById('pwIcon').textContent='📤';
-  document.getElementById('pwTitle').textContent='업로드 인증';
-  document.getElementById('pwSub').textContent=`${files.length}개 파일을 업로드하려면 비밀번호를 입력하세요`;
-  document.getElementById('pwInput').value='';
-  document.getElementById('pwErr').style.display='none';
-  document.getElementById('pwOverlay').classList.add('show');
-  // 드롭 파일을 임시 저장
-  window._dropFiles = files;
-  setTimeout(()=>document.getElementById('pwInput').focus(),100);
-});
-
-fi.addEventListener('change',async e=>{
-  for(const f of Array.from(e.target.files))await storeFile(f,null);
-  renderGlobal();e.target.value='';
-});
-
-/* pwConfirm 에서 drop 처리 추가 — override */
-const _origPwConfirm = window.pwConfirm;
-window.pwConfirm = async function() {
-  const pw = document.getElementById('pwInput').value;
-  if (pw !== FS_PW) {
-    document.getElementById('pwErr').style.display = 'block';
-    document.getElementById('pwInput').value = '';
-    document.getElementById('pwInput').focus();
-    const box = document.querySelector('.pw-box');
-    if(box){box.style.transform='translateX(-8px)';setTimeout(()=>{box.style.transform='translateX(8px)';},80);setTimeout(()=>{box.style.transform='none';},160);}
-    return;
-  }
-  const action = _pwAction;
-  const id     = _pwId;
-  const meta   = _pwMeta;
-  _pwAction = null; _pwId = 0; _pwMeta = '';
-  document.getElementById('pwOverlay').classList.remove('show');
-
-  if (action === 'upload' && meta === 'drop') {
-    const files = window._dropFiles;
-    window._dropFiles = null;
-    if(files){for(const f of Array.from(files))await storeFile(f,null);renderGlobal();}
-  } else if (action === 'upload') {
-    document.getElementById('fileInput').click();
-  } else if (action === 'sec_upload') {
-    document.getElementById(meta).click();
-  } else if (action === 'delete') {
-    await dbDel(id);
-    renderGlobal();
-  } else if (action === 'sec_delete') {
-    const [sec, listId] = meta.split('|');
-    await dbDel(id);
-    renderSection(sec, listId);
-  }
-};
-
-function setupSec(inputId,sec,listId){
-  const inp=document.getElementById(inputId);if(!inp)return;
-  inp.addEventListener('change',async e=>{for(const f of Array.from(e.target.files))await storeFile(f,sec);renderSection(sec,listId);e.target.value='';});
 }
 
 function dlSample(t){
@@ -802,10 +599,6 @@ function dlSample(t){
 
 openDB().then(()=>{
   renderAll();
-  setupSec('fi-exp','exp','fl-exp');
-  setupSec('fi-car','car','fl-car');
-  setupSec('fi-pub','pub','fl-pub');
-  setupSec('fi-edu','edu','fl-edu');
 });
 
 /* SCROLL ANIMATE */
